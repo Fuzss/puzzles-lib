@@ -9,6 +9,7 @@ import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
@@ -138,15 +139,8 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     /**
      * @see #addOptional(Identifier)
      */
-    public AbstractTagAppender<T> addOptional(String id) {
-        return this.addOptional(Identifier.parse(id));
-    }
-
-    /**
-     * @see #addOptional(Identifier)
-     */
-    public AbstractTagAppender<T> addOptional(String... ids) {
-        for (String id : ids) {
+    public AbstractTagAppender<T> addOptional(Identifier... ids) {
+        for (Identifier id : ids) {
             this.addOptional(id);
         }
 
@@ -156,8 +150,15 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     /**
      * @see #addOptional(Identifier)
      */
-    public AbstractTagAppender<T> addOptional(Identifier... ids) {
-        for (Identifier id : ids) {
+    public AbstractTagAppender<T> addOptional(String id) {
+        return this.addOptional(Identifier.parse(id));
+    }
+
+    /**
+     * @see #addOptional(Identifier)
+     */
+    public AbstractTagAppender<T> addOptional(String... ids) {
+        for (String id : ids) {
             this.addOptional(id);
         }
 
@@ -188,7 +189,8 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     }
 
     /**
-     * Adds all optional entries referenced by the given keys to the tag, which are skipped when they cannot be resolved.
+     * Adds all optional entries referenced by the given keys to the tag, which are skipped when they cannot be
+     * resolved.
      *
      * @param keys the entry keys
      * @return this appender instance
@@ -306,15 +308,8 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     /**
      * @see #addOptionalTag(Identifier)
      */
-    public AbstractTagAppender<T> addOptionalTag(String id) {
-        return this.addOptionalTag(Identifier.parse(id));
-    }
-
-    /**
-     * @see #addOptionalTag(Identifier)
-     */
-    public AbstractTagAppender<T> addOptionalTag(String... ids) {
-        for (String id : ids) {
+    public AbstractTagAppender<T> addOptionalTag(Identifier... ids) {
+        for (Identifier id : ids) {
             this.addOptionalTag(id);
         }
 
@@ -324,8 +319,15 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     /**
      * @see #addOptionalTag(Identifier)
      */
-    public AbstractTagAppender<T> addOptionalTag(Identifier... ids) {
-        for (Identifier id : ids) {
+    public AbstractTagAppender<T> addOptionalTag(String id) {
+        return this.addOptionalTag(Identifier.parse(id));
+    }
+
+    /**
+     * @see #addOptionalTag(Identifier)
+     */
+    public AbstractTagAppender<T> addOptionalTag(String... ids) {
+        for (String id : ids) {
             this.addOptionalTag(id);
         }
 
@@ -356,7 +358,8 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     }
 
     /**
-     * Adds all optional referenced tags with the given keys to the tag, which are skipped when they cannot be resolved.
+     * Adds all optional referenced tags with the given keys to the tag, which are skipped when they cannot be
+     * resolved.
      *
      * @param keys the tag keys
      * @return this appender instance
@@ -457,24 +460,6 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     }
 
     /**
-     * @see #removeOptional(Identifier)
-     */
-    public AbstractTagAppender<T> removeOptional(String id) {
-        return this.removeOptional(Identifier.parse(id));
-    }
-
-    /**
-     * @see #removeOptional(Identifier)
-     */
-    public AbstractTagAppender<T> removeOptional(String... ids) {
-        for (String id : ids) {
-            this.removeOptional(id);
-        }
-
-        return this;
-    }
-
-    /**
      * Removes the optional entry with the given id from the tag, which is skipped when it cannot be resolved.
      *
      * @param id the entry id
@@ -494,7 +479,26 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     }
 
     /**
-     * Removes the optional entry referenced by the given key from the tag, which is skipped when it cannot be resolved.
+     * @see #removeOptional(Identifier)
+     */
+    public AbstractTagAppender<T> removeOptional(String id) {
+        return this.removeOptional(Identifier.parse(id));
+    }
+
+    /**
+     * @see #removeOptional(Identifier)
+     */
+    public AbstractTagAppender<T> removeOptional(String... ids) {
+        for (String id : ids) {
+            this.removeOptional(id);
+        }
+
+        return this;
+    }
+
+    /**
+     * Removes the optional entry referenced by the given key from the tag, which is skipped when it cannot be
+     * resolved.
      *
      * @param key the entry key
      * @return this appender instance
@@ -619,24 +623,6 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
     }
 
     /**
-     * @see #removeOptionalTag(Identifier)
-     */
-    public AbstractTagAppender<T> removeOptionalTag(String id) {
-        return this.removeOptionalTag(Identifier.parse(id));
-    }
-
-    /**
-     * @see #removeOptionalTag(Identifier)
-     */
-    public AbstractTagAppender<T> removeOptionalTag(String... ids) {
-        for (String id : ids) {
-            this.removeOptionalTag(id);
-        }
-
-        return this;
-    }
-
-    /**
      * Removes the optional referenced tag with the given id from the tag, which is skipped when it cannot be resolved.
      *
      * @param id the tag id
@@ -649,6 +635,24 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
      */
     public AbstractTagAppender<T> removeOptionalTag(Identifier... ids) {
         for (Identifier id : ids) {
+            this.removeOptionalTag(id);
+        }
+
+        return this;
+    }
+
+    /**
+     * @see #removeOptionalTag(Identifier)
+     */
+    public AbstractTagAppender<T> removeOptionalTag(String id) {
+        return this.removeOptionalTag(Identifier.parse(id));
+    }
+
+    /**
+     * @see #removeOptionalTag(Identifier)
+     */
+    public AbstractTagAppender<T> removeOptionalTag(String... ids) {
+        for (String id : ids) {
             this.removeOptionalTag(id);
         }
 
@@ -702,14 +706,32 @@ public abstract class AbstractTagAppender<T> implements TagAppender<T> {
      *
      * @return all entries as a string list
      */
-    public abstract List<String> asStringList();
+    public List<String> asStringList() {
+        List<String> list = new ArrayList<>();
+        for (TagEntry tagEntry : this.builder.build()) {
+            list.add(this.elementOrTag(tagEntry));
+        }
+
+        for (TagEntry tagEntry : this.getRemovals()) {
+            list.add("!" + this.elementOrTag(tagEntry));
+        }
+
+        return list;
+    }
 
     /**
      * Do not use the vanilla method, there is an issue with the ModernFix mod overwriting it.
      *
      * @see TagEntry#elementOrTag()
      */
-    protected final String elementOrTag(TagEntry entry) {
+    private String elementOrTag(TagEntry entry) {
         return new ExtraCodecs.TagOrElementLocation(entry.id, entry.tag).toString();
     }
+
+    /**
+     * Returns the entries to be removed from the tag.
+     *
+     * @return the removal entries
+     */
+    protected abstract List<TagEntry> getRemovals();
 }

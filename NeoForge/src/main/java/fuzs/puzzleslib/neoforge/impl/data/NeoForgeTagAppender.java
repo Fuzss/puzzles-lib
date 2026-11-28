@@ -6,7 +6,6 @@ import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public final class NeoForgeTagAppender<T> extends AbstractTagAppender<T> {
@@ -40,17 +39,8 @@ public final class NeoForgeTagAppender<T> extends AbstractTagAppender<T> {
     }
 
     @Override
-    public List<String> asStringList() {
-        List<String> list = new ArrayList<>();
-        for (TagEntry tagEntry : this.builder.build()) {
-            list.add(this.elementOrTag(tagEntry));
-        }
-
-        for (TagEntry tagEntry : this.builder.getRemoveEntries().toList()) {
-            list.add("!" + this.elementOrTag(tagEntry));
-        }
-
-        return list;
+    protected List<TagEntry> getRemovals() {
+        return this.builder.getRemoveEntries().toList();
     }
 
     @Override
