@@ -42,6 +42,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -64,6 +65,8 @@ import static fuzs.puzzleslib.neoforge.api.event.v1.core.NeoForgeEventInvokerReg
 
 @SuppressWarnings("unchecked")
 public final class NeoForgeClientEventInvokers {
+    @Nullable
+    private static volatile List<ModelResourceLocation> topLevelModelLocations;
 
     public static void registerLoadingHandlers() {
         INSTANCE.register(ClientSetupCallback.class,
@@ -970,20 +973,33 @@ public final class NeoForgeClientEventInvokers {
         });
     }
 
-    private static Set<ModelResourceLocation> getTopLevelModelLocations() {
-        Set<ModelResourceLocation> modelLocations = new HashSet<>();
-        modelLocations.add(ModelBakery.MISSING_MODEL_VARIANT);
-        for (Block block : BuiltInRegistries.BLOCK) {
-            block.getStateDefinition().getPossibleStates().forEach(blockState -> {
-                modelLocations.add(BlockModelShaper.stateToModelLocation(blockState));
-            });
+    public static void invalidateTopLevelModelLocations() {
+        topLevelModelLocations = null;
+    }
+
+    private static List<ModelResourceLocation> getTopLevelModelLocations() {
+        if (topLevelModelLocations == null) {
+            List<ModelResourceLocation> modelLocations = new ArrayList<>();
+            modelLocations.add(ModelBakery.MISSING_MODEL_VARIANT);
+
+            for (Block block : BuiltInRegistries.BLOCK) {
+                ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
+                block.getStateDefinition().getPossibleStates().forEach((BlockState blockState) -> {
+                    modelLocations.add(BlockModelShaper.stateToModelLocation(key, blockState));
+                });
+            }
+
+            for (ResourceLocation key : BuiltInRegistries.ITEM.keySet()) {
+                modelLocations.add(ModelResourceLocation.inventory(key));
+            }
+
+            modelLocations.add(ItemRenderer.TRIDENT_IN_HAND_MODEL);
+            modelLocations.add(ItemRenderer.SPYGLASS_IN_HAND_MODEL);
+
+            // Skip the Forge additional models call, we probably don't need those and better to avoid accessing internals.
+            topLevelModelLocations = Collections.unmodifiableList(modelLocations);
         }
-        for (ResourceLocation resourcelocation : BuiltInRegistries.ITEM.keySet()) {
-            modelLocations.add(ModelResourceLocation.inventory(resourcelocation));
-        }
-        modelLocations.add(ItemRenderer.TRIDENT_IN_HAND_MODEL);
-        modelLocations.add(ItemRenderer.SPYGLASS_IN_HAND_MODEL);
-        // skip the Forge additional models call, we probably don't need those and better to avoid accessing internals
-        return modelLocations;
+
+        return topLevelModelLocations;
     }
 }

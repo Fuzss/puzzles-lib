@@ -6,6 +6,7 @@ import fuzs.puzzleslib.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.api.client.renderer.v1.model.MutableBakedQuad;
 import fuzs.puzzleslib.api.core.v1.context.PayloadTypesContext;
 import fuzs.puzzleslib.api.network.v3.ClientboundMessage;
+import fuzs.puzzleslib.impl.PuzzlesLib;
 import fuzs.puzzleslib.impl.client.core.proxy.ClientProxyImpl;
 import fuzs.puzzleslib.impl.client.init.ItemDisplayOverridesImpl;
 import fuzs.puzzleslib.impl.core.context.ModConstructorImpl;
@@ -40,13 +41,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.MustBeInvokedByOverriders;
 
 import java.util.Arrays;
 import java.util.List;
@@ -211,5 +215,16 @@ public class NeoForgeClientProxy extends NeoForgeCommonProxy implements ClientPr
                 .registerExtensionPoint(IConfigScreenFactory.class, (ModContainer modContainer, Screen screen) -> {
                     return new NeoForgeConfigurationScreen(modContainer.getModId(), screen, otherModIds);
                 });
+    }
+
+    @MustBeInvokedByOverriders
+    @Override
+    public void registerEventHandlers() {
+        super.registerEventHandlers();
+        NeoForgeModContainerHelper.getOptionalModEventBus(PuzzlesLib.MOD_ID).ifPresent((IEventBus eventBus) -> {
+            eventBus.addListener((final ModelEvent.BakingCompleted event) -> {
+                NeoForgeClientEventInvokers.invalidateTopLevelModelLocations();
+            });
+        });
     }
 }
