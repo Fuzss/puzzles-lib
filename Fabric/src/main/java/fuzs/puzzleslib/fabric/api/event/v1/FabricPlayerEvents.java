@@ -1,8 +1,9 @@
 package fuzs.puzzleslib.fabric.api.event.v1;
 
+import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.*;
-import fuzs.puzzleslib.fabric.api.event.v1.core.FabricEventFactory;
 import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -19,64 +20,84 @@ public final class FabricPlayerEvents {
      * Called when a {@link Player} collides with an {@link ExperienceOrb} entity, just before it is added to the
      * player.
      */
-    public static final Event<PickupExperienceCallback> PICKUP_EXPERIENCE = FabricEventFactory.createResult(
-            PickupExperienceCallback.class);
+    public static final Event<PickupExperienceCallback> PICKUP_EXPERIENCE = EventFactory.createArrayBacked(
+            PickupExperienceCallback.class,
+            EventFactory.invokerUntil(PickupExperienceCallback.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called after a result item is created from the two input slots in an anvil via {@link AnvilMenu#createResult()}.
      */
-    public static final Event<CreateAnvilResultCallback> CREATE_ANVIL_RESULT = FabricEventFactory.createResult(
-            CreateAnvilResultCallback.class);
+    public static final Event<CreateAnvilResultCallback> CREATE_ANVIL_RESULT = EventFactory.createArrayBacked(
+            CreateAnvilResultCallback.class,
+            EventFactory.invokerUntil(CreateAnvilResultCallback.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called after a result item is created from the two input slots in a grindstone via
      * {@link GrindstoneMenu#createResult()}.
      */
-    public static final Event<CreateGrindstoneResultCallback> CREATE_GRINDSTONE_RESULT = FabricEventFactory.createResult(
-            CreateGrindstoneResultCallback.class);
+    public static final Event<CreateGrindstoneResultCallback> CREATE_GRINDSTONE_RESULT = EventFactory.createArrayBacked(
+            CreateGrindstoneResultCallback.class,
+            EventFactory.invokerUntil(CreateGrindstoneResultCallback.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called when a player touches an {@link ItemEntity} laying on the ground.
      */
-    public static final Event<ItemEntityEvents.Touch> ITEM_TOUCH = FabricEventFactory.createResult(ItemEntityEvents.Touch.class);
+    public static final Event<ItemEntityEvents.Touch> ITEM_TOUCH = EventFactory.createArrayBacked(ItemEntityEvents.Touch.class,
+            EventFactory.invokerUntil(ItemEntityEvents.Touch.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called when the player picks up an {@link ItemEntity} from the ground after the {@link ItemStack} has been added
      * to the player inventory.
      */
-    public static final Event<ItemEntityEvents.Pickup> ITEM_PICKUP = FabricEventFactory.create(ItemEntityEvents.Pickup.class);
+    public static final Event<ItemEntityEvents.Pickup> ITEM_PICKUP = EventFactory.create(ItemEntityEvents.Pickup.class);
     /**
      * Called when an item is tossed from the player inventory, either by pressing 'Q' or by clicking an item stack
      * outside a container screen.
      */
-    public static final Event<ItemEntityEvents.Toss> ITEM_TOSS = FabricEventFactory.createResult(ItemEntityEvents.Toss.class);
+    public static final Event<ItemEntityEvents.Toss> ITEM_TOSS = EventFactory.createArrayBacked(ItemEntityEvents.Toss.class,
+            EventFactory.invokerUntil(ItemEntityEvents.Toss.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called when the player stops using a bow, just before the arrow is fired.
      */
-    public static final Event<ArrowLooseCallback> ARROW_LOOSE = FabricEventFactory.createResult(ArrowLooseCallback.class);
+    public static final Event<ArrowLooseCallback> ARROW_LOOSE = EventFactory.createArrayBacked(ArrowLooseCallback.class,
+            EventFactory.invokerUntil(ArrowLooseCallback.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called at the beginning of {@link Player#tick()}.
      */
-    public static final Event<PlayerTickEvents.Start> PLAYER_TICK_START = FabricEventFactory.create(PlayerTickEvents.Start.class);
+    public static final Event<PlayerTickEvents.Start> PLAYER_TICK_START = EventFactory.create(PlayerTickEvents.Start.class);
     /**
      * Called at the end of {@link Player#tick()}.
      */
-    public static final Event<PlayerTickEvents.End> PLAYER_TICK_END = FabricEventFactory.create(PlayerTickEvents.End.class);
+    public static final Event<PlayerTickEvents.End> PLAYER_TICK_END = EventFactory.create(PlayerTickEvents.End.class);
     /**
      * Called when the player attempts to harvest a block in {@link Player#getDestroySpeed(BlockState)}.
      */
-    public static final Event<CalculateBlockBreakSpeedCallback> CALCULATE_BLOCK_BREAK_SPEED = FabricEventFactory.createResult(
-            CalculateBlockBreakSpeedCallback.class);
+    public static final Event<CalculateBlockBreakSpeedCallback> CALCULATE_BLOCK_BREAK_SPEED = EventFactory.createArrayBacked(
+            CalculateBlockBreakSpeedCallback.class,
+            EventFactory.invokerUntil(CalculateBlockBreakSpeedCallback.class,
+                    EventResult.PASS,
+                    EventFactory.ExceptionHandling.PROPAGATE));
     /**
      * Called after the player has opened a container.
      */
-    public static final Event<ContainerEvents.Open> CONTAINER_OPEN = FabricEventFactory.create(ContainerEvents.Open.class);
+    public static final Event<ContainerEvents.Open> CONTAINER_OPEN = EventFactory.create(ContainerEvents.Open.class);
     /**
      * Called when the player is closing an open container.
      */
-    public static final Event<ContainerEvents.Close> CONTAINER_CLOSE = FabricEventFactory.create(ContainerEvents.Close.class);
+    public static final Event<ContainerEvents.Close> CONTAINER_CLOSE = EventFactory.create(ContainerEvents.Close.class);
     /**
      * Called when the player stops sleeping in a bed in
      * {@link net.minecraft.world.entity.player.Player#stopSleepInBed(boolean, boolean)}.
      */
-    public static final Event<StopSleepInBedCallback> STOP_SLEEP_IN_BED = FabricEventFactory.create(
-            StopSleepInBedCallback.class);
+    public static final Event<StopSleepInBedCallback> STOP_SLEEP_IN_BED = EventFactory.create(StopSleepInBedCallback.class);
 
     private FabricPlayerEvents() {
         // NO-OP

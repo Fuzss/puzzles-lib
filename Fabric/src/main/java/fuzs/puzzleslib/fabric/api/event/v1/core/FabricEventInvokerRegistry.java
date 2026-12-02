@@ -5,6 +5,7 @@ import fuzs.puzzleslib.common.api.event.v1.core.EventInvokerRegistry;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.puzzleslib.fabric.impl.event.FabricEventInvokerRegistryImpl;
 import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.client.gui.screens.Screen;
 import org.jspecify.annotations.Nullable;
 
@@ -15,7 +16,7 @@ import java.util.function.UnaryOperator;
 /**
  * A registry for linking common events implemented as functional interfaces to the corresponding Fabric {@link Event}
  * instances.
- * <p>See {@link FabricEventFactory} for easily creating dedicated Fabric events from common event implementations.
+ * <p>See {@link EventFactory} for easily creating dedicated Fabric events from common event implementations.
  */
 public interface FabricEventInvokerRegistry extends EventInvokerRegistry {
     /**
@@ -25,7 +26,7 @@ public interface FabricEventInvokerRegistry extends EventInvokerRegistry {
 
     /**
      * Registers an event that uses the same type in both common and Fabric subprojects.
-     * <p>See {@link FabricEventFactory} for easily creating dedicated Fabric events from common event implementations
+     * <p>See {@link EventFactory} for easily creating dedicated Fabric events from common event implementations
      * to use here.
      *
      * @param clazz common event functional interface class
@@ -120,7 +121,7 @@ public interface FabricEventInvokerRegistry extends EventInvokerRegistry {
     /**
      * Registers an event that uses the same type in both common and Fabric subprojects and depends on a certain
      * context.
-     * <p>See {@link FabricEventFactory} for easily creating dedicated Fabric events from common event implementations
+     * <p>See {@link EventFactory} for easily creating dedicated Fabric events from common event implementations
      * to use here.
      *
      * @param clazz    common event functional interface class
@@ -180,7 +181,12 @@ public interface FabricEventInvokerRegistry extends EventInvokerRegistry {
      * @param <E>                 Fabric event type
      */
     default <T, E> void register(Class<T> clazz, Class<E> eventType, Function<T, E> converter, FabricEventContextConsumer<E> consumer, UnaryOperator<EventPhase> eventPhaseConverter, boolean joinInvokers) {
-        this.register(clazz, eventType, (T callback, @Nullable Object context) -> converter.apply(callback), consumer, eventPhaseConverter, joinInvokers);
+        this.register(clazz,
+                eventType,
+                (T callback, @Nullable Object context) -> converter.apply(callback),
+                consumer,
+                eventPhaseConverter,
+                joinInvokers);
     }
 
     /**
