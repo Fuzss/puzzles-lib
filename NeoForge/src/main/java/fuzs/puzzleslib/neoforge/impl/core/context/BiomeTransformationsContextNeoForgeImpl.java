@@ -14,7 +14,6 @@ import fuzs.puzzleslib.common.impl.biome.BiomeTransformerContextImpl;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import fuzs.puzzleslib.neoforge.impl.biome.*;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.biome.Biome;
@@ -67,7 +66,7 @@ public final class BiomeTransformationsContextNeoForgeImpl implements BiomeTrans
         }
 
         this.transformers.put(loadingPhase,
-                (HolderGetter.Provider registries, Holder<Biome> biome, BiomeTransformer.Context context) -> {
+                (RegistryAccess registries, Holder<Biome> biome, BiomeTransformer.Context context) -> {
                     if (selector.test(registries, biome)) {
                         transformer.accept(registries, biome, context);
                     }
