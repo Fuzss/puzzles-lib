@@ -28,10 +28,9 @@ import java.util.function.UnaryOperator;
  * <p>
  * Subclasses implement {@link #addTranslations()} and register translations via the various {@code add} methods of
  * {@link TranslationBuilder}, which this class implements, mirroring the vanilla providers. Translations for the common
- * content of a {@link BlockSetFamily} can be generated automatically via
- * {@link #generateFor(TranslationBuilder, BlockSetFamily, String)}. The translations of the mod are validated, so all
- * required translations must be provided by either adding them or overriding
- * {@link #mustHaveTranslationKey(Holder.Reference, String)}.
+ * content of a {@link BlockSetFamily} can be generated automatically via {@link #generateFor(BlockSetFamily, String)}.
+ * The translations of the mod are validated, so all required translations must be provided by either adding them or
+ * overriding {@link #mustHaveTranslationKey(Holder.Reference, String)}.
  */
 public abstract class AbstractLanguageProvider implements DataProvider, TranslationBuilder {
     /**
@@ -56,8 +55,7 @@ public abstract class AbstractLanguageProvider implements DataProvider, Translat
             "Red",
             "Black");
     /**
-     * The default block name providers for the common {@link BlockSetVariant BlockSetVariants}, used by
-     * {@link #generateFor(TranslationBuilder, BlockSetFamily, String)}.
+     * The default block name providers for the common {@link BlockSetVariant BlockSetVariants}.
      *
      * @see #generateFor(BiConsumer, Map, Map, String)
      */
@@ -89,8 +87,7 @@ public abstract class AbstractLanguageProvider implements DataProvider, Translat
             .put(BlockSetVariant.SHELF, (String baseName) -> baseName + " Shelf")
             .build();
     /**
-     * The default item name providers for the common {@link BlockSetVariant BlockSetVariants}, used by
-     * {@link #generateFor(TranslationBuilder, BlockSetFamily, String)}.
+     * The default item name providers for the common {@link BlockSetVariant BlockSetVariants}.
      *
      * @see #generateFor(BiConsumer, Map, Map, String)
      */
@@ -99,8 +96,7 @@ public abstract class AbstractLanguageProvider implements DataProvider, Translat
             .put(BlockSetVariant.CHEST_BOAT, (String baseName) -> baseName + " Boat with Chest")
             .build();
     /**
-     * The default entity name providers for the common {@link BlockSetVariant BlockSetVariants}, used by
-     * {@link #generateFor(TranslationBuilder, BlockSetFamily, String)}.
+     * The default entity name providers for the common {@link BlockSetVariant BlockSetVariants}.
      *
      * @see #generateFor(BiConsumer, Map, Map, String)
      */
