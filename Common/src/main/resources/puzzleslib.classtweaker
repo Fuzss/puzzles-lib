@@ -31,8 +31,8 @@ transitive-accessible   method  net/minecraft/client/data/models/model/ModelTemp
 transitive-accessible   method  net/minecraft/client/data/models/model/ModelTemplates   create  (Ljava/lang/String;[Lnet/minecraft/client/data/models/model/TextureSlot;)Lnet/minecraft/client/data/models/model/ModelTemplate;
 transitive-accessible   method  net/minecraft/client/data/models/model/ModelTemplates   create  ([Lnet/minecraft/client/data/models/model/TextureSlot;)Lnet/minecraft/client/data/models/model/ModelTemplate;
 transitive-accessible   method  net/minecraft/client/data/models/model/ModelTemplates   createItem  (Ljava/lang/String;[Lnet/minecraft/client/data/models/model/TextureSlot;)Lnet/minecraft/client/data/models/model/ModelTemplate;
-transitive-accessible   method  net/minecraft/client/gui/GuiGraphicsExtractor   blitNineSlicedSprite    (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice;IIIII)V
-transitive-accessible   method  net/minecraft/client/gui/GuiGraphicsExtractor   blitTiledSprite (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIIIIIII)V
+transitive-accessible   method  net/minecraft/client/gui/GuiGraphicsExtractor   blitNineSlicedSprite    (Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lnet/minecraft/client/resources/metadata/gui/GuiSpriteScaling$NineSlice;IIIII)V
+transitive-accessible   method  net/minecraft/client/gui/GuiGraphicsExtractor   blitTiledSprite (Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIIIIIII)V
 transitive-accessible   field   net/minecraft/client/gui/Hud    minecraft   Lnet/minecraft/client/Minecraft;
 transitive-accessible   method  net/minecraft/client/gui/Hud    getCameraPlayer ()Lnet/minecraft/world/entity/player/Player;
 transitive-accessible   method  net/minecraft/client/gui/Hud    getPlayerVehicleWithHealth  ()Lnet/minecraft/world/entity/LivingEntity;
@@ -45,29 +45,25 @@ transitive-extendable   method  net/minecraft/client/gui/components/AbstractSele
 transitive-accessible   field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
 transitive-accessible   field   net/minecraft/client/gui/components/AbstractWidget$WithInactiveMessage  inactiveMessage Lnet/minecraft/network/chat/Component;
 transitive-mutable  field   net/minecraft/client/gui/components/ImageButton sprites Lnet/minecraft/client/gui/components/WidgetSprites;
-transitive-accessible   method  net/minecraft/client/gui/components/debug/DebugScreenEntries    register    (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/Identifier;
+transitive-accessible   field   net/minecraft/client/gui/components/inventory/SlotWidget    SLOT_HIGHLIGHT_BACK_SPRITE  Lnet/minecraft/resources/Identifier;
+transitive-accessible   field   net/minecraft/client/gui/components/inventory/SlotWidget    SLOT_HIGHLIGHT_FRONT_SPRITE Lnet/minecraft/resources/Identifier;
 transitive-accessible   field   net/minecraft/client/gui/screens/Screen minecraft   Lnet/minecraft/client/Minecraft;
 transitive-accessible   field   net/minecraft/client/gui/screens/Screen renderables Ljava/util/List;
-transitive-accessible   method  net/minecraft/client/gui/screens/Screen addRenderableOnly   (Lnet/minecraft/client/gui/components/Renderable;)Lnet/minecraft/client/gui/components/Renderable;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen addRenderableWidget (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen addWidget   (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen removeWidget    (Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
-transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  SLOT_HIGHLIGHT_BACK_SPRITE  Lnet/minecraft/resources/Identifier;
-transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  SLOT_HIGHLIGHT_FRONT_SPRITE Lnet/minecraft/resources/Identifier;
-transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  hoveredSlot Lnet/minecraft/world/inventory/Slot;
 transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  imageHeight I
 transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  imageWidth  I
 transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  leftPos I
 transitive-accessible   field   net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  topPos  I
 transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  getContainerClickButton (Lnet/minecraft/client/input/MouseButtonEvent;)I
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  getHoveredSlot  (DD)Lnet/minecraft/world/inventory/Slot;
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  getHoveredSlot  ()Lnet/minecraft/client/gui/components/inventory/SlotWidget;
 transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  isHovering  (IIIIDD)Z
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  isHovering  (Lnet/minecraft/world/inventory/Slot;DD)Z
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  slotClicked (Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen isHovering  (IIIIDD)Z
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen slotClicked (Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/CrafterScreen    slotClicked (Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V
-transitive-accessible   method  net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen  slotClicked (Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractContainerScreen  slotClicked (Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen getHoveredSlot  ()Lnet/minecraft/client/gui/components/inventory/SlotWidget;
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen slotClicked (Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/CrafterScreen    slotClicked (Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V
+transitive-accessible   method  net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen  slotClicked (Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V
 transitive-accessible   class   net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper
 transitive-accessible   field   net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper  target  Lnet/minecraft/world/inventory/Slot;
 transitive-accessible   method  net/minecraft/client/gui/screens/worldselection/WorldSelectionList  clearEntries    ()V
@@ -196,7 +192,7 @@ transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiome
 transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   baseJungle  (Lnet/minecraft/core/HolderGetter;Lnet/minecraft/core/HolderGetter;FZZZ)Lnet/minecraft/world/level/biome/Biome$BiomeBuilder;
 transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   baseOcean   ()Lnet/minecraft/world/level/biome/Biome$BiomeBuilder;
 transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   baseOceanGeneration (Lnet/minecraft/core/HolderGetter;Lnet/minecraft/core/HolderGetter;)Lnet/minecraft/world/level/biome/BiomeGenerationSettings$Builder;
-transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   basePeaks   (Lnet/minecraft/core/HolderGetter;Lnet/minecraft/core/HolderGetter;)Lnet/minecraft/world/level/biome/Biome$BiomeBuilder;
+transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   basePeaks   (Lnet/minecraft/core/HolderGetter;Lnet/minecraft/core/HolderGetter;II)Lnet/minecraft/world/level/biome/Biome$BiomeBuilder;
 transitive-accessible   method  net/minecraft/data/worldgen/biome/OverworldBiomes   globalOverworldGeneration   (Lnet/minecraft/world/level/biome/BiomeGenerationSettings$Builder;)V
 transitive-accessible   field   net/minecraft/server/MinecraftServer    resources   Lnet/minecraft/server/MinecraftServer$ReloadableResources;
 transitive-accessible   class   net/minecraft/server/MinecraftServer$ReloadableResources
@@ -238,7 +234,7 @@ transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   gene
 transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generateInstrumentTypes (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/core/HolderLookup;Lnet/minecraft/world/item/Item;Lnet/minecraft/tags/TagKey;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
 transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generateOminousBottles  (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
 transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generatePotionEffectTypes   (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/core/HolderLookup;Lnet/minecraft/world/item/Item;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;Lnet/minecraft/world/flag/FeatureFlagSet;)V
-transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generatePresetPaintings (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/core/HolderLookup$RegistryLookup;Ljava/util/function/Predicate;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
+transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generatePresetPaintings (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/core/HolderLookup$RegistryLookup;Ljava/util/function/Predicate;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
 transitive-accessible   method  net/minecraft/world/item/CreativeModeTabs   generateSuspiciousStews (Lnet/minecraft/world/item/CreativeModeTab$Output;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
 transitive-accessible   field   net/minecraft/world/item/SmithingTemplateItem   EMPTY_SLOT_AMETHYST_SHARD   Lnet/minecraft/resources/Identifier;
 transitive-accessible   field   net/minecraft/world/item/SmithingTemplateItem   EMPTY_SLOT_AXE  Lnet/minecraft/resources/Identifier;
@@ -278,8 +274,6 @@ transitive-accessible   field   net/minecraft/world/level/ServerExplosion   bloc
 transitive-mutable  field   net/minecraft/world/level/ServerExplosion   blockInteraction    Lnet/minecraft/world/level/Explosion$BlockInteraction;
 transitive-accessible   field   net/minecraft/world/level/ServerExplosion   damageCalculator    Lnet/minecraft/world/level/ExplosionDamageCalculator;
 transitive-accessible   field   net/minecraft/world/level/ServerExplosion   damageSource    Lnet/minecraft/world/damagesource/DamageSource;
-transitive-accessible   method  net/minecraft/world/level/block/state/properties/BlockSetType   register    (Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
-transitive-accessible   method  net/minecraft/world/level/block/state/properties/WoodType   register    (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
 transitive-accessible   field   net/minecraft/world/level/storage/loot/LootPool bonusRolls  Lnet/minecraft/core/Holder;
 transitive-accessible   field   net/minecraft/world/level/storage/loot/LootPool condition   Ljava/util/Optional;
 transitive-accessible   field   net/minecraft/world/level/storage/loot/LootPool entries Ljava/util/List;
@@ -314,7 +308,7 @@ accessible  method  net/minecraft/client/data/models/ModelProvider$ItemInfoColle
 accessible  method  net/minecraft/client/data/models/ModelProvider$ItemInfoCollector    register    (Lnet/minecraft/world/item/Item;Lnet/minecraft/client/renderer/item/ClientItem;)V
 accessible  class   net/minecraft/client/data/models/ModelProvider$SimpleModelCollector
 accessible  method  net/minecraft/client/data/models/ModelProvider$SimpleModelCollector <init>  ()V
-accessible  method  net/minecraft/client/gui/GuiGraphicsExtractor   setTooltipForNextFrameInternal  (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZZ)V
+accessible  method  net/minecraft/client/gui/GuiGraphicsExtractor   setTooltipForNextFrameInternal  (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZI)V
 accessible  field   net/minecraft/client/gui/Hud    displayHealth   I
 accessible  field   net/minecraft/client/gui/Hud    tabList Lnet/minecraft/client/gui/components/PlayerTabOverlay;
 mutable field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
@@ -324,7 +318,7 @@ extendable  method  net/minecraft/client/gui/components/Tooltip <init>  (Lnet/mi
 accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder delay   Ljava/time/Duration;
 accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder displayStartTime    J
 accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder wasDisplayed    Z
-extendable  method  net/minecraft/client/gui/components/WidgetTooltipHolder createTooltipPositioner (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
+extendable  method  net/minecraft/client/gui/components/WidgetTooltipHolder createTooltipPositioner (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
 mutable field   net/minecraft/client/gui/components/debug/DebugScreenEntries    PROFILES    Ljava/util/Map;
 accessible  method  net/minecraft/client/gui/components/toasts/ToastManager freeSlotCount   ()I
 accessible  field   net/minecraft/client/gui/screens/LoadingOverlay fadeOutStart    J
@@ -382,9 +376,7 @@ mutable field   net/minecraft/data/registries/RegistriesDatapackGenerator   regi
 accessible  field   net/minecraft/data/tags/TagsProvider    builders    Ljava/util/Map;
 accessible  class   net/minecraft/resources/RegistryLoadTask$PendingRegistration
 accessible  method  net/minecraft/resources/RegistryLoadTask$PendingRegistration    <init>  (Lnet/minecraft/resources/ResourceKey;Lcom/mojang/datafixers/util/Either;Lnet/minecraft/core/RegistrationInfo;)V
-accessible  field   net/minecraft/resources/RegistryOps lookupProvider  Lnet/minecraft/resources/RegistryOps$RegistryInfoLookup;
-accessible  class   net/minecraft/resources/RegistryOps$HolderLookupAdapter
-accessible  field   net/minecraft/resources/RegistryOps$HolderLookupAdapter lookupProvider  Lnet/minecraft/core/HolderLookup$Provider;
+accessible  field   net/minecraft/resources/RegistryOps getterProvider  Lnet/minecraft/core/HolderGetter$Provider;
 accessible  field   net/minecraft/server/level/ChunkMap entityMap   Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
 accessible  class   net/minecraft/server/level/ChunkMap$TrackedEntity
 accessible  field   net/minecraft/server/level/ChunkMap$TrackedEntity   seenBy  Ljava/util/Set;
@@ -427,9 +419,9 @@ transitive-accessible   method  net/minecraft/world/level/block/Blocks  always  
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  buttonProperties    ()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  candleProperties    (Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  flowerPotProperties ()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
-transitive-accessible   method  net/minecraft/world/level/block/Blocks  leavesProperties    (Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+transitive-accessible   method  net/minecraft/world/level/block/Blocks  leavesProperties    (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  litBlockEmission    (I)Ljava/util/function/ToIntFunction;
-transitive-accessible   method  net/minecraft/world/level/block/Blocks  logProperties   (Lnet/minecraft/world/level/material/MapColor;Lnet/minecraft/world/level/material/MapColor;Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+transitive-accessible   method  net/minecraft/world/level/block/Blocks  logProperties   (Lnet/minecraft/world/level/material/MapColor;Lnet/minecraft/world/level/material/MapColor;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  netherStemProperties    (Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  never   (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
 transitive-accessible   method  net/minecraft/world/level/block/Blocks  never   (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntityType;)Ljava/lang/Boolean;
@@ -479,7 +471,6 @@ transitive-accessible   method  net/minecraft/client/data/models/BlockModelGener
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createActiveRail    (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAirLikeBlock  (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/resources/model/sprite/Material;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAirLikeBlock  (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item;)V
-transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAmethystCluster   (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAnvil (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAxisAlignedPillarBlock    (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/MultiVariant;)Lnet/minecraft/client/data/models/blockstates/BlockModelDefinitionGenerator;
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createAxisAlignedPillarBlock    (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/model/TexturedModel$Provider;)V
@@ -511,6 +502,7 @@ transitive-accessible   method  net/minecraft/client/data/models/BlockModelGener
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCopperLantern (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCoral (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCoralFans (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;)V
+transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCrackingIce   (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCraftingTableLike (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;Ljava/util/function/BiFunction;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCreakingHeart (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCreakingHeartModel    (Lnet/minecraft/client/data/models/model/TexturedModel$Provider;Lnet/minecraft/world/level/block/Block;Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
@@ -520,6 +512,7 @@ transitive-accessible   method  net/minecraft/client/data/models/BlockModelGener
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCrossBlock    (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/BlockModelGenerators$PlantType;Lnet/minecraft/world/level/block/state/properties/Property;[I)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCrossBlockWithDefaultItem (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/BlockModelGenerators$PlantType;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCrossBlockWithDefaultItem (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/BlockModelGenerators$PlantType;Lnet/minecraft/client/data/models/model/TextureMapping;)V
+transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCrystalCluster    (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createCustomFence   (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;)Lnet/minecraft/client/data/models/blockstates/BlockModelDefinitionGenerator;
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDispenserBlock    (Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDoor  (Lnet/minecraft/world/level/block/Block;)V
@@ -527,6 +520,7 @@ transitive-accessible   method  net/minecraft/client/data/models/BlockModelGener
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDoubleBlock   (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDoublePlant   (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/BlockModelGenerators$PlantType;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDoublePlantWithDefaultItem    (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/BlockModelGenerators$PlantType;)V
+transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createDoubleSlab    (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createEmptyOrFullDispatch   (Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;)Lnet/minecraft/client/data/models/blockstates/PropertyDispatch;
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createFarmland  (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/resources/model/sprite/Material;Lnet/minecraft/client/resources/model/sprite/Material;Lnet/minecraft/client/data/models/model/ModelTemplate;)V
 transitive-accessible   method  net/minecraft/client/data/models/BlockModelGenerators   createFence (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/client/data/models/MultiVariant;Lnet/minecraft/client/data/models/MultiVariant;)Lnet/minecraft/client/data/models/blockstates/BlockModelDefinitionGenerator;
@@ -774,6 +768,7 @@ transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   grat
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   hangingSignBuilder  (Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/item/crafting/Ingredient;)Lnet/minecraft/data/recipes/RecipeBuilder;
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   harness (Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/level/ItemLike;)V
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   has (Lnet/minecraft/advancements/predicates/MinMaxBounds$Ints;Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/advancements/triggers/Criterion;
+transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   has (Lnet/minecraft/core/Holder;)Lnet/minecraft/advancements/triggers/Criterion;
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   has (Lnet/minecraft/tags/TagKey;)Lnet/minecraft/advancements/triggers/Criterion;
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   has (Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/advancements/triggers/Criterion;
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   insideOf    (Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/advancements/triggers/Criterion;
@@ -820,7 +815,7 @@ transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   thre
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   threeByThreePacker  (Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/level/ItemLike;Ljava/lang/String;)V
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   tilesBuilder    (Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/item/crafting/Ingredient;)Lnet/minecraft/data/recipes/RecipeBuilder;
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   trapdoorBuilder (Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/item/crafting/Ingredient;)Lnet/minecraft/data/recipes/RecipeBuilder;
-transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   trimSmithing    (Lnet/minecraft/world/item/Item;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V
+transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   trimSmithing    (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   twoByTwoPacker  (Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/level/ItemLike;)V
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   wall    (Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/level/ItemLike;)V
 transitive-accessible   method  net/minecraft/data/recipes/RecipeProvider   wallBuilder (Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/item/crafting/Ingredient;)Lnet/minecraft/data/recipes/RecipeBuilder;
