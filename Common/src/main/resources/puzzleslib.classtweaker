@@ -308,16 +308,17 @@ accessible  method  net/minecraft/client/data/models/ModelProvider$ItemInfoColle
 accessible  method  net/minecraft/client/data/models/ModelProvider$ItemInfoCollector    register    (Lnet/minecraft/world/item/Item;Lnet/minecraft/client/renderer/item/ClientItem;)V
 accessible  class   net/minecraft/client/data/models/ModelProvider$SimpleModelCollector
 accessible  method  net/minecraft/client/data/models/ModelProvider$SimpleModelCollector <init>  ()V
-accessible  method  net/minecraft/client/gui/GuiGraphicsExtractor   setTooltipForNextFrameInternal  (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZI)V
 accessible  field   net/minecraft/client/gui/Hud    displayHealth   I
 accessible  field   net/minecraft/client/gui/Hud    tabList Lnet/minecraft/client/gui/components/PlayerTabOverlay;
 mutable field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
+accessible  field   net/minecraft/client/gui/components/Tooltip MAX_WIDTH   I
+accessible  field   net/minecraft/client/gui/components/Tooltip cachedTitleLineCount    I
 accessible  field   net/minecraft/client/gui/components/Tooltip cachedTooltip   Ljava/util/List;
+mutable field   net/minecraft/client/gui/components/Tooltip messages    Ljava/util/List;
+accessible  field   net/minecraft/client/gui/components/Tooltip splitLines  Z
 accessible  field   net/minecraft/client/gui/components/Tooltip splitWithLanguage   Lnet/minecraft/locale/Language;
-extendable  method  net/minecraft/client/gui/components/Tooltip <init>  (Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Ljava/util/Optional;Lnet/minecraft/resources/Identifier;)V
-accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder delay   Ljava/time/Duration;
-accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder displayStartTime    J
-accessible  field   net/minecraft/client/gui/components/WidgetTooltipHolder wasDisplayed    Z
+accessible  field   net/minecraft/client/gui/components/Tooltip title   Lnet/minecraft/network/chat/Component;
+extendable  method  net/minecraft/client/gui/components/Tooltip <init>  (Lnet/minecraft/network/chat/Component;Ljava/util/List;Lnet/minecraft/network/chat/Component;Ljava/util/Optional;Lnet/minecraft/resources/Identifier;ZZZ)V
 extendable  method  net/minecraft/client/gui/components/WidgetTooltipHolder createTooltipPositioner (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
 mutable field   net/minecraft/client/gui/components/debug/DebugScreenEntries    PROFILES    Ljava/util/Map;
 accessible  method  net/minecraft/client/gui/components/toasts/ToastManager freeSlotCount   ()I

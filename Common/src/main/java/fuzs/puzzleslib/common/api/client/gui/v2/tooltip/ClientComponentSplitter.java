@@ -3,6 +3,7 @@ package fuzs.puzzleslib.common.api.client.gui.v2.tooltip;
 import com.mojang.blaze3d.systems.RenderSystem;
 import fuzs.puzzleslib.common.api.util.v1.ComponentHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -60,7 +61,7 @@ public final class ClientComponentSplitter {
      * @return the stream of split char sequences
      */
     public static Stream<FormattedCharSequence> splitTooltipLines(List<? extends FormattedText> tooltipLines) {
-        return splitTooltipLines(170, tooltipLines);
+        return splitTooltipLines(Tooltip.MAX_WIDTH, tooltipLines);
     }
 
     /**

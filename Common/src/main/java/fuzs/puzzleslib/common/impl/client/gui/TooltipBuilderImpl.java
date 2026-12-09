@@ -1,114 +1,110 @@
 package fuzs.puzzleslib.common.impl.client.gui;
 
 import com.google.common.base.Preconditions;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ClientComponentSplitter;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.jspecify.annotations.Nullable;
 
-import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public final class TooltipBuilderImpl implements TooltipBuilder {
-    final List<FormattedText> tooltipLines = new ArrayList<>();
-    /**
-     * Negative default delay, as vanilla only checks if time passed is greater, but not equal. This guarantees tooltips
-     * display instantly.
-     */
-    Duration tooltipDelay = Duration.ofMillis(-1L);
-    @Nullable BiFunction<ClientTooltipPositioner, AbstractWidget, ClientTooltipPositioner> tooltipPositionerFactory;
-    Function<List<? extends FormattedText>, List<FormattedCharSequence>> tooltipLineProcessor = (List<? extends FormattedText> tooltipLines) -> {
-        return ClientComponentSplitter.processTooltipLines(tooltipLines).toList();
-    };
-    @Nullable Supplier<List<? extends FormattedText>> tooltipLinesSupplier;
-    /**
-     * Vanilla only inserts extra space after the first tooltip line when requested, previously this always happened.
-     */
-    boolean extraSpaceAfterFirstLine = true;
-
-    public TooltipBuilderImpl() {
-        this(new FormattedText[0]);
-    }
-
-    public TooltipBuilderImpl(FormattedText... lines) {
-        this(Arrays.asList(lines));
-    }
-
-    public TooltipBuilderImpl(List<? extends FormattedText> lines) {
-        this.tooltipLines.addAll(lines);
-    }
+    @Nullable Component title;
+    List<Component> messages = List.of();
+    @Nullable Identifier style;
+    Optional<TooltipComponent> component = Optional.empty();
+    boolean extraSpaceAfterTitle = true;
+    boolean besideCursor;
+    boolean splitLines = true;
+    int maxWidth = Tooltip.MAX_WIDTH;
+    @Nullable Supplier<List<Component>> messagesSupplier;
+    @Nullable LineProcessor lineProcessor;
+    @Nullable PositionerFactory positionerFactory;
 
     @Override
-    public TooltipBuilder addLines(FormattedText... lines) {
-        Objects.requireNonNull(lines, "tooltip lines is null");
-        return this.addLines(Arrays.asList(lines));
-    }
-
-    @Override
-    public TooltipBuilder addLines(List<? extends FormattedText> lines) {
-        Objects.requireNonNull(lines, "tooltip lines is null");
-        this.tooltipLines.addAll(lines);
+    public TooltipBuilder title(Component title) {
+        this.title = Objects.requireNonNull(title, "title is null");
         return this;
     }
 
     @Override
-    public TooltipBuilder setLines(Supplier<List<? extends FormattedText>> supplier) {
-        Objects.requireNonNull(supplier, "tooltip lines supplier is null");
-        this.tooltipLinesSupplier = supplier;
+    public TooltipBuilder messages(List<Component> messages) {
+        Objects.requireNonNull(messages, "tooltip messages is null");
+        this.messages = List.copyOf(messages);
         return this;
     }
 
     @Override
-    public TooltipBuilder setDelay(Duration delay) {
-        Objects.requireNonNull(delay, "tooltip delay is null");
-        this.tooltipDelay = delay;
+    public TooltipBuilder messages(Component... messages) {
+        Objects.requireNonNull(messages, "tooltip messages is null");
+        return this.messages(Arrays.asList(messages));
+    }
+
+    @Override
+    public TooltipBuilder messages(Supplier<List<Component>> supplier) {
+        this.messagesSupplier = Objects.requireNonNull(supplier, "tooltip messages supplier is null");
         return this;
     }
 
     @Override
-    public TooltipBuilder setTooltipPositionerFactory(BiFunction<ClientTooltipPositioner, AbstractWidget, ClientTooltipPositioner> factory) {
-        Objects.requireNonNull(factory, "tooltip positioner factory is null");
-        this.tooltipPositionerFactory = factory;
+    public TooltipBuilder style(Identifier style) {
+        this.style = Objects.requireNonNull(style, "tooltip style is null");
         return this;
     }
 
     @Override
-    public TooltipBuilder splitLines() {
-        return this.splitLines(175);
+    public TooltipBuilder component(TooltipComponent component) {
+        this.component = Optional.of(Objects.requireNonNull(component, "tooltip component is null"));
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder extraSpaceAfterTitle(boolean extraSpaceAfterTitle) {
+        this.extraSpaceAfterTitle = extraSpaceAfterTitle;
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder besideCursor(boolean besideCursor) {
+        this.besideCursor = besideCursor;
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder splitLines(boolean splitLines) {
+        this.splitLines = splitLines;
+        return this;
     }
 
     @Override
     public TooltipBuilder splitLines(int maxWidth) {
         Preconditions.checkArgument(maxWidth >= 0, "max line width is negative");
-        return this.setTooltipLineProcessor((List<? extends FormattedText> tooltipLines) -> {
-            return ClientComponentSplitter.splitTooltipLines(maxWidth, tooltipLines).toList();
-        });
-    }
-
-    @Override
-    public TooltipBuilder setTooltipLineProcessor(Function<List<? extends FormattedText>, List<FormattedCharSequence>> processor) {
-        Objects.requireNonNull(processor, "tooltip line processor is null");
-        this.tooltipLineProcessor = processor;
+        this.splitLines = true;
+        this.maxWidth = maxWidth;
         return this;
     }
 
     @Override
-    public TooltipBuilder setExtraSpaceAfterFirstLine(boolean extraSpaceAfterFirstLine) {
-        this.extraSpaceAfterFirstLine = extraSpaceAfterFirstLine;
+    public TooltipBuilder lineProcessor(LineProcessor processor) {
+        this.lineProcessor = Objects.requireNonNull(processor, "tooltip line processor is null");
         return this;
     }
 
     @Override
-    public void build(AbstractWidget abstractWidget) {
-        abstractWidget.tooltip = new WidgetTooltipHolderImpl(abstractWidget, this);
+    public TooltipBuilder positioner(PositionerFactory factory) {
+        this.positionerFactory = Objects.requireNonNull(factory, "tooltip positioner factory is null");
+        return this;
+    }
+
+    @Override
+    public void build(AbstractWidget widget) {
+        widget.tooltip = new WidgetTooltipHolderImpl(widget, this);
     }
 }
