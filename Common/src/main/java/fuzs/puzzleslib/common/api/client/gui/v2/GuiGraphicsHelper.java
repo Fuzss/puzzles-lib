@@ -1,9 +1,9 @@
 package fuzs.puzzleslib.common.api.client.gui.v2;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import fuzs.puzzleslib.common.impl.client.gui.SingleTextureAtlasSprite;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
@@ -26,7 +26,7 @@ public final class GuiGraphicsHelper {
     /**
      * Draws a string with a background, similar to the experience level on the gui.
      *
-     * @param guiGraphics     the gui graphics instance
+     * @param graphics        the gui graphics instance
      * @param font            the font instance
      * @param component       the component to draw
      * @param posX            the x-position
@@ -36,53 +36,53 @@ public final class GuiGraphicsHelper {
      * @see GuiGraphicsExtractor#text(Font, Component, int, int, int)
      * @see Font#prepare8xTextOutline(FormattedCharSequence, float, float, int)
      */
-    public static void prepare8xTextOutline(GuiGraphicsExtractor guiGraphics, Font font, Component component, int posX, int posY, int color, int backgroundColor) {
+    public static void prepare8xTextOutline(GuiGraphicsExtractor graphics, Font font, Component component, int posX, int posY, int color, int backgroundColor) {
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {
                 if (i != 0 || j != 0) {
-                    guiGraphics.text(font, component, posX + i, posY + j, backgroundColor, false);
+                    graphics.text(font, component, posX + i, posY + j, backgroundColor, false);
                 }
             }
         }
 
-        guiGraphics.text(font, component, posX, posY, color, false);
+        graphics.text(font, component, posX, posY, color, false);
     }
 
     /**
      * Draws a rectangular border frame, the inside of the shape is left untouched.
      *
-     * @param guiGraphics the gui graphics instance
-     * @param posX        the x-position
-     * @param posY        the y-position
-     * @param width       the rectangle width
-     * @param height      the rectangle height
-     * @param borderSize  the width of the border on all sides, goes inwards
-     * @param color       the color to fill with
+     * @param graphics   the gui graphics instance
+     * @param posX       the x-position
+     * @param posY       the y-position
+     * @param width      the rectangle width
+     * @param height     the rectangle height
+     * @param borderSize the width of the border on all sides, goes inwards
+     * @param color      the color to fill with
      */
-    public static void fillFrame(GuiGraphicsExtractor guiGraphics, int posX, int posY, int width, int height, int borderSize, int color) {
-        fillFrameArea(guiGraphics, posX, posY, posX + width, posY + height, borderSize, color);
+    public static void fillFrame(GuiGraphicsExtractor graphics, int posX, int posY, int width, int height, int borderSize, int color) {
+        fillFrameArea(graphics, posX, posY, posX + width, posY + height, borderSize, color);
     }
 
     /**
      * Draws a rectangular border frame, the inside of the shape is left untouched.
      *
-     * @param guiGraphics the gui graphics instance
-     * @param minX        the start x-position
-     * @param minY        the start y-position
-     * @param maxX        the end x-position
-     * @param maxY        the end y-position
-     * @param borderSize  the width of the border on all sides, goes inwards
-     * @param color       the color to fill with
+     * @param graphics   the gui graphics instance
+     * @param minX       the start x-position
+     * @param minY       the start y-position
+     * @param maxX       the end x-position
+     * @param maxY       the end y-position
+     * @param borderSize the width of the border on all sides, goes inwards
+     * @param color      the color to fill with
      */
-    public static void fillFrameArea(GuiGraphicsExtractor guiGraphics, int minX, int minY, int maxX, int maxY, int borderSize, int color) {
+    public static void fillFrameArea(GuiGraphicsExtractor graphics, int minX, int minY, int maxX, int maxY, int borderSize, int color) {
         // top
-        guiGraphics.fill(minX, minY, maxX, minY + borderSize, color);
+        graphics.fill(minX, minY, maxX, minY + borderSize, color);
         // bottom
-        guiGraphics.fill(minX, maxY - borderSize, maxX, maxY, color);
+        graphics.fill(minX, maxY - borderSize, maxX, maxY, color);
         // left
-        guiGraphics.fill(minX, minY + borderSize, minX + borderSize, maxY - borderSize, color);
+        graphics.fill(minX, minY + borderSize, minX + borderSize, maxY - borderSize, color);
         // right
-        guiGraphics.fill(maxX - borderSize, minY + borderSize, maxX, maxY - borderSize, color);
+        graphics.fill(maxX - borderSize, minY + borderSize, maxX, maxY - borderSize, color);
     }
 
     /**
@@ -91,23 +91,22 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderSize     the border width &amp; height on the sides of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier   the texture sheet identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderSize   the border width &amp; height on the sides of the sprite, for drawing the frame
+     * @param spriteWidth  the sprite texture width
+     * @param spriteHeight the sprite texture height
+     * @param uOffset      the sprite u-offset on the texture sheet
+     * @param vOffset      the sprite v-offset on the texture sheet
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderSize, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
-        blitNineSliced(guiGraphics,
-                renderPipeline,
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderSize, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
+        blitNineSliced(graphics,
+                guiPipeline,
                 identifier,
                 x,
                 y,
@@ -127,24 +126,23 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderWidth    the border width on the sides of the sprite, for drawing the frame
-     * @param borderHeight   the border height on the sides of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier   the texture sheet identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderWidth  the border width on the sides of the sprite, for drawing the frame
+     * @param borderHeight the border height on the sides of the sprite, for drawing the frame
+     * @param spriteWidth  the sprite texture width
+     * @param spriteHeight the sprite texture height
+     * @param uOffset      the sprite u-offset on the texture sheet
+     * @param vOffset      the sprite v-offset on the texture sheet
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderWidth, int borderHeight, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
-        blitNineSliced(guiGraphics,
-                renderPipeline,
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderWidth, int borderHeight, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
+        blitNineSliced(graphics,
+                guiPipeline,
                 identifier,
                 x,
                 y,
@@ -166,26 +164,25 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier   the texture sheet identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderLeft   the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop    the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight  the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom the border height on the bottom side of the sprite, for drawing the frame
+     * @param spriteWidth  the sprite texture width
+     * @param spriteHeight the sprite texture height
+     * @param uOffset      the sprite u-offset on the texture sheet
+     * @param vOffset      the sprite v-offset on the texture sheet
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
-        blitNineSliced(guiGraphics,
-                renderPipeline,
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset) {
+        blitNineSliced(graphics,
+                guiPipeline,
                 identifier,
                 x,
                 y,
@@ -208,27 +205,26 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
-     * @param color          the vertex color, usually {@code -1}
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier   the texture sheet identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderLeft   the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop    the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight  the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom the border height on the bottom side of the sprite, for drawing the frame
+     * @param spriteWidth  the sprite texture width
+     * @param spriteHeight the sprite texture height
+     * @param uOffset      the sprite u-offset on the texture sheet
+     * @param vOffset      the sprite v-offset on the texture sheet
+     * @param color        the vertex color, usually {@code -1}
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int color) {
-        blitNineSliced(guiGraphics,
-                renderPipeline,
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int color) {
+        blitNineSliced(graphics,
+                guiPipeline,
                 identifier,
                 x,
                 y,
@@ -253,28 +249,27 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
-     * @param textureWidth   the texture sheet width
-     * @param textureHeight  the texture sheet height
+     * @param graphics      the gui graphics instance
+     * @param guiPipeline   the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier    the texture sheet identifier
+     * @param x             the x-position on the screen
+     * @param y             the y-position on the screen
+     * @param width         the width to draw
+     * @param height        the height to draw
+     * @param borderLeft    the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop     the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight   the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom  the border height on the bottom side of the sprite, for drawing the frame
+     * @param spriteWidth   the sprite texture width
+     * @param spriteHeight  the sprite texture height
+     * @param uOffset       the sprite u-offset on the texture sheet
+     * @param vOffset       the sprite v-offset on the texture sheet
+     * @param textureWidth  the texture sheet width
+     * @param textureHeight the texture sheet height
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int textureWidth, int textureHeight) {
-        blitNineSliced(guiGraphics,
-                renderPipeline,
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int textureWidth, int textureHeight) {
+        blitNineSliced(graphics,
+                guiPipeline,
                 identifier,
                 x,
                 y,
@@ -299,27 +294,26 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param identifier     the texture sheet identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
-     * @param spriteWidth    the sprite texture width
-     * @param spriteHeight   the sprite texture height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
-     * @param textureWidth   the texture sheet width
-     * @param textureHeight  the texture sheet height
-     * @param color          the vertex color, usually {@code -1}
+     * @param graphics      the gui graphics instance
+     * @param guiPipeline   the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param identifier    the texture sheet identifier
+     * @param x             the x-position on the screen
+     * @param y             the y-position on the screen
+     * @param width         the width to draw
+     * @param height        the height to draw
+     * @param borderLeft    the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop     the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight   the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom  the border height on the bottom side of the sprite, for drawing the frame
+     * @param spriteWidth   the sprite texture width
+     * @param spriteHeight  the sprite texture height
+     * @param uOffset       the sprite u-offset on the texture sheet
+     * @param vOffset       the sprite v-offset on the texture sheet
+     * @param textureWidth  the texture sheet width
+     * @param textureHeight the texture sheet height
+     * @param color         the vertex color, usually {@code -1}
      */
-    public static void blitNineSliced(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int textureWidth, int textureHeight, int color) {
+    public static void blitNineSliced(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier identifier, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int textureWidth, int textureHeight, int color) {
         SingleTextureAtlasSprite textureAtlasSprite = new SingleTextureAtlasSprite(identifier,
                 spriteWidth,
                 spriteHeight,
@@ -331,7 +325,7 @@ public final class GuiGraphicsHelper {
                 spriteHeight,
                 new GuiSpriteScaling.NineSlice.Border(borderLeft, borderTop, borderRight, borderBottom),
                 false);
-        guiGraphics.blitNineSlicedSprite(renderPipeline, textureAtlasSprite, nineSlice, x, y, width, height, color);
+        graphics.blitNineSlicedSprite(guiPipeline, textureAtlasSprite, nineSlice, x, y, width, height, color);
     }
 
     /**
@@ -339,19 +333,18 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderSize     the border width &amp; height on the sides of the sprite, for drawing the frame
+     * @param graphics    the gui graphics instance
+     * @param guiPipeline the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite      the sprite identifier
+     * @param x           the x-position on the screen
+     * @param y           the y-position on the screen
+     * @param width       the width to draw
+     * @param height      the height to draw
+     * @param borderSize  the border width &amp; height on the sides of the sprite, for drawing the frame
      */
-    public static void blitNineSlicedSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int borderSize) {
-        blitNineSlicedSprite(guiGraphics,
-                renderPipeline,
+    public static void blitNineSlicedSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int borderSize) {
+        blitNineSlicedSprite(graphics,
+                guiPipeline,
                 sprite,
                 x,
                 y,
@@ -369,22 +362,21 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite       the sprite identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderLeft   the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop    the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight  the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom the border height on the bottom side of the sprite, for drawing the frame
      */
-    public static void blitNineSlicedSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom) {
-        blitNineSlicedSprite(guiGraphics,
-                renderPipeline,
+    public static void blitNineSlicedSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom) {
+        blitNineSlicedSprite(graphics,
+                guiPipeline,
                 sprite,
                 x,
                 y,
@@ -402,27 +394,26 @@ public final class GuiGraphicsHelper {
      * <p>
      * The width &amp; height dimensions are filled by repeatedly drawing pre-defined slices of the original sprite.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param borderLeft     the border width on the left side of the sprite, for drawing the frame
-     * @param borderTop      the border height on the top side of the sprite, for drawing the frame
-     * @param borderRight    the border width on the right side of the sprite, for drawing the frame
-     * @param borderBottom   the border height on the bottom side of the sprite, for drawing the frame
-     * @param color          the vertex color, usually {@code -1}
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite       the sprite identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param borderLeft   the border width on the left side of the sprite, for drawing the frame
+     * @param borderTop    the border height on the top side of the sprite, for drawing the frame
+     * @param borderRight  the border width on the right side of the sprite, for drawing the frame
+     * @param borderBottom the border height on the bottom side of the sprite, for drawing the frame
+     * @param color        the vertex color, usually {@code -1}
      */
-    public static void blitNineSlicedSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int color) {
-        TextureAtlasSprite textureAtlasSprite = guiGraphics.getSprite(new SpriteId(Sheets.GUI_SHEET, sprite));
+    public static void blitNineSlicedSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int borderLeft, int borderTop, int borderRight, int borderBottom, int color) {
+        TextureAtlasSprite textureAtlasSprite = graphics.getSprite(new SpriteId(Sheets.GUI_SHEET, sprite));
         GuiSpriteScaling.NineSlice nineSlice = new GuiSpriteScaling.NineSlice(textureAtlasSprite.contents().width(),
                 textureAtlasSprite.contents().height(),
                 new GuiSpriteScaling.NineSlice.Border(borderLeft, borderTop, borderRight, borderBottom),
                 false);
-        guiGraphics.blitNineSlicedSprite(renderPipeline, textureAtlasSprite, nineSlice, x, y, width, height, color);
+        graphics.blitNineSlicedSprite(guiPipeline, textureAtlasSprite, nineSlice, x, y, width, height, color);
     }
 
     /**
@@ -431,19 +422,18 @@ public final class GuiGraphicsHelper {
      * <p>
      * Most sprites by default use the stretch mode, which squeezes them into the provided width &amp; height.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param spriteWidth    the sprite texture file width
-     * @param spriteHeight   the sprite texture file height
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite       the sprite identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param spriteWidth  the sprite texture file width
+     * @param spriteHeight the sprite texture file height
      */
-    public static void blitTiledSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight) {
-        blitTiledSprite(guiGraphics, renderPipeline, sprite, x, y, width, height, spriteWidth, spriteHeight, -1);
+    public static void blitTiledSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight) {
+        blitTiledSprite(graphics, guiPipeline, sprite, x, y, width, height, spriteWidth, spriteHeight, -1);
     }
 
     /**
@@ -452,31 +442,19 @@ public final class GuiGraphicsHelper {
      * <p>
      * Most sprites by default use the stretch mode, which squeezes them into the provided width &amp; height.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param spriteWidth    the sprite texture file width
-     * @param spriteHeight   the sprite texture file height
-     * @param color          the vertex color, usually {@code -1}
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite       the sprite identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param spriteWidth  the sprite texture file width
+     * @param spriteHeight the sprite texture file height
+     * @param color        the vertex color, usually {@code -1}
      */
-    public static void blitTiledSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight, int color) {
-        blitTiledSprite(guiGraphics,
-                renderPipeline,
-                sprite,
-                x,
-                y,
-                width,
-                height,
-                spriteWidth,
-                spriteHeight,
-                0,
-                0,
-                color);
+    public static void blitTiledSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight, int color) {
+        blitTiledSprite(graphics, guiPipeline, sprite, x, y, width, height, spriteWidth, spriteHeight, 0, 0, color);
     }
 
     /**
@@ -485,23 +463,22 @@ public final class GuiGraphicsHelper {
      * <p>
      * Most sprites by default use the stretch mode, which squeezes them into the provided width &amp; height.
      *
-     * @param guiGraphics    the gui graphics instance
-     * @param renderPipeline the render pipeline, usually
-     *                       {@link net.minecraft.client.renderer.RenderPipelines#GUI_TEXTURED}
-     * @param sprite         the sprite identifier
-     * @param x              the x-position on the screen
-     * @param y              the y-position on the screen
-     * @param width          the width to draw
-     * @param height         the height to draw
-     * @param spriteWidth    the sprite texture file width
-     * @param spriteHeight   the sprite texture file height
-     * @param uOffset        the sprite u-offset on the texture sheet
-     * @param vOffset        the sprite v-offset on the texture sheet
-     * @param color          the vertex color, usually {@code -1}
+     * @param graphics     the gui graphics instance
+     * @param guiPipeline  the render pipeline, usually {@link GuiPipeline#TEXTURED}
+     * @param sprite       the sprite identifier
+     * @param x            the x-position on the screen
+     * @param y            the y-position on the screen
+     * @param width        the width to draw
+     * @param height       the height to draw
+     * @param spriteWidth  the sprite texture file width
+     * @param spriteHeight the sprite texture file height
+     * @param uOffset      the sprite u-offset on the texture sheet
+     * @param vOffset      the sprite v-offset on the texture sheet
+     * @param color        the vertex color, usually {@code -1}
      */
-    public static void blitTiledSprite(GuiGraphicsExtractor guiGraphics, RenderPipeline renderPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int color) {
-        TextureAtlasSprite textureAtlasSprite = guiGraphics.getSprite(new SpriteId(Sheets.GUI_SHEET, sprite));
-        guiGraphics.blitTiledSprite(renderPipeline,
+    public static void blitTiledSprite(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight, int uOffset, int vOffset, int color) {
+        TextureAtlasSprite textureAtlasSprite = graphics.getSprite(new SpriteId(Sheets.GUI_SHEET, sprite));
+        graphics.blitTiledSprite(guiPipeline,
                 textureAtlasSprite,
                 x,
                 y,

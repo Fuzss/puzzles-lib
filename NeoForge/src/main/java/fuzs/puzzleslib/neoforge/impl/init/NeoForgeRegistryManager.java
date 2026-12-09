@@ -63,7 +63,7 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     @Override
     public <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
         this.isWritableOrThrow();
-        return new LazyHolder<>(registryKey, DeferredHolder.create(this.makeResourceKey(registryKey, path)));
+        return new LazyHolder<>(registryKey, DeferredHolder.create(this.key(registryKey, path)));
     }
 
     @SuppressWarnings("unchecked")
@@ -71,7 +71,7 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     protected <T> Holder.Reference<T> getHolderReference(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration) {
         if (!skipRegistration) {
             this.submitRegistrar((RegisterEvent event) -> {
-                event.register((ResourceKey<? extends Registry<T>>) registryKey, this.makeKey(path), () -> {
+                event.register((ResourceKey<? extends Registry<T>>) registryKey, this.id(path), () -> {
                     T value = supplier.get();
                     Objects.requireNonNull(value, "value is null");
                     return value;
@@ -122,7 +122,7 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     }
 
     @Override
-    public <T> void bootstrapTag(TagKey<T> key) {
+    public <T> void bootstrap(TagKey<T> key) {
         this.isWritableOrThrow();
         Objects.requireNonNull(key, "key is null");
         this.submitRegistrar((RegisterEvent event) -> {

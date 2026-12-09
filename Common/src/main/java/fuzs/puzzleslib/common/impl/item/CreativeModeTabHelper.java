@@ -92,7 +92,6 @@ public final class CreativeModeTabHelper {
         parameters.holders()
                 .lookup(Registries.PAINTING_VARIANT)
                 .ifPresent(registryLookup -> CreativeModeTabs.generatePresetPaintings(output,
-                        parameters.holders(),
                         registryLookup,
                         (Holder<PaintingVariant> holder) -> holder.unwrapKey()
                                 .map(ResourceKey::identifier)

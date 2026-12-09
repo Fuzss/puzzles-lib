@@ -10,10 +10,14 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import org.jspecify.annotations.Nullable;
@@ -435,7 +439,7 @@ public interface BlockSetVariant extends StringRepresentable {
                     context.getRegistries()
                             .registerBlock(this.getName(context, baseNameOverride), ShelfBlock::new, () -> {
                                 return BlockBehaviour.Properties.ofFullCopy(context.getBaseBlock().value())
-                                        .sound(SoundType.SHELF);
+                                        .sound(BlockSoundSets.SHELF);
                             }));
             context.registerItem(this,
                     context.getRegistries()
@@ -463,10 +467,9 @@ public interface BlockSetVariant extends StringRepresentable {
                                             .clientTrackingRange(10)));
             context.registerItem(this,
                     context.getRegistries()
-                            .registerItem(this.getName(context, baseNameOverride),
-                                    (Item.Properties properties) -> new BoatItem((EntityType<? extends AbstractBoat>) context.getEntityType(
-                                            this).value(), properties),
-                                    () -> new Item.Properties().stacksTo(1)));
+                            .registerBoatItem(this.getName(context, baseNameOverride),
+                                    (Holder<? extends EntityType<? extends AbstractBoat>>) (Holder<?>) context.getEntityType(
+                                            this)));
         }
     };
     /**
@@ -488,10 +491,9 @@ public interface BlockSetVariant extends StringRepresentable {
                                             .clientTrackingRange(10)));
             context.registerItem(this,
                     context.getRegistries()
-                            .registerItem(this.getName(context, baseNameOverride),
-                                    (Item.Properties properties) -> new BoatItem((EntityType<? extends AbstractBoat>) context.getEntityType(
-                                            this).value(), properties),
-                                    () -> new Item.Properties().stacksTo(1)));
+                            .registerBoatItem(this.getName(context, baseNameOverride),
+                                    (Holder<? extends EntityType<? extends AbstractBoat>>) (Holder<?>) context.getEntityType(
+                                            this)));
         }
     };
 

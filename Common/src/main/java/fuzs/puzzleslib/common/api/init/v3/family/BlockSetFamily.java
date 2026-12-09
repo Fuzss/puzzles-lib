@@ -5,17 +5,13 @@ import fuzs.puzzleslib.common.api.core.v1.context.GameplayContentContext;
 import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
 import fuzs.puzzleslib.common.impl.init.BlockSetFamilyRegistrar;
 import net.minecraft.core.Holder;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -29,7 +25,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 /**
@@ -106,36 +101,21 @@ public interface BlockSetFamily {
             new Vector2i(5, 20),
             BlockSetVariant.SHELF,
             new Vector2i(30, 20));
-    /**
-     * The default dispense behaviors for entity variants such as boats.
-     *
-     * @see #registerFor(Map)
-     */
-    @SuppressWarnings("unchecked")
-    Map<BlockSetVariant, Function<Holder<EntityType<?>>, DispenseItemBehavior>> VARIANT_DISPENSE_BEHAVIOR = ImmutableMap.of(
-            BlockSetVariant.BOAT,
-            (Holder<EntityType<?>> holder) -> {
-                return new BoatDispenseItemBehavior((EntityType<? extends AbstractBoat>) holder.value());
-            },
-            BlockSetVariant.CHEST_BOAT,
-            (Holder<EntityType<?>> holder) -> {
-                return new BoatDispenseItemBehavior((EntityType<? extends AbstractBoat>) holder.value());
-            });
 
     /**
      * Creates a new block set family from the given base block, without generating any variants.
      *
-     * @param registries the registry manager used for registering generated content
-     * @param baseBlock  the base block of the family, such as planks or a wool block
-     * @param baseName   the base name used for naming generated content
+     * @param registries   the registry manager used for registering generated content
+     * @param baseBlock    the base block of the family, such as planks or a wool block
+     * @param baseName     the base name used for naming generated content
+     * @param blockSetType the block set type providing sound events and certain behaviors
      * @return the new block set family
      *
      * @see #stone(RegistryManager, Holder.Reference, String)
      * @see #wooden(RegistryManager, Holder.Reference, String)
      */
-    static Writable base(RegistryManager registries, Holder.Reference<Block> baseBlock, String baseName) {
-        BlockSetType blockSetType = new BlockSetType(registries.makeKey(baseName).toString());
-        WoodType woodType = new WoodType(registries.makeKey(baseName).toString(), blockSetType);
+    static Writable base(RegistryManager registries, Holder.Reference<Block> baseBlock, String baseName, BlockSetType blockSetType) {
+        WoodType woodType = new WoodType(registries.id(baseName).toString(), blockSetType);
         return new BlockSetFamilyRegistrar(registries, baseBlock, baseName, blockSetType, woodType);
     }
 
@@ -151,7 +131,8 @@ public interface BlockSetFamily {
     static Writable stone(RegistryManager registries, Holder.Reference<Block> baseBlock, String baseName) {
         return base(registries,
                 baseBlock,
-                baseName).configureBlockFamily(BlockFamily.Builder::generateStonecutterRecipe)
+                baseName,
+                BlockSetType.STONE).configureBlockFamily(BlockFamily.Builder::generateStonecutterRecipe)
                 .generateFor(BlockSetVariant.STAIRS)
                 .generateFor(BlockSetVariant.SLAB)
                 .generateFor(BlockSetVariant.WALL);
@@ -167,7 +148,10 @@ public interface BlockSetFamily {
      * @return the new block set family
      */
     static Writable wooden(RegistryManager registries, Holder.Reference<Block> baseBlock, String baseName) {
-        return base(registries, baseBlock, baseName).configureBlockFamily((BlockFamily.Builder blockFamily) -> {
+        return base(registries,
+                baseBlock,
+                baseName,
+                BlockSetType.DEFAULT_WOOD).configureBlockFamily((BlockFamily.Builder blockFamily) -> {
                     blockFamily.recipeGroupPrefix("wooden").recipeUnlockedBy("has_planks");
                 })
                 .generateFor(BlockSetVariant.LOG)
@@ -303,14 +287,6 @@ public interface BlockSetFamily {
     }
 
     /**
-     * Registers the {@link BlockSetType} and {@link WoodType} of this family.
-     */
-    default void register() {
-        BlockSetType.register(this.getBlockSetType());
-        WoodType.register(this.getWoodType());
-    }
-
-    /**
      * Registers the generated blocks of this family with a block entity type via the given consumer.
      *
      * @param consumer the consumer accepting a block entity type and the block it applies to
@@ -346,21 +322,6 @@ public interface BlockSetFamily {
             Vector2ic flammable = flammableVariants.get(variant);
             if (flammable != null) {
                 context.registerFlammable(holder, flammable.x(), flammable.y());
-            }
-        });
-    }
-
-    /**
-     * Registers dispense behaviors for the generated entity variants of this family.
-     *
-     * @param variants the dispense behaviors mapped by block set variant
-     * @see #VARIANT_DISPENSE_BEHAVIOR
-     */
-    default void registerFor(Map<BlockSetVariant, Function<Holder<EntityType<?>>, DispenseItemBehavior>> variants) {
-        this.getGeneratedEntityVariants().forEach((BlockSetVariant variant, Holder.Reference<EntityType<?>> holder) -> {
-            Function<Holder<EntityType<?>>, DispenseItemBehavior> behaviorFactory = variants.get(variant);
-            if (behaviorFactory != null) {
-                DispenserBlock.registerBehavior(this.getItem(variant).value(), behaviorFactory.apply(holder));
             }
         });
     }

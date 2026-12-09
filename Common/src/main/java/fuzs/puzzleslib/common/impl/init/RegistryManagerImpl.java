@@ -30,7 +30,7 @@ public abstract class RegistryManagerImpl implements RegistryManager, Freezable 
     }
 
     @Override
-    public Identifier makeKey(String path) {
+    public Identifier id(String path) {
         Preconditions.checkArgument(StringUtils.isNotEmpty(path), "path is invalid");
         return Identifier.fromNamespaceAndPath(this.modId, path);
     }
@@ -74,7 +74,7 @@ public abstract class RegistryManagerImpl implements RegistryManager, Freezable 
     public Holder.Reference<CreativeModeTab> registerCreativeModeTab(String path, Supplier<ItemStack> iconSupplier, UnaryOperator<CreativeModeTab.DisplayItemsGenerator> displayItems, boolean hasSearchBar) {
         return this.register(Registries.CREATIVE_MODE_TAB, path, () -> {
             CreativeModeTab.Builder builder = this.getCreativeModeTabBuilder(hasSearchBar);
-            builder.title(CreativeModeTabHelper.getTitle(this.makeKey(path)));
+            builder.title(CreativeModeTabHelper.getTitle(this.id(path)));
             builder.icon(iconSupplier);
             builder.displayItems((CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) -> {
                 Collection<ItemStack> tabContents = ItemStackLinkedSet.createTypeAndComponentsSet();

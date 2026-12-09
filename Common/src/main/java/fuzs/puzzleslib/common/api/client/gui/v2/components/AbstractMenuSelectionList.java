@@ -5,15 +5,14 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import fuzs.puzzleslib.common.api.client.gui.v2.ScreenHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,16 +50,16 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
     }
 
     @Override
-    protected void extractScrollbar(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractScrollbar(GuiGraphicsExtractor graphics) {
         Identifier sprite = this.scrollable() ? SCROLLER_SPRITE : SCROLLER_DISABLED_SPRITE;
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 sprite,
                 this.scrollBarX(),
                 this.scrollBarY(),
                 this.scrollerWidth(),
                 this.scrollerHeight());
-        if (this.isOverScrollbar(mouseX, mouseY)) {
-            guiGraphics.requestCursor(this.pickCursorType());
+        if (this.isOverScrollbar(graphics.mouseX(), graphics.mouseY())) {
+            graphics.requestCursor(this.pickCursorType());
         }
     }
 
@@ -73,12 +72,12 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
     }
 
     @Override
-    protected void extractListSeparators(GuiGraphicsExtractor guiGraphics) {
+    protected void extractListSeparators(GuiGraphicsExtractor graphics) {
         // NO-OP
     }
 
     @Override
-    protected void extractListBackground(GuiGraphicsExtractor guiGraphics) {
+    protected void extractListBackground(GuiGraphicsExtractor graphics) {
         // NO-OP
     }
 
@@ -144,7 +143,7 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
         double scrollOffset =
                 (mouseButtonEvent.y() - this.getY() - this.scrollerHeight() / 2.0) / (this.scrollbarHeight()
                         - this.scrollerHeight());
-        this.setScrollAmount(Mth.clamp(scrollOffset, 0.0, 1.0) * this.maxScrollAmount());
+        this.setScrollAmount(Math.clamp(scrollOffset, 0.0, 1.0) * this.maxScrollAmount());
     }
 
     @Override
@@ -153,13 +152,13 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
     }
 
     @Override
-    protected boolean isOverScrollbar(double mouseX, double mouseY) {
+    protected boolean isOverScrollbar(double x, double y) {
         return ScreenHelper.isHovering(this.scrollBarX(),
                 this.getY(),
                 this.scrollbarWidth(),
                 this.scrollbarHeight(),
-                mouseX,
-                mouseY);
+                x,
+                y);
     }
 
     @Override
@@ -196,10 +195,10 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean isHovering) {
             for (AbstractWidget abstractWidget : this.children) {
                 abstractWidget.setY(this.getContentY());
-                abstractWidget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+                abstractWidget.extractRenderState(graphics);
             }
         }
 

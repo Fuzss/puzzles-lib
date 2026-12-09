@@ -2,18 +2,20 @@ package fuzs.puzzleslib.common.api.init.v3.registry;
 
 import com.google.common.collect.ImmutableSet;
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import fuzs.puzzleslib.common.api.core.v1.util.EnvironmentAwareBuilder;
 import fuzs.puzzleslib.common.impl.core.ModContext;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -25,7 +27,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -33,6 +35,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -42,8 +46,6 @@ import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -56,7 +58,7 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 import net.minecraft.world.level.gamerules.GameRuleType;
 import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.Collections;
 import java.util.Objects;
@@ -82,6 +84,14 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     }
 
     /**
+     * Create a new {@link Identifier} for the set mod id.
+     *
+     * @param path path for location
+     * @return identifier for set namespace
+     */
+    Identifier id(String path);
+
+    /**
      * Creates a new {@link ResourceKey} for a provided registry from the given path.
      *
      * @param registryKey key for registry to create {@link ResourceKey} for
@@ -90,17 +100,9 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      * @return {@link ResourceKey} for path
      */
     @SuppressWarnings("unchecked")
-    default <T> ResourceKey<T> makeResourceKey(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
-        return ResourceKey.create((ResourceKey<Registry<T>>) registryKey, this.makeKey(path));
+    default <T> ResourceKey<T> key(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
+        return ResourceKey.create((ResourceKey<Registry<T>>) registryKey, this.id(path));
     }
-
-    /**
-     * Create a new {@link Identifier} for the set mod id.
-     *
-     * @param path path for location
-     * @return identifier for set namespace
-     */
-    Identifier makeKey(String path);
 
     /**
      * Creates a lazy holder reference that will update when used.
@@ -145,8 +147,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     default Holder.Reference<Block> registerBlock(String path, Function<BlockBehaviour.Properties, Block> blockFactory, Supplier<BlockBehaviour.Properties> blockPropertiesSupplier) {
         return this.register(Registries.BLOCK,
                 path,
-                () -> blockFactory.apply(blockPropertiesSupplier.get()
-                        .setId(this.makeResourceKey(Registries.BLOCK, path))));
+                () -> blockFactory.apply(blockPropertiesSupplier.get().setId(this.key(Registries.BLOCK, path))));
     }
 
     /**
@@ -192,8 +193,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     default Holder.Reference<Item> registerItem(String path, Function<Item.Properties, Item> itemFactory, Supplier<Item.Properties> itemPropertiesSupplier) {
         return this.register(Registries.ITEM,
                 path,
-                () -> itemFactory.apply(itemPropertiesSupplier.get()
-                        .setId(this.makeResourceKey(Registries.ITEM, path))));
+                () -> itemFactory.apply(itemPropertiesSupplier.get().setId(this.key(Registries.ITEM, path))));
     }
 
     /**
@@ -249,11 +249,49 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      *
      * @param entityTypeHolder the entity type holder
      * @return the holder reference
+     *
+     * @see Items#registerSpawnEgg(ResourceKey, EntityType)
      */
     default Holder.Reference<Item> registerSpawnEggItem(Holder<? extends EntityType<? extends Mob>> entityTypeHolder) {
         return this.registerItem(entityTypeHolder.unwrapKey().orElseThrow().identifier().getPath() + "_spawn_egg",
                 SpawnEggItem::new,
-                () -> new Item.Properties().spawnEgg(entityTypeHolder.value()));
+                () -> new Item.Properties().spawns(entityTypeHolder.value()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    }
+
+    /**
+     * Registers a boat item for an entity type.
+     *
+     * @param path             the registered name
+     * @param entityTypeHolder the entity type holder
+     * @return the holder reference
+     *
+     * @see Items#registerBoat(ResourceKey, EntityType)
+     */
+    default Holder.Reference<Item> registerBoatItem(String path, Holder<? extends EntityType<? extends AbstractBoat>> entityTypeHolder) {
+        return this.registerItem(path,
+                BoatItem::new,
+                () -> new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+                        .stacksTo(1)
+                        .spawns(entityTypeHolder.value())
+                        .dispensed(DispenseBehaviorIds.BOAT));
+    }
+
+    /**
+     * Registers a boat item for an entity type.
+     *
+     * @param path             the registered name
+     * @param entityTypeHolder the entity type holder
+     * @return the holder reference
+     *
+     * @see Items#registerMinecart(ResourceKey, EntityType)
+     */
+    default Holder.Reference<Item> registerMinecartItem(String path, Holder<? extends EntityType<? extends AbstractMinecart>> entityTypeHolder) {
+        return this.registerItem(path,
+                BoatItem::new,
+                () -> new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
+                        .stacksTo(1)
+                        .spawns(entityTypeHolder.value())
+                        .dispensed(DispenseBehaviorIds.BOAT));
     }
 
     /**
@@ -344,7 +382,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      */
     default Holder.Reference<SoundEvent> registerSoundEvent(String path) {
         return this.register(Registries.SOUND_EVENT, path, () -> {
-            return SoundEvent.createVariableRangeEvent(this.makeKey(path));
+            return SoundEvent.createVariableRangeEvent(this.id(path));
         });
     }
 
@@ -368,16 +406,6 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      */
     default Holder.Reference<Potion> registerPotion(String path, Function<String, Potion> potionFactory) {
         return this.register(Registries.POTION, path, () -> potionFactory.apply(path));
-    }
-
-    /**
-     * Register an enchantment.
-     *
-     * @param path the registered name
-     * @return the holder reference
-     */
-    default ResourceKey<Enchantment> registerEnchantment(String path) {
-        return this.makeResourceKey(Registries.ENCHANTMENT, path);
     }
 
     /**
@@ -407,7 +435,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
         return this.register((ResourceKey<Registry<EntityType<T>>>) (ResourceKey<?>) Registries.ENTITY_TYPE,
                 path,
                 () -> {
-                    return entityTypeSupplier.get().build(this.makeResourceKey(Registries.ENTITY_TYPE, path));
+                    return entityTypeSupplier.get().build(this.key(Registries.ENTITY_TYPE, path));
                 });
     }
 
@@ -534,7 +562,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      */
     default <T extends Recipe<?>> Holder.Reference<RecipeType<T>> registerRecipeType(String path) {
         return this.register(Registries.RECIPE_TYPE, path, () -> {
-            Identifier identifier = this.makeKey(path);
+            Identifier identifier = this.id(path);
             return new RecipeType<>() {
                 @Override
                 public String toString() {
@@ -552,7 +580,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      */
     default Holder.Reference<RecipeBookCategory> registerRecipeBookCategory(String path) {
         return this.register(Registries.RECIPE_BOOK_CATEGORY, path, () -> {
-            Identifier identifier = this.makeKey(path);
+            Identifier identifier = this.id(path);
             return new RecipeBookCategory() {
                 @Override
                 public String toString() {
@@ -638,7 +666,7 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     default Holder.Reference<Attribute> registerAttribute(String path, double defaultValue, double minValue, double maxValue, boolean syncable, Attribute.Sentiment sentiment) {
         Objects.requireNonNull(sentiment, "sentiment is null");
         return this.register(Registries.ATTRIBUTE, path, () -> {
-            String descriptionId = this.makeKey(path).toLanguageKey(Registries.elementsDirPath(Registries.ATTRIBUTE));
+            String descriptionId = this.id(path).toLanguageKey(Registries.elementsDirPath(Registries.ATTRIBUTE));
             return new RangedAttribute(descriptionId, defaultValue, minValue, maxValue).setSyncable(syncable)
                     .setSentiment(sentiment);
         });
@@ -647,17 +675,17 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     /**
      * Register a boolean based {@link GameRule}.
      *
-     * @param path             the registered name
-     * @param gameRuleCategory the category for the game rules screen shown during world creation
-     * @param defaultValue     the default value for the game rule
+     * @param path         the registered name
+     * @param category     the category for the game rules screen shown during world creation
+     * @param defaultValue the default value for the game rule
      * @return the game rule holder reference
      */
-    default Holder.Reference<GameRule<Boolean>> registerGameRule(String path, GameRuleCategory gameRuleCategory, boolean defaultValue) {
+    default Holder.Reference<GameRule<Boolean>> registerGameRule(String path, GameRuleCategory category, boolean defaultValue) {
         return this.register(Registries.GAME_RULE,
                 path,
-                () -> new GameRule<>(gameRuleCategory,
+                () -> new GameRule<>(category,
                         GameRuleType.BOOL,
-                        BoolArgumentType.bool(),
+                        BooleanArgument.INSTANCE,
                         GameRuleTypeVisitor::visitBoolean,
                         Codec.BOOL,
                         (Boolean value) -> value ? 1 : 0,
@@ -668,34 +696,56 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     /**
      * Register an integer based {@link GameRule}.
      *
-     * @param path             the registered name
-     * @param gameRuleCategory the category for the game rules screen shown during world creation
-     * @param defaultValue     the default value for the game rule
+     * @param path         the registered name
+     * @param category     the category for the game rules screen shown during world creation
+     * @param defaultValue the default value for the game rule
+     * @param min          the minimum value for this rule
      * @return the game rule holder reference
+     *
+     * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int, int)
      */
-    default Holder.Reference<GameRule<Integer>> registerGameRule(String path, GameRuleCategory gameRuleCategory, int defaultValue) {
-        return this.registerGameRule(path, gameRuleCategory, defaultValue, 0, Integer.MAX_VALUE);
+    default Holder.Reference<GameRule<Integer>> registerGameRule(String path, GameRuleCategory category, int defaultValue, int min) {
+        return this.registerGameRule(path, category, defaultValue, MinMaxBounds.Bounds.atLeast(min));
     }
 
     /**
      * Register an integer based {@link GameRule}.
      *
-     * @param path             the registered name
-     * @param gameRuleCategory the category for the game rules screen shown during world creation
-     * @param defaultValue     the default value for the game rule
-     * @param minValue         the minimum value for this rule
-     * @param maxValue         the maximum value for this rule
+     * @param path         the registered name
+     * @param category     the category for the game rules screen shown during world creation
+     * @param defaultValue the default value for the game rule
+     * @param min          the minimum value for this rule
+     * @param max          the maximum value for this rule
      * @return the game rule holder reference
+     *
+     * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int, int, int)
      */
-    default Holder.Reference<GameRule<Integer>> registerGameRule(String path, GameRuleCategory gameRuleCategory, int defaultValue, int minValue, int maxValue) {
+    default Holder.Reference<GameRule<Integer>> registerGameRule(String path, GameRuleCategory category, int defaultValue, int min, int max) {
+        return this.registerGameRule(path, category, defaultValue, MinMaxBounds.Bounds.between(min, max));
+    }
+
+    /**
+     * Register an integer based {@link GameRule}.
+     *
+     * @param path         the registered name
+     * @param category     the category for the game rules screen shown during world creation
+     * @param defaultValue the default value for the game rule
+     * @param min          the minimum value for this rule
+     * @param max          the maximum value for this rule
+     * @return the game rule holder reference
+     *
+     * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int,
+     *         MinMaxBounds.Bounds, FeatureFlagSet)
+     */
+    default Holder.Reference<GameRule<Integer>> registerGameRule(String path, GameRuleCategory category, int defaultValue, MinMaxBounds.Bounds<Integer> bounds) {
         return this.register(Registries.GAME_RULE,
                 path,
-                () -> new GameRule<>(gameRuleCategory,
+                () -> new GameRule<>(category,
                         GameRuleType.INT,
-                        IntegerArgumentType.integer(minValue, maxValue),
+                        new IntegerArgument(bounds),
                         GameRuleTypeVisitor::visitInteger,
-                        Codec.intRange(minValue, maxValue),
-                        integer -> integer,
+                        ExtraCodecs.inRange(Codec.INT, bounds.asRange()),
+                        (Integer integer) -> integer,
                         defaultValue,
                         FeatureFlagSet.of()));
     }
@@ -713,36 +763,6 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier);
 
     /**
-     * Creates a new {@link ResourceKey} for a {@link DamageType}.
-     *
-     * @param path path for new resource key
-     * @return new resource key
-     */
-    default ResourceKey<DamageType> registerDamageType(String path) {
-        return this.makeResourceKey(Registries.DAMAGE_TYPE, path);
-    }
-
-    /**
-     * Creates a new {@link ResourceKey} for a {@link net.minecraft.world.item.equipment.trim.TrimMaterial}.
-     *
-     * @param path path for new resource key
-     * @return new resource key
-     */
-    default ResourceKey<TrimMaterial> registerTrimMaterial(String path) {
-        return this.makeResourceKey(Registries.TRIM_MATERIAL, path);
-    }
-
-    /**
-     * Creates a new {@link ResourceKey} for a {@link LootTable}.
-     *
-     * @param path path for new resource key
-     * @return new resource key
-     */
-    default ResourceKey<LootTable> registerLootTable(String path) {
-        return this.makeResourceKey(Registries.LOOT_TABLE, path);
-    }
-
-    /**
      * Creates an empty tag in the corresponding registry, so that the tag can be used during data generation via
      * {@link net.minecraft.core.HolderGetter#get(TagKey)} and
      * {@link net.minecraft.core.HolderGetter#getOrThrow(TagKey)}.
@@ -750,5 +770,5 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      * @param <T> the registry type
      * @param key the tag key
      */
-    <T> void bootstrapTag(TagKey<T> key);
+    <T> void bootstrap(TagKey<T> key);
 }

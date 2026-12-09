@@ -259,7 +259,7 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
                         && minecraft.player.connection.getListedOnlinePlayers().size() <= 1 && objective == null) {
                     minecraft.gui.hud.getTabList().setVisible(true);
                     minecraft.gui.hud.getTabList()
-                            .extractRenderState(guiGraphics, guiGraphics.guiWidth(), scoreboard, null);
+                            .extractRenderState(guiGraphics);
                 } else {
                     layer.extractRenderState(guiGraphics, deltaTracker);
                 }

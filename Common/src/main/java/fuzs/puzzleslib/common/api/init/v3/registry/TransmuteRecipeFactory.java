@@ -17,7 +17,7 @@ public interface TransmuteRecipeFactory<T extends CraftingRecipe, S extends Craf
     S apply(ResourceKey<RecipeSerializer<?>> recipeSerializer, T craftingRecipe, Ingredient ingredient);
 
     static <R1 extends CraftingRecipe, R2 extends CraftingRecipe & CustomTransmuteRecipe> Holder.Reference<RecipeSerializer<R2>> register(RegistryManager registryManager, String serializerId, RecipeSerializer<R1> serializer, TransmuteRecipeFactory<R1, R2> factory) {
-        ResourceKey<RecipeSerializer<?>> resourceKey = registryManager.makeResourceKey(Registries.RECIPE_SERIALIZER,
+        ResourceKey<RecipeSerializer<?>> resourceKey = registryManager.key(Registries.RECIPE_SERIALIZER,
                 serializerId);
         return registryManager.register(Registries.RECIPE_SERIALIZER,
                 resourceKey.identifier().getPath(),

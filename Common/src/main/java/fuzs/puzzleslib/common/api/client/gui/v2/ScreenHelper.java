@@ -28,24 +28,6 @@ public final class ScreenHelper {
     }
 
     /**
-     * @return the current mouse x-position
-     */
-    public static int getMouseX() {
-        Minecraft minecraft = Minecraft.getInstance();
-        return (int) (minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow()
-                .getScreenWidth());
-    }
-
-    /**
-     * @return the current mouse y-position
-     */
-    public static int getMouseY() {
-        Minecraft minecraft = Minecraft.getInstance();
-        return (int) (minecraft.mouseHandler.ypos() * minecraft.getWindow().getGuiScaledHeight() / minecraft.getWindow()
-                .getScreenHeight());
-    }
-
-    /**
      * @param mouseButtonEvent the mouse button event
      * @return is this a double click
      */

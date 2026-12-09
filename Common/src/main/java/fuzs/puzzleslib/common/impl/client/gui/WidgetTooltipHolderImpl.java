@@ -148,8 +148,11 @@ public final class WidgetTooltipHolderImpl extends WidgetTooltipHolder {
     }
 
     @Override
-    public ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean hovering, boolean focused) {
-        ClientTooltipPositioner tooltipPositioner = super.createTooltipPositioner(screenRectangle, hovering, focused);
+    public ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean isHovered, boolean isFocused, boolean besideCursor) {
+        ClientTooltipPositioner tooltipPositioner = super.createTooltipPositioner(screenRectangle,
+                isHovered,
+                isFocused,
+                besideCursor);
         if (this.tooltipPositionerFactory != null) {
             return this.tooltipPositionerFactory.apply(tooltipPositioner, this.abstractWidget);
         } else {

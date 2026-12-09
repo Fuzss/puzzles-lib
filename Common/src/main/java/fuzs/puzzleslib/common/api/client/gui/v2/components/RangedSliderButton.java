@@ -3,7 +3,6 @@ package fuzs.puzzleslib.common.api.client.gui.v2.components;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * An extension to {@link AbstractSliderButton} that supports values within any range, therefore requiring minimum and
@@ -71,7 +70,7 @@ public abstract class RangedSliderButton extends AbstractSliderButton {
      */
     public void setRelativeValue(double value) {
         double oldValue = this.value;
-        this.value = Mth.clamp(value, 0.0F, 1.0F);
+        this.value = Math.clamp(value, 0.0F, 1.0F);
         if (oldValue != this.value) {
             this.applyValue();
         }

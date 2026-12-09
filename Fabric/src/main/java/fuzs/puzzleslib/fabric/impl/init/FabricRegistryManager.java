@@ -52,7 +52,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     public <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
         this.isWritableOrThrow();
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
-        ResourceKey<T> resourceKey = this.makeResourceKey(registryKey, path);
+        ResourceKey<T> resourceKey = this.key(registryKey, path);
         return new LazyHolder<>(registryKey, resourceKey, () -> {
             Holder.Reference<T> holder = registry.getOrThrow(resourceKey);
             if (!holder.isBound()) {
@@ -72,9 +72,9 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
         Holder.Reference<T> holder;
         if (skipRegistration) {
-            holder = registry.getOrThrow(this.makeResourceKey(registryKey, path));
+            holder = registry.getOrThrow(this.key(registryKey, path));
         } else {
-            holder = Registry.registerForHolder(registry, this.makeKey(path), value);
+            holder = Registry.registerForHolder(registry, this.id(path), value);
         }
 
         // bind the value immediately, so we can use it
@@ -110,7 +110,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
 
     @Override
     public Holder.Reference<PoiType> registerPoiType(String path, int maxTickets, int validRange, Supplier<Set<BlockState>> matchingBlockStates) {
-        ResourceKey<PoiType> id = this.makeResourceKey(Registries.POINT_OF_INTEREST_TYPE, path);
+        ResourceKey<PoiType> id = this.key(Registries.POINT_OF_INTEREST_TYPE, path);
         return this.register(Registries.POINT_OF_INTEREST_TYPE, path, () -> {
             return PoiTypes.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE,
                     id,
@@ -123,14 +123,14 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     @Override
     public <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>> Holder.Reference<ArgumentTypeInfo<?, ?>> registerArgumentType(String path, Class<? extends A> argumentClass, ArgumentTypeInfo<A, T> argumentTypeInfo) {
         return this.register(Registries.COMMAND_ARGUMENT_TYPE, path, () -> {
-            ArgumentTypeRegistry.registerArgumentType(this.makeKey(path), argumentClass, argumentTypeInfo);
+            ArgumentTypeRegistry.registerArgumentType(this.id(path), argumentClass, argumentTypeInfo);
             return argumentTypeInfo;
         }, true);
     }
 
     @Override
     public <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier) {
-        ResourceKey<EntityDataSerializer<T>> resourceKey = this.makeResourceKey(ENTITY_DATA_SERIALIZERS_REGISTRY_KEY,
+        ResourceKey<EntityDataSerializer<T>> resourceKey = this.key(ENTITY_DATA_SERIALIZERS_REGISTRY_KEY,
                 path);
         Holder.Reference<EntityDataSerializer<T>> holder = new StandAloneHolder<>(resourceKey,
                 entityDataSerializerSupplier.get());
@@ -139,7 +139,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     }
 
     @Override
-    public <T> void bootstrapTag(TagKey<T> key) {
+    public <T> void bootstrap(TagKey<T> key) {
         this.isWritableOrThrow();
         Objects.requireNonNull(key, "key is null");
         Registry<T> registry = LookupHelper.getRegistry(key.registry()).orElse(null);
