@@ -350,18 +350,6 @@ accessible  method  net/minecraft/client/renderer/entity/layers/HumanoidArmorLay
 accessible  field   net/minecraft/client/resources/language/ClientLanguage  storage Ljava/util/Map;
 mutable field   net/minecraft/client/resources/language/ClientLanguage  storage Ljava/util/Map;
 accessible  method  net/minecraft/client/resources/model/BlockStateModelLoader  loadBlockStateDefinitionStack   (Lnet/minecraft/resources/Identifier;Lnet/minecraft/world/level/block/state/StateDefinition;Ljava/util/List;)Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;
-accessible  field   net/minecraft/client/resources/model/ModelBakery    entityModelSet  Lnet/minecraft/client/model/geom/EntityModelSet;
-accessible  field   net/minecraft/client/resources/model/ModelBakery    missingModel    Lnet/minecraft/client/resources/model/ResolvedModel;
-accessible  field   net/minecraft/client/resources/model/ModelBakery    playerSkinRenderCache   Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
-accessible  field   net/minecraft/client/resources/model/ModelBakery    resolvedModels  Ljava/util/Map;
-accessible  field   net/minecraft/client/resources/model/ModelBakery    sprites Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
-accessible  class   net/minecraft/client/resources/model/ModelBakery$InternerImpl
-accessible  method  net/minecraft/client/resources/model/ModelBakery$InternerImpl   <init>  ()V
-accessible  field   net/minecraft/client/resources/model/ModelDiscovery uncachedResolver    Lit/unimi/dsi/fastutil/objects/Object2ObjectFunction;
-mutable field   net/minecraft/client/resources/model/ModelDiscovery uncachedResolver    Lit/unimi/dsi/fastutil/objects/Object2ObjectFunction;
-accessible  method  net/minecraft/client/resources/model/ModelDiscovery createAndQueueWrapper   (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/resources/model/UnbakedModel;)Lnet/minecraft/client/resources/model/ModelDiscovery$ModelWrapper;
-accessible  class   net/minecraft/client/resources/model/ModelDiscovery$ModelWrapper
-extendable  method  net/minecraft/client/resources/model/sprite/MaterialBaker   bake    (Lnet/minecraft/client/resources/model/sprite/Material;)Lnet/minecraft/client/resources/model/sprite/Material$Baked;
 accessible  method  net/minecraft/core/Holder$Reference bindTags    (Ljava/util/Collection;)V
 accessible  method  net/minecraft/core/Holder$Reference bindValue   (Ljava/lang/Object;)V
 accessible  field   net/minecraft/core/component/DataComponentMap$Builder   map Lit/unimi/dsi/fastutil/objects/Reference2ObjectMap;
