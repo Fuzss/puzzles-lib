@@ -1,17 +1,15 @@
 package fuzs.puzzleslib.fabric.impl.init;
 
-import com.mojang.brigadier.arguments.ArgumentType;
 import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
 import fuzs.puzzleslib.common.api.init.v3.registry.MenuSupplierWithData;
 import fuzs.puzzleslib.common.impl.init.LazyHolder;
 import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.common.impl.init.StandAloneHolder;
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -115,11 +113,8 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     }
 
     @Override
-    public <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>> Holder.Reference<ArgumentTypeInfo<?, ?>> registerArgumentType(String path, Class<? extends A> argumentClass, ArgumentTypeInfo<A, T> argumentTypeInfo) {
-        return this.register(Registries.COMMAND_ARGUMENT_TYPE, path, () -> {
-            ArgumentTypeRegistry.registerArgumentType(this.id(path), argumentClass, argumentTypeInfo);
-            return argumentTypeInfo;
-        }, true);
+    public <A extends SerializableArgument<?>> Holder.Reference<SerializableArgument.Type<?>> registerArgumentType(String path, SerializableArgument.Type<A> type) {
+        return this.register(Registries.COMMAND_ARGUMENT_TYPE, path, () -> type);
     }
 
     @Override

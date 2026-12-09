@@ -1,7 +1,6 @@
 package fuzs.puzzleslib.common.api.init.v3.registry;
 
 import com.google.common.collect.ImmutableSet;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import fuzs.puzzleslib.common.api.core.v1.util.EnvironmentAwareBuilder;
@@ -9,8 +8,7 @@ import fuzs.puzzleslib.common.impl.core.ModContext;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -530,27 +528,12 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
     /**
      * Register an argument type.
      *
-     * @param path          the registered name
-     * @param argumentClass argument type class
-     * @param argumentType  argument type factory
-     * @param <A>           argument type
+     * @param path the registered name
+     * @param type argument type
+     * @param <A>  argument type
      * @return the holder reference
      */
-    default <A extends ArgumentType<?>> Holder.Reference<ArgumentTypeInfo<?, ?>> registerArgumentType(String path, Class<? extends A> argumentClass, Supplier<A> argumentType) {
-        return this.registerArgumentType(path, argumentClass, SingletonArgumentInfo.contextFree(argumentType));
-    }
-
-    /**
-     * Register an argument type.
-     *
-     * @param path             the registered name
-     * @param argumentClass    argument type class
-     * @param argumentTypeInfo argument type info
-     * @param <A>              argument type
-     * @param <T>              argument type info
-     * @return the holder reference
-     */
-    <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>> Holder.Reference<ArgumentTypeInfo<?, ?>> registerArgumentType(String path, Class<? extends A> argumentClass, ArgumentTypeInfo<A, T> argumentTypeInfo);
+    <A extends SerializableArgument<?>> Holder.Reference<SerializableArgument.Type<?>> registerArgumentType(String path, SerializableArgument.Type<A> type);
 
     /**
      * Register a type of recipe.

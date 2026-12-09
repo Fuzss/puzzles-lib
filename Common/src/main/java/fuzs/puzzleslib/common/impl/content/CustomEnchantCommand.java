@@ -1,15 +1,15 @@
 package fuzs.puzzleslib.common.impl.content;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -48,23 +48,22 @@ public class CustomEnchantCommand {
     private static final SimpleCommandExceptionType ERROR_NOTHING_HAPPENED = new SimpleCommandExceptionType(Component.translatable(
             "commands.enchant.failed"));
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("enchant")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("targets", EntityArgument.entities())
-                        .then(Commands.argument("enchantment",
-                                        ResourceArgument.resource(context, Registries.ENCHANTMENT))
+                        .then(Commands.argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
                                 .executes(commandContext -> enchant(commandContext.getSource(),
                                         EntityArgument.getEntities(commandContext, "targets"),
                                         ResourceArgument.getEnchantment(commandContext, "enchantment")))
                                 .then(
-                                        // restrict this to 255, enchantment levels above 255 are not supported in vanilla and will be reset to that anyway
-                                        // min of 0 wouldn't do anything in vanilla, but now we use it to remove enchantments
-                                        Commands.argument("level", IntegerArgumentType.integer(0, 255))
+                                        // Restrict this to 255, enchantment levels above 255 are not supported in vanilla and will be reset to that anyway.
+                                        // Minimum of zero wouldn't do anything in vanilla, but now we use it to remove enchantments.
+                                        Commands.argument("level", IntegerArgument.integer(0, 255))
                                                 .executes(commandContext -> enchant(commandContext.getSource(),
                                                         EntityArgument.getEntities(commandContext, "targets"),
                                                         ResourceArgument.getEnchantment(commandContext, "enchantment"),
-                                                        IntegerArgumentType.getInteger(commandContext, "level")))))));
+                                                        IntegerArgument.getInteger(commandContext, "level")))))));
     }
 
     private static int enchant(CommandSourceStack commandSourceStack, Collection<? extends Entity> collection, Holder<Enchantment> holder) throws CommandSyntaxException {
@@ -101,7 +100,8 @@ public class CustomEnchantCommand {
                         }
 
                         if (itemStack.is(Items.BOOK) && !mutable.keySet().isEmpty()) {
-                            // if there are more than one book in the item stack they are deleted, but that is fine since cheats are enabled anyway
+                            // If there are more than one book in the item stack they are deleted,
+                            // but that is fine since cheats are enabled anyway.
                             itemStack = itemStack.transmuteCopy(Items.ENCHANTED_BOOK, 1);
                         }
 

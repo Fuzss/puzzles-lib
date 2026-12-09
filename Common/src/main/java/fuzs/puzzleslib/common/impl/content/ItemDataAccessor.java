@@ -8,7 +8,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.NbtPathArgument;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -48,20 +48,20 @@ public class ItemDataAccessor implements DataAccessor {
                 if (itemStack.isEmpty()) {
                     throw ERROR_NO_ITEM.create(entity.getName().getString());
                 }
-                return new ItemDataAccessor(context.getSource().registryAccess(), itemStack);
+                return new ItemDataAccessor(context.getSource().holderLookups(), itemStack);
             });
 
-    private final RegistryAccess registryAccess;
+    private final HolderLookup.Provider holderLookups;
     private final ItemStack item;
 
-    public ItemDataAccessor(RegistryAccess registryAccess, ItemStack item) {
-        this.registryAccess = registryAccess;
+    public ItemDataAccessor(HolderLookup.Provider holderLookups, ItemStack item) {
+        this.holderLookups = holderLookups;
         this.item = item;
     }
 
     @Override
     public void setData(CompoundTag compoundTag) {
-        RegistryOps<Tag> registryOps = this.registryAccess.createSerializationContext(NbtOps.INSTANCE);
+        RegistryOps<Tag> registryOps = this.holderLookups.createSerializationContext(NbtOps.INSTANCE);
         DataComponentMap.CODEC.parse(registryOps, compoundTag)
                 .resultOrPartial()
                 .ifPresent((DataComponentMap updatedComponents) -> {
@@ -85,7 +85,7 @@ public class ItemDataAccessor implements DataAccessor {
 
     @Override
     public CompoundTag getData() {
-        RegistryOps<Tag> registryOps = this.registryAccess.createSerializationContext(NbtOps.INSTANCE);
+        RegistryOps<Tag> registryOps = this.holderLookups.createSerializationContext(NbtOps.INSTANCE);
         return DataComponentMap.CODEC.encodeStart(registryOps, this.item.getComponents())
                 .resultOrPartial(PuzzlesLib.LOGGER::error)
                 .map((Tag tag) -> tag instanceof CompoundTag compoundTag ? compoundTag : null)

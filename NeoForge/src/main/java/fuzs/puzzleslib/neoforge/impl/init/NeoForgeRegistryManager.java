@@ -2,13 +2,11 @@ package fuzs.puzzleslib.neoforge.impl.init;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.mojang.brigadier.arguments.ArgumentType;
 import fuzs.puzzleslib.common.api.init.v3.registry.MenuSupplierWithData;
 import fuzs.puzzleslib.common.impl.init.LazyHolder;
 import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.neoforge.api.core.v1.NeoForgeModContainerHelper;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -107,11 +105,8 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     }
 
     @Override
-    public <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>> Holder.Reference<ArgumentTypeInfo<?, ?>> registerArgumentType(String path, Class<? extends A> argumentClass, ArgumentTypeInfo<A, T> argumentTypeInfo) {
-        return this.register(Registries.COMMAND_ARGUMENT_TYPE, path, () -> {
-            ArgumentTypeInfos.registerByClass((Class<A>) argumentClass, argumentTypeInfo);
-            return argumentTypeInfo;
-        });
+    public <A extends SerializableArgument<?>> Holder.Reference<SerializableArgument.Type<?>> registerArgumentType(String path, SerializableArgument.Type<A> type) {
+        return this.register(Registries.COMMAND_ARGUMENT_TYPE, path, () -> type);
     }
 
     @Override
