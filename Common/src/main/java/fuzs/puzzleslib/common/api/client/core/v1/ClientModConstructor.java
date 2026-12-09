@@ -158,7 +158,7 @@ public interface ClientModConstructor {
     }
 
     /**
-     * @param context register new render pipelines to {@link net.minecraft.client.renderer.RenderPipelines}
+     * @param context register new render pipelines to {@link net.minecraft.client.renderer.pipeline.RenderPipelines}
      */
     default void onRegisterRenderPipelines(RenderPipelinesContext context) {
         // NO-OP

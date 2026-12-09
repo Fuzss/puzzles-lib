@@ -73,6 +73,7 @@ multiloader {
             "MinecraftFabricMixin",
             "MouseHandlerFabricMixin",
             "OptionsFabricMixin",
+            "RenderPipelinesFabricMixin",
             "SkullBlockRendererFabricMixin",
             "ToastComponentFabricMixin"
         )
