@@ -12,13 +12,11 @@ import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -119,18 +117,6 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     @Override
     public <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier) {
         return this.register(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, path, entityDataSerializerSupplier);
-    }
-
-    @Override
-    public <T> void bootstrap(TagKey<T> key) {
-        this.isWritableOrThrow();
-        Objects.requireNonNull(key, "key is null");
-        this.submitRegistrar((RegisterEvent event) -> {
-            Registry<T> registry = event.getRegistry(key.registry());
-            if (registry != null) {
-                BuiltInRegistries.acquireBootstrapRegistrationLookup(registry).getOrThrow(key);
-            }
-        });
     }
 
     @Override

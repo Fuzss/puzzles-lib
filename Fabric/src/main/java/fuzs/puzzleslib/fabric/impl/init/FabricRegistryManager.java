@@ -15,14 +15,12 @@ import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -112,11 +110,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     public Holder.Reference<PoiType> registerPoiType(String path, int maxTickets, int validRange, Supplier<Set<BlockState>> matchingBlockStates) {
         ResourceKey<PoiType> id = this.key(Registries.POINT_OF_INTEREST_TYPE, path);
         return this.register(Registries.POINT_OF_INTEREST_TYPE, path, () -> {
-            return PoiTypes.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE,
-                    id,
-                    matchingBlockStates.get(),
-                    maxTickets,
-                    validRange);
+            return PoiTypes.register(id, matchingBlockStates.get(), maxTickets, validRange).value();
         }, true);
     }
 
@@ -130,22 +124,11 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
 
     @Override
     public <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier) {
-        ResourceKey<EntityDataSerializer<T>> resourceKey = this.key(ENTITY_DATA_SERIALIZERS_REGISTRY_KEY,
-                path);
+        ResourceKey<EntityDataSerializer<T>> resourceKey = this.key(ENTITY_DATA_SERIALIZERS_REGISTRY_KEY, path);
         Holder.Reference<EntityDataSerializer<T>> holder = new StandAloneHolder<>(resourceKey,
                 entityDataSerializerSupplier.get());
         FabricEntityDataRegistry.register(holder.key().identifier(), holder.value());
         return holder;
-    }
-
-    @Override
-    public <T> void bootstrap(TagKey<T> key) {
-        this.isWritableOrThrow();
-        Objects.requireNonNull(key, "key is null");
-        Registry<T> registry = LookupHelper.getRegistry(key.registry()).orElse(null);
-        if (registry != null) {
-            BuiltInRegistries.acquireBootstrapRegistrationLookup(registry).getOrThrow(key);
-        }
     }
 
     @Override

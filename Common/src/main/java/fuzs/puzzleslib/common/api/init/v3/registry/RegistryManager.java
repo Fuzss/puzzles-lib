@@ -26,7 +26,6 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
@@ -761,14 +760,4 @@ public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager
      * @return the holder reference
      */
     <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier);
-
-    /**
-     * Creates an empty tag in the corresponding registry, so that the tag can be used during data generation via
-     * {@link net.minecraft.core.HolderGetter#get(TagKey)} and
-     * {@link net.minecraft.core.HolderGetter#getOrThrow(TagKey)}.
-     *
-     * @param <T> the registry type
-     * @param key the tag key
-     */
-    <T> void bootstrap(TagKey<T> key);
 }
