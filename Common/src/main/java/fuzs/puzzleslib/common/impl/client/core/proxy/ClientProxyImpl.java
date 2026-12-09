@@ -47,7 +47,7 @@ public interface ClientProxyImpl extends ProxyImpl {
 
     ClientTooltipComponent createImageComponent(TooltipComponent imageComponent);
 
-    boolean onRenderTooltip(GuiGraphicsExtractor guiGraphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner);
+    boolean onRenderTooltip(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner);
 
     MutableBakedQuad getMutableBakedQuad(BakedQuad bakedQuad);
 

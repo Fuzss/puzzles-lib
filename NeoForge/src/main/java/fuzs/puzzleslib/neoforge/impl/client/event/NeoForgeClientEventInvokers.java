@@ -115,8 +115,8 @@ public final class NeoForgeClientEventInvokers {
                     Objects.requireNonNull(context, "context is null");
                     Item item = (Item) context;
                     event.register(item,
-                            (GuiGraphicsExtractor guiGraphics, Font font, ItemStack itemStack, int posX, int posY) -> {
-                                callback.onExtractItemStackDecorations(guiGraphics, font, itemStack, posX, posY);
+                            (GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int posX, int posY) -> {
+                                callback.onExtractItemStackDecorations(graphics, font, itemStack, posX, posY);
                                 return false;
                             });
                 });

@@ -23,11 +23,11 @@ public final class RenderGuiEvents {
          * <p>
          * For rendering additional elements on the screen use {@link GuiLayersContext}.
          *
-         * @param guiGraphics  the gui graphics component
+         * @param graphics  the gui graphics component
          * @param deltaTracker the delta tracker, get the partial tick via
          *                     {@link DeltaTracker#getGameTimeDeltaPartialTick(boolean)} by passing {@code false}
          */
-        void onBeforeRenderGui(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker);
+        void onBeforeRenderGui(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker);
     }
 
     @FunctionalInterface
@@ -40,10 +40,10 @@ public final class RenderGuiEvents {
          * <p>
          * For rendering additional elements on the screen use {@link GuiLayersContext}.
          *
-         * @param guiGraphics  the gui graphics component
+         * @param graphics  the gui graphics component
          * @param deltaTracker the delta tracker, get the partial tick via
          *                     {@link DeltaTracker#getGameTimeDeltaPartialTick(boolean)} by passing {@code false}
          */
-        void onAfterRenderGui(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker);
+        void onAfterRenderGui(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker);
     }
 }

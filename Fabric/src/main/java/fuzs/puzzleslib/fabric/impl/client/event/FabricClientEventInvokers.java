@@ -92,11 +92,11 @@ public final class FabricClientEventInvokers {
         INSTANCE.register(ExtractItemStackDecorationsCallback.class,
                 ExtractItemDecorationsCallback.EVENT,
                 (ExtractItemStackDecorationsCallback callback, @Nullable Object context) -> {
-                    return (GuiGraphicsExtractor guiGraphics, Font font, ItemStack itemStack, int posX, int posY) -> {
+                    return (GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int posX, int posY) -> {
                         Objects.requireNonNull(context, "context is null");
                         Item item = (Item) context;
                         if (itemStack.is(item)) {
-                            callback.onExtractItemStackDecorations(guiGraphics, font, itemStack, posX, posY);
+                            callback.onExtractItemStackDecorations(graphics, font, itemStack, posX, posY);
                         }
                     };
                 });
@@ -134,17 +134,17 @@ public final class FabricClientEventInvokers {
             // register as late as possible, so we capture as many hud layers as possible
             net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register((Minecraft minecraft) -> {
                 HudElementRegistry.addFirst(PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                             if (!minecraft.gui.hud.isHidden()) {
-                                callback.onBeforeRenderGui(guiGraphics, deltaTracker);
+                                callback.onBeforeRenderGui(graphics, deltaTracker);
                             }
                         });
                 // the sleep layer is the only layer that renders when the gui is hidden
                 HudElementRegistry.attachElementBefore(VanillaHudElements.SLEEP,
                         PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                             if (minecraft.gui.hud.isHidden()) {
-                                callback.onBeforeRenderGui(guiGraphics, deltaTracker);
+                                callback.onBeforeRenderGui(graphics, deltaTracker);
                             }
                         });
             });
@@ -153,17 +153,17 @@ public final class FabricClientEventInvokers {
             // register as late as possible, so we capture as many hud layers as possible
             net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register((Minecraft minecraft) -> {
                 HudElementRegistry.addLast(PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                             if (!minecraft.gui.hud.isHidden()) {
-                                callback.onAfterRenderGui(guiGraphics, deltaTracker);
+                                callback.onAfterRenderGui(graphics, deltaTracker);
                             }
                         });
                 // the sleep layer is the only layer that renders when the gui is hidden
                 HudElementRegistry.attachElementAfter(VanillaHudElements.SLEEP,
                         PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                             if (minecraft.gui.hud.isHidden()) {
-                                callback.onAfterRenderGui(guiGraphics, deltaTracker);
+                                callback.onAfterRenderGui(graphics, deltaTracker);
                             }
                         });
             });

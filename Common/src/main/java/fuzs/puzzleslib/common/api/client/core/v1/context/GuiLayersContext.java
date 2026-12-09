@@ -162,9 +162,9 @@ public interface GuiLayersContext {
         /**
          * Renders the gui layer.
          *
-         * @param guiGraphics  the gui graphics
+         * @param graphics     the gui graphics
          * @param deltaTracker the delta tracker
          */
-        void extractRenderState(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker);
+        void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker);
     }
 }

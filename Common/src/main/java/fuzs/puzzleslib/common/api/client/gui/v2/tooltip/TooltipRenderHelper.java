@@ -101,68 +101,68 @@ public final class TooltipRenderHelper {
     /**
      * Renders a tooltip, accepts an item stack.
      *
-     * @param guiGraphics the gui graphics component
+     * @param graphics the gui graphics component
      * @param posX        position on x-axis, would be mouse cursor x for vanilla
      * @param posY        position on y-axis, would be mouse cursor y for vanilla
      * @param itemStack   the item stack to retrieve the tooltip from
      */
-    public static void renderTooltip(GuiGraphicsExtractor guiGraphics, int posX, int posY, ItemStack itemStack) {
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int posX, int posY, ItemStack itemStack) {
         Objects.requireNonNull(itemStack, "item stack is null");
-        renderTooltipComponents(guiGraphics, posX, posY, getTooltip(itemStack));
+        renderTooltipComponents(graphics, posX, posY, getTooltip(itemStack));
     }
 
     /**
      * Renders a tooltip, accepts a single text component and a single image component.
      *
-     * @param guiGraphics    the gui graphics component
+     * @param graphics    the gui graphics component
      * @param posX           position on x-axis, would be mouse cursor x for vanilla
      * @param posY           position on y-axis, would be mouse cursor y for vanilla
      * @param component      component to render in the tooltip
      * @param imageComponent image component to render in the tooltip
      */
-    public static void renderTooltip(GuiGraphicsExtractor guiGraphics, int posX, int posY, Component component, TooltipComponent imageComponent) {
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int posX, int posY, Component component, TooltipComponent imageComponent) {
         Objects.requireNonNull(component, "component is null");
         Objects.requireNonNull(imageComponent, "image component is null");
-        renderTooltip(guiGraphics, posX, posY, List.of(component), imageComponent);
+        renderTooltip(graphics, posX, posY, List.of(component), imageComponent);
     }
 
     /**
      * Renders a tooltip, accepts text components and a single image component, just like vanilla.
      *
-     * @param guiGraphics    the gui graphics component
+     * @param graphics    the gui graphics component
      * @param posX           position on x-axis, would be mouse cursor x for vanilla
      * @param posY           position on y-axis, would be mouse cursor y for vanilla
      * @param components     components to render in the tooltip
      * @param imageComponent image component to render in the tooltip
      */
-    public static void renderTooltip(GuiGraphicsExtractor guiGraphics, int posX, int posY, List<Component> components, TooltipComponent imageComponent) {
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int posX, int posY, List<Component> components, TooltipComponent imageComponent) {
         Objects.requireNonNull(imageComponent, "image component is null");
-        renderTooltip(guiGraphics, posX, posY, components, List.of(imageComponent));
+        renderTooltip(graphics, posX, posY, components, List.of(imageComponent));
     }
 
     /**
      * Renders a tooltip, accepts text components and does not include any image components.
      *
-     * @param guiGraphics the gui graphics component
+     * @param graphics the gui graphics component
      * @param posX        position on x-axis, would be mouse cursor x for vanilla
      * @param posY        position on y-axis, would be mouse cursor y for vanilla
      * @param components  components to render in the tooltip
      */
-    public static void renderTooltip(GuiGraphicsExtractor guiGraphics, int posX, int posY, List<Component> components) {
-        renderTooltip(guiGraphics, posX, posY, components, List.of());
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int posX, int posY, List<Component> components) {
+        renderTooltip(graphics, posX, posY, components, List.of());
     }
 
     /**
      * Renders a tooltip, accepts text components and multiple image components.
      *
-     * @param guiGraphics     the gui graphics component
+     * @param graphics     the gui graphics component
      * @param posX            position on x-axis, would be mouse cursor x for vanilla
      * @param posY            position on y-axis, would be mouse cursor y for vanilla
      * @param components      components to render in the tooltip
      * @param imageComponents image components to render in the tooltip
      */
-    public static void renderTooltip(GuiGraphicsExtractor guiGraphics, int posX, int posY, List<Component> components, List<TooltipComponent> imageComponents) {
-        renderTooltipComponents(guiGraphics, posX, posY, createClientComponents(components, imageComponents));
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int posX, int posY, List<Component> components, List<TooltipComponent> imageComponents) {
+        renderTooltipComponents(graphics, posX, posY, createClientComponents(components, imageComponents));
     }
 
     /**
@@ -232,14 +232,14 @@ public final class TooltipRenderHelper {
      * <p>
      * The behaviour is like using {@link DefaultTooltipPositioner#INSTANCE}.
      *
-     * @param guiGraphics       the gui graphics component
+     * @param graphics       the gui graphics component
      * @param posX              the position on x-axis; would be mouse cursor x for vanilla
      * @param posY              the position on y-axis; would be mouse cursor y for vanilla
      * @param tooltipComponents components to render in the tooltip
      * @see GuiGraphicsExtractor#tooltip(Font, List, int, int, ClientTooltipPositioner, Identifier, boolean)
      */
-    public static void renderTooltipComponents(GuiGraphicsExtractor guiGraphics, int posX, int posY, List<? extends ClientTooltipComponent> tooltipComponents) {
-        renderTooltipComponents(guiGraphics, posX, posY, tooltipComponents, null);
+    public static void renderTooltipComponents(GuiGraphicsExtractor graphics, int posX, int posY, List<? extends ClientTooltipComponent> tooltipComponents) {
+        renderTooltipComponents(graphics, posX, posY, tooltipComponents, null);
     }
 
     /**
@@ -252,18 +252,18 @@ public final class TooltipRenderHelper {
      * <p>
      * The behaviour is like using {@link DefaultTooltipPositioner#INSTANCE}.
      *
-     * @param guiGraphics       the gui graphics component
+     * @param graphics       the gui graphics component
      * @param posX              the position on x-axis; would be mouse cursor x for vanilla
      * @param posY              the position on y-axis; would be mouse cursor y for vanilla
      * @param tooltipComponents the components to render in the tooltip
      * @param tooltipStyle      the optional identifier for overriding the background and frame sprites of the tooltip
      * @see GuiGraphicsExtractor#tooltip(Font, List, int, int, ClientTooltipPositioner, Identifier, boolean)
      */
-    public static void renderTooltipComponents(GuiGraphicsExtractor guiGraphics, int posX, int posY, List<? extends ClientTooltipComponent> tooltipComponents, @Nullable Identifier tooltipStyle) {
+    public static void renderTooltipComponents(GuiGraphicsExtractor graphics, int posX, int posY, List<? extends ClientTooltipComponent> tooltipComponents, @Nullable Identifier tooltipStyle) {
 
         Font font = Minecraft.getInstance().font;
 
-        if (tooltipComponents.isEmpty() || onRenderTooltip(guiGraphics,
+        if (tooltipComponents.isEmpty() || onRenderTooltip(graphics,
                 font,
                 posX,
                 posY,
@@ -286,8 +286,8 @@ public final class TooltipRenderHelper {
         int originPosX = posX + 12;
         int originPosY = posY - 12;
 
-        guiGraphics.pose().pushMatrix();
-        TooltipRenderUtil.extractTooltipBackground(guiGraphics,
+        graphics.pose().pushMatrix();
+        TooltipRenderUtil.extractTooltipBackground(graphics,
                 originPosX,
                 originPosY,
                 lineWidth,
@@ -297,24 +297,24 @@ public final class TooltipRenderHelper {
         MutableInt currentPosY = new MutableInt(originPosY);
         for (int i = 0; i < tooltipComponents.size(); ++i) {
             ClientTooltipComponent component = tooltipComponents.get(i);
-            component.extractText(guiGraphics, font, originPosX, currentPosY.intValue());
+            component.extractText(graphics, font, originPosX, currentPosY.intValue());
             currentPosY.add(component.getHeight(font) + (i == 0 ? 2 : 0));
         }
 
         currentPosY.setValue(originPosY);
         for (int i = 0; i < tooltipComponents.size(); ++i) {
             ClientTooltipComponent component = tooltipComponents.get(i);
-            component.extractImage(font, originPosX, currentPosY.intValue(), lineWidth, lineHeight, guiGraphics);
+            component.extractImage(font, originPosX, currentPosY.intValue(), lineWidth, lineHeight, graphics);
             currentPosY.add(component.getHeight(font) + (i == 0 ? 2 : 0));
         }
 
-        guiGraphics.pose().popMatrix();
+        graphics.pose().popMatrix();
     }
 
     /**
      * Called just before a tooltip is drawn on a screen, allows for preventing the tooltip from drawing.
      *
-     * @param guiGraphics the gui graphics instance
+     * @param graphics the gui graphics instance
      * @param font        the font instance
      * @param mouseX      the x-position of the mouse cursor
      * @param mouseY      the y-position of the mouse cursor
@@ -322,7 +322,7 @@ public final class TooltipRenderHelper {
      * @param positioner  the positioner for placing the tooltip in relation to provided mouse coordinates
      * @return <code>true</code> to prevent the tooltip from rendering, allows for fully taking over rendering
      */
-    public static boolean onRenderTooltip(GuiGraphicsExtractor guiGraphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner) {
-        return ClientProxyImpl.get().onRenderTooltip(guiGraphics, font, mouseX, mouseY, components, positioner);
+    public static boolean onRenderTooltip(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner) {
+        return ClientProxyImpl.get().onRenderTooltip(graphics, font, mouseX, mouseY, components, positioner);
     }
 }

@@ -77,11 +77,11 @@ public record GuiLayersContextNeoForgeImpl(RegisterGuiLayersEvent event) impleme
             layerId = VANILLA_GUI_LAYERS.get(layerId);
             boolean isSleepOverlay = layerId.equals(VanillaGuiLayers.SLEEP_OVERLAY);
             this.event.wrapLayer(layerId, (GuiLayer guiLayer) -> {
-                return (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+                return (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                     // render condition is not inherited from the parent, add it back manually,
                     // since all are known for vanilla layers
                     if (isSleepOverlay || !Minecraft.getInstance().gui.hud.isHidden()) {
-                        guiLayerFactory.apply(guiLayer::render).extractRenderState(guiGraphics, deltaTracker);
+                        guiLayerFactory.apply(guiLayer::render).extractRenderState(graphics, deltaTracker);
                     }
                 };
             });

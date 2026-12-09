@@ -21,6 +21,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.client.gui.components.debug.DebugScreenProfile;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -39,7 +40,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.storage.LevelSummary;
 import net.minecraft.world.scores.DisplaySlot;
@@ -55,14 +56,21 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 public class PuzzlesLibClientDevelopment implements ClientModConstructor {
-    private static final Map<Identifier, DebugScreenEntryStatus> DEFAULT_DEBUG_SCREEN_PROFILE = Stream.of(
+    private static final Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus> DEFAULT_DEBUG_SCREEN_PROFILE = Stream.of(
                     DebugScreenEntries.BIOME,
+                    DebugScreenEntries.CHUNK_GENERATION_STATS,
+                    DebugScreenEntries.CHUNK_LOAD_STATUS,
                     DebugScreenEntries.CHUNK_RENDER_STATS,
+                    DebugScreenEntries.CHUNK_SECTION_STATUS,
+                    DebugScreenEntries.CHUNK_SOURCE_STATS,
+                    DebugScreenEntries.DAY_COUNT,
                     DebugScreenEntries.ENTITY_RENDER_STATS,
                     DebugScreenEntries.ENTITY_SPAWN_COUNTS,
                     DebugScreenEntries.FPS,
                     DebugScreenEntries.GAME_VERSION,
+                    DebugScreenEntries.HEIGHTMAP,
                     DebugScreenEntries.LIGHT_LEVELS,
+                    DebugScreenEntries.LIGHTMAP_TEXTURE,
                     DebugScreenEntries.LOCAL_DIFFICULTY,
                     DebugScreenEntries.LOOKING_AT_BLOCK_STATE,
                     DebugScreenEntries.LOOKING_AT_ENTITY,
@@ -71,15 +79,16 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
                     DebugScreenEntries.PARTICLE_RENDER_STATS,
                     DebugScreenEntries.PLAYER_POSITION,
                     DebugScreenEntries.PLAYER_SECTION_POSITION,
+                    DebugScreenEntries.PLAYER_SPEED,
                     DebugScreenEntries.SYSTEM_SPECS,
                     DebugScreenEntries.TPS)
             .collect(ImmutableMap.toImmutableMap(Function.identity(),
-                    (Identifier identifier) -> DebugScreenEntryStatus.IN_OVERLAY));
+                    (ResourceKey<DebugScreenEntry> key) -> DebugScreenEntryStatus.IN_OVERLAY));
 
     @Override
     public void onConstructMod() {
         registerEventHandlers();
-        DebugScreenEntries.PROFILES = ImmutableMap.<DebugScreenProfile, Map<Identifier, DebugScreenEntryStatus>>builder()
+        DebugScreenEntries.PROFILES = ImmutableMap.<DebugScreenProfile, Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>>builder()
                 .putAll(DebugScreenEntries.PROFILES)
                 .put(DebugScreenProfile.DEFAULT, DEFAULT_DEBUG_SCREEN_PROFILE)
                 .buildKeepingLast();
@@ -217,7 +226,7 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
         unbindKey(options.keyLoadHotbarActivator, optionsStillMissing);
         unbindKey(options.keySaveHotbarActivator, optionsStillMissing);
         unbindKey(options.keyCommand, optionsStillMissing);
-        unbindKey(options.keySocialInteractions, optionsStillMissing);
+        unbindKey(options.keyOtherPlayers, optionsStillMissing);
         unbindKey(options.keyAdvancements, optionsStillMissing);
         unbindKey(options.keyQuickActions, optionsStillMissing);
         unbindKey(options.keyFullscreen, optionsStillMissing);
@@ -251,17 +260,16 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
     @Override
     public void onRegisterGuiLayers(GuiLayersContext context) {
         context.replaceGuiLayer(GuiLayersContext.PLAYER_LIST, (GuiLayersContext.Layer layer) -> {
-            return (GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) -> {
+            return (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
                 Minecraft minecraft = Minecraft.getInstance();
                 Scoreboard scoreboard = minecraft.level.getScoreboard();
                 Objective objective = scoreboard.getDisplayObjective(DisplaySlot.LIST);
                 if (minecraft.options.keyPlayerList.isDown() && minecraft.isLocalServer()
                         && minecraft.player.connection.getListedOnlinePlayers().size() <= 1 && objective == null) {
                     minecraft.gui.hud.getTabList().setVisible(true);
-                    minecraft.gui.hud.getTabList()
-                            .extractRenderState(guiGraphics);
+                    minecraft.gui.hud.getTabList().extractRenderState(graphics);
                 } else {
-                    layer.extractRenderState(guiGraphics, deltaTracker);
+                    layer.extractRenderState(graphics, deltaTracker);
                 }
             };
         });

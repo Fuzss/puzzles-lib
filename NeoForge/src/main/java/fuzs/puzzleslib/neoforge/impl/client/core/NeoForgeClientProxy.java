@@ -90,13 +90,13 @@ public class NeoForgeClientProxy extends NeoForgeCommonProxy implements ClientPr
     }
 
     @Override
-    public boolean onRenderTooltip(GuiGraphicsExtractor guiGraphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner) {
+    public boolean onRenderTooltip(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner) {
         return ClientHooks.onRenderTooltipPre(ItemStack.EMPTY,
-                guiGraphics,
+                graphics,
                 mouseX,
                 mouseY,
-                guiGraphics.guiWidth(),
-                guiGraphics.guiHeight(),
+                graphics.guiWidth(),
+                graphics.guiHeight(),
                 components,
                 font,
                 positioner).isCanceled();

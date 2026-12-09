@@ -102,12 +102,12 @@ public final class ScreenEvents {
          * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor, int, int, float)}.
          *
          * @param screen      the currently displayed screen
-         * @param guiGraphics the gui graphics component
+         * @param graphics the gui graphics component
          * @param mouseX      the x-position of the mouse
          * @param mouseY      the y-position of the mouse
          * @param partialTick the partial tick time
          */
-        void onBeforeExtract(T screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick);
+        void onBeforeExtract(T screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
     }
 
     @FunctionalInterface
@@ -118,12 +118,12 @@ public final class ScreenEvents {
          * {@link Screen#extractBackground(GuiGraphicsExtractor, int, int, float)}.
          *
          * @param screen      the currently displayed screen
-         * @param guiGraphics the gui graphics component
+         * @param graphics the gui graphics component
          * @param mouseX      the x-position of the mouse
          * @param mouseY      the y-position of the mouse
          * @param partialTick the partial tick time
          */
-        void onAfterBackground(T screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick);
+        void onAfterBackground(T screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
     }
 
     @FunctionalInterface
@@ -137,12 +137,12 @@ public final class ScreenEvents {
          * screens.
          *
          * @param screen      the currently displayed screen
-         * @param guiGraphics the gui graphics component
+         * @param graphics the gui graphics component
          * @param mouseX      the x-position of the mouse
          * @param mouseY      the y-position of the mouse
          * @param partialTick the partial tick time
          */
-        void onAfterForeground(T screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick);
+        void onAfterForeground(T screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
     }
 
     @FunctionalInterface
@@ -153,11 +153,11 @@ public final class ScreenEvents {
          * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor, int, int, float)}.
          *
          * @param screen      the currently displayed screen
-         * @param guiGraphics the gui graphics component
+         * @param graphics the gui graphics component
          * @param mouseX      the x-position of the mouse
          * @param mouseY      the y-position of the mouse
          * @param partialTick the partial tick time
          */
-        void onAfterExtract(T screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick);
+        void onAfterExtract(T screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
     }
 }

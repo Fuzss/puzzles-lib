@@ -16,7 +16,7 @@ public interface RenderTooltipCallback {
     /**
      * Called just before a tooltip is drawn on a screen, allows for preventing the tooltip from drawing.
      *
-     * @param guiGraphics       the gui graphics instance
+     * @param graphics       the gui graphics instance
      * @param font              the font instance
      * @param mouseX            the mouse cursor x-position
      * @param mouseY            the mouse cursor y-position
@@ -27,5 +27,5 @@ public interface RenderTooltipCallback {
      *         <li>{@link EventResult#PASS PASS} to allow the vanilla tooltip to render as usual</li>
      *         </ul>
      */
-    EventResult onRenderTooltip(GuiGraphicsExtractor guiGraphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner tooltipPositioner);
+    EventResult onRenderTooltip(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner tooltipPositioner);
 }

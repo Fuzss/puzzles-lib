@@ -95,7 +95,7 @@ public final class WidgetTooltipHolderImpl extends WidgetTooltipHolder {
      *         ScreenRectangle)
      */
     @Override
-    public void refreshTooltipForNextRenderPass(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, boolean focused, ScreenRectangle screenRectangle) {
+    public void refreshTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, boolean focused, ScreenRectangle screenRectangle) {
         this.refreshLines(this.getLinesForNextRenderPass());
         if (this.tooltipLines.isEmpty()) {
             return;
@@ -123,7 +123,7 @@ public final class WidgetTooltipHolderImpl extends WidgetTooltipHolder {
                 tooltip.component().ifPresent((TooltipComponent component) -> {
                     components.add(components.isEmpty() ? 0 : 1, ClientTooltipComponent.create(component));
                 });
-                guiGraphics.setTooltipForNextFrameInternal(minecraft.font,
+                graphics.setTooltipForNextFrameInternal(minecraft.font,
                         components,
                         mouseX,
                         mouseY,
