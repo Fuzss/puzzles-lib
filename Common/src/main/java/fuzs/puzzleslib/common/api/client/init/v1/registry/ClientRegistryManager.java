@@ -47,10 +47,10 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
     /**
      * Register a value to a given registry of that type returning a holder reference.
      *
-     * @param registryKey key for registry to register to
+     * @param registryKey the registry to register to
      * @param pathName    the registered name
-     * @param value       value for entry to register
-     * @param <T>         registry type
+     * @param value       the value to register
+     * @param <T>         the registry value type
      * @return the holder reference
      *
      * @see #register(ResourceKey, String, Supplier)
@@ -78,7 +78,7 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
     /**
      * Registers an {@link net.minecraft.client.renderer.blockentity.BlockEntityRenderer} for a given block entity.
      *
-     * @param holder   the block entity type token to render for
+     * @param holder   the block entity type holder
      * @param provider the block entity renderer provider
      * @param <T>      the type of block entity
      * @see net.minecraft.client.renderer.blockentity.BlockEntityRenderers#register(WritableRegistry,
@@ -95,7 +95,7 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
      * Register a factory for creating a {@link net.minecraft.client.gui.screens.inventory.AbstractContainerScreen} for
      * a corresponding {@link MenuType}.
      *
-     * @param holder      the menu type
+     * @param holder      the menu type holder
      * @param constructor the screen factory
      * @param <M>         the type of menu
      * @param <S>         the type of screen
@@ -111,8 +111,8 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
     /**
      * Register a factory for a particle type.
      *
-     * @param holder   the particle type
-     * @param provider the particle factory
+     * @param holder   the particle type holder
+     * @param provider the particle provider
      * @param <T>      the type of particle
      */
     default <T extends ParticleOptions> void registerParticleProvider(Holder<? extends ParticleType<? extends T>> holder, ParticleProvider<T> provider) {
@@ -125,7 +125,7 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
     /**
      * Register a {@link net.minecraft.client.particle.SpriteSet}-based factory for a particle type.
      *
-     * @param holder  the particle type
+     * @param holder  the particle type holder
      * @param factory the factory producing the provider from the sprite set
      * @param <T>     the type of particle
      */

@@ -85,7 +85,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a block.
      *
      * @param path                    the registered name
-     * @param blockPropertiesSupplier supplier for block properties
+     * @param blockPropertiesSupplier the supplier for the block properties
      * @return the holder reference
      */
     default Holder.Reference<Block> registerBlock(String path, Supplier<BlockBehaviour.Properties> blockPropertiesSupplier) {
@@ -96,8 +96,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a block.
      *
      * @param path                    the registered name
-     * @param blockFactory            factory for new block
-     * @param blockPropertiesSupplier supplier for block properties
+     * @param blockFactory            the factory creating the block from its properties
+     * @param blockPropertiesSupplier the supplier for the block properties
      * @return the holder reference
      */
     default Holder.Reference<Block> registerBlock(String path, Function<BlockBehaviour.Properties, Block> blockFactory, Supplier<BlockBehaviour.Properties> blockPropertiesSupplier) {
@@ -120,7 +120,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an item.
      *
      * @param path                   the registered name
-     * @param itemPropertiesSupplier supplier for new item properties
+     * @param itemPropertiesSupplier the supplier for the item properties
      * @return the holder reference
      */
     default Holder.Reference<Item> registerItem(String path, Supplier<Item.Properties> itemPropertiesSupplier) {
@@ -131,7 +131,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an item.
      *
      * @param path        the registered name
-     * @param itemFactory factory for new item
+     * @param itemFactory the factory creating the item from its properties
      * @return the holder reference
      */
     default Holder.Reference<Item> registerItem(String path, Function<Item.Properties, Item> itemFactory) {
@@ -142,8 +142,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an item.
      *
      * @param path                   the registered name
-     * @param itemFactory            factory for new item
-     * @param itemPropertiesSupplier supplier for new item properties
+     * @param itemFactory            the factory creating the item from its properties
+     * @param itemPropertiesSupplier the supplier for the item properties
      * @return the holder reference
      */
     default Holder.Reference<Item> registerItem(String path, Function<Item.Properties, Item> itemFactory, Supplier<Item.Properties> itemPropertiesSupplier) {
@@ -155,7 +155,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Registers a block item for a block.
      *
-     * @param block reference for block to register item variant for
+     * @param block the block to register the item for
      * @return the holder reference
      */
     default Holder.Reference<Item> registerBlockItem(Holder<Block> block) {
@@ -165,8 +165,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Registers a block item for a block.
      *
-     * @param block                  reference for block to register item variant for
-     * @param itemPropertiesSupplier supplier for new item properties
+     * @param block                  the block to register the item for
+     * @param itemPropertiesSupplier the supplier for the item properties
      * @return the holder reference
      */
     default Holder.Reference<Item> registerBlockItem(Holder<Block> block, Supplier<Item.Properties> itemPropertiesSupplier) {
@@ -176,8 +176,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Registers a block item for a block.
      *
-     * @param block       reference for block to register item variant for
-     * @param itemFactory factory for new item
+     * @param block       the block to register the item for
+     * @param itemFactory the factory creating the block item
      * @return the holder reference
      */
     default Holder.Reference<Item> registerBlockItem(Holder<Block> block, BiFunction<Block, Item.Properties, ? extends BlockItem> itemFactory) {
@@ -187,9 +187,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Registers a block item for a block.
      *
-     * @param block                  reference for block to register item variant for
-     * @param itemFactory            factory for new item
-     * @param itemPropertiesSupplier supplier for new item properties
+     * @param block                  the block to register the item for
+     * @param itemFactory            the factory creating the block item
+     * @param itemPropertiesSupplier the supplier for the item properties
      * @return the holder reference
      */
     default Holder.Reference<Item> registerBlockItem(Holder<Block> block, BiFunction<Block, Item.Properties, ? extends BlockItem> itemFactory, Supplier<Item.Properties> itemPropertiesSupplier) {
@@ -252,7 +252,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Register a creative mode tab.
      *
-     * @param iconHolder the tab icon item stack
+     * @param iconHolder the item providing the tab icon
      * @return the holder reference
      */
     default Holder.Reference<CreativeModeTab> registerCreativeModeTab(Holder<? extends ItemLike> iconHolder) {
@@ -262,7 +262,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Register a creative mode tab.
      *
-     * @param iconSupplier the tab icon item stack
+     * @param iconSupplier the supplier for the tab icon stack
      * @return the holder reference
      */
     default Holder.Reference<CreativeModeTab> registerCreativeModeTab(Supplier<ItemStack> iconSupplier) {
@@ -272,7 +272,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     /**
      * Register a creative mode tab.
      *
-     * @param iconSupplier the tab icon item stack
+     * @param iconSupplier the supplier for the tab icon stack
      * @param displayItems the display items generating all registered items; allows for overriding item order by
      *                     passing individual items beforehand
      * @return the holder reference
@@ -285,10 +285,10 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a creative mode tab.
      *
      * @param path         the registered name
-     * @param iconSupplier the tab icon item stack
+     * @param iconSupplier the supplier for the tab icon stack
      * @param displayItems the display items generating all registered items; allows for overriding item order by
      *                     passing individual items beforehand
-     * @param hasSearchBar should the tab include a search bar (only supported for NeoForge)
+     * @param hasSearchBar whether the tab includes a search bar (NeoForge only)
      * @return the holder reference
      */
     Holder.Reference<CreativeModeTab> registerCreativeModeTab(String path, Supplier<ItemStack> iconSupplier, UnaryOperator<CreativeModeTab.DisplayItemsGenerator> displayItems, boolean hasSearchBar);
@@ -297,7 +297,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a data component type.
      *
      * @param path     the registered name
-     * @param operator the supplier for entry to register
+     * @param operator the operator configuring the component type builder
      * @param <T>      the component type
      * @return the holder reference
      */
@@ -311,7 +311,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a fluid.
      *
      * @param path          the registered name
-     * @param fluidSupplier supplier for entry to register
+     * @param fluidSupplier the supplier for the fluid
      * @return the holder reference
      */
     default Holder.Reference<Fluid> registerFluid(String path, Supplier<Fluid> fluidSupplier) {
@@ -322,7 +322,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a mob effect.
      *
      * @param path              the registered name
-     * @param mobEffectSupplier supplier for entry to register
+     * @param mobEffectSupplier the supplier for the mob effect
      * @return the holder reference
      */
     default Holder.Reference<MobEffect> registerMobEffect(String path, Supplier<MobEffect> mobEffectSupplier) {
@@ -345,7 +345,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a potion.
      *
      * @param path           the registered name
-     * @param potionSupplier supplier for entry to register
+     * @param potionSupplier the supplier for the potion
      * @return the holder reference
      */
     default Holder.Reference<Potion> registerPotion(String path, Supplier<Potion> potionSupplier) {
@@ -356,7 +356,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a potion.
      *
      * @param path          the registered name
-     * @param potionFactory function for entry to register, receiving the passed path parameter
+     * @param potionFactory the factory creating the potion from the registered path
      * @return the holder reference
      */
     default Holder.Reference<Potion> registerPotion(String path, Function<String, Potion> potionFactory) {
@@ -367,7 +367,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an enchantment effect component type.
      *
      * @param path     the registered name
-     * @param operator the supplier for entry to register
+     * @param operator the operator configuring the component type builder
      * @param <T>      the component type
      * @return the holder reference
      */
@@ -381,8 +381,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an entity type.
      *
      * @param path               the registered name
-     * @param entityTypeSupplier supplier for entry to register
-     * @param <T>                entity type parameter
+     * @param entityTypeSupplier the supplier for the entity type builder
+     * @param <T>                the entity type
      * @return the holder reference
      */
     @SuppressWarnings("unchecked")
@@ -398,9 +398,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a block entity type.
      *
      * @param path               the registered name
-     * @param blockEntityFactory factory for every newly created block entity instance
-     * @param validBlock         block allowed to use this block entity
-     * @param <T>                block entity type parameter
+     * @param blockEntityFactory the factory creating the block entity from its position and block state
+     * @param validBlock         the block allowed to use this block entity
+     * @param <T>                the block entity type
      * @return the holder reference
      */
     default <T extends BlockEntity> Holder.Reference<BlockEntityType<T>> registerBlockEntityType(String path, BiFunction<BlockPos, BlockState, T> blockEntityFactory, Holder<Block> validBlock) {
@@ -411,9 +411,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a block entity type.
      *
      * @param path               the registered name
-     * @param blockEntityFactory factory for every newly created block entity instance
-     * @param validBlocks        blocks allowed to use this block entity
-     * @param <T>                block entity type parameter
+     * @param blockEntityFactory the factory creating the block entity from its position and block state
+     * @param validBlocks        the blocks allowed to use this block entity
+     * @param <T>                the block entity type
      * @return the holder reference
      */
     <T extends BlockEntity> Holder.Reference<BlockEntityType<T>> registerBlockEntityType(String path, BiFunction<BlockPos, BlockState, T> blockEntityFactory, Supplier<Set<Block>> validBlocks);
@@ -422,7 +422,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a menu type.
      *
      * @param path         the registered name
-     * @param menuSupplier the menu supplier
+     * @param menuSupplier the supplier creating the menu on the client
      * @param <T>          the menu type
      * @return the holder reference
      */
@@ -437,7 +437,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a menu type with additional data for constructing the menu on the client.
      *
      * @param path         the registered name
-     * @param menuSupplier the menu supplier
+     * @param menuSupplier the supplier creating the menu from the synced data
      * @param streamCodec  the stream codec for additional data
      * @param <T>          the menu type
      * @param <S>          the data type
@@ -449,7 +449,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a poi type.
      *
      * @param path          the registered name
-     * @param matchingBlock block valid for this poi type
+     * @param matchingBlock the block valid for this poi type
      * @return the holder reference
      */
     default Holder.Reference<PoiType> registerPoiType(String path, Holder<Block> matchingBlock) {
@@ -460,7 +460,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a poi type.
      *
      * @param path           the registered name
-     * @param matchingBlocks blocks valid for this poi type
+     * @param matchingBlocks the blocks valid for this poi type
      * @return the holder reference
      */
     default Holder.Reference<PoiType> registerPoiType(String path, Supplier<Set<Block>> matchingBlocks) {
@@ -476,9 +476,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a poi type.
      *
      * @param path                the registered name
-     * @param maxTickets          max amount of accessor tickets
-     * @param validRange          distance to search for this poi type
-     * @param matchingBlockStates blocks states valid for this poi type
+     * @param maxTickets          the maximum number of tickets this poi type provides
+     * @param validRange          the distance in blocks to search for this poi type
+     * @param matchingBlockStates the block states that count for this poi type
      * @return the holder reference
      */
     Holder.Reference<PoiType> registerPoiType(String path, int maxTickets, int validRange, Supplier<Set<BlockState>> matchingBlockStates);
@@ -487,8 +487,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register an argument type.
      *
      * @param path the registered name
-     * @param type argument type
-     * @param <A>  argument type
+     * @param type the argument type to register
+     * @param <A>  the argument type
      * @return the holder reference
      */
     <A extends SerializableArgument<?>> Holder.Reference<SerializableArgument.Type<?>> registerArgumentType(String path, SerializableArgument.Type<A> type);
@@ -497,7 +497,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a type of recipe.
      *
      * @param path the registered name
-     * @param <T>  recipe type
+     * @param <T>  the recipe type
      * @return the holder reference
      */
     default <T extends Recipe<?>> Holder.Reference<RecipeType<T>> registerRecipeType(String path) {
@@ -534,7 +534,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a game event.
      *
      * @param path               the registered name
-     * @param notificationRadius range in blocks in which this event will be listened to
+     * @param notificationRadius the range in blocks in which this event is listened to
      * @return the holder reference
      */
     default Holder.Reference<GameEvent> registerGameEvent(String path, int notificationRadius) {
@@ -559,9 +559,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * Register a particle type.
      *
      * @param path              the registered name
-     * @param overrideLimiter   allow this particle to spawn regardless of the global particle limit
-     * @param codecGetter       the codec for serialization
-     * @param streamCodecGetter the stream codec for network synchronization
+     * @param overrideLimiter   whether this particle may spawn regardless of the global particle limit
+     * @param codecGetter       the function providing the codec for the created particle type
+     * @param streamCodecGetter the function providing the stream codec for the created particle type
      * @param <T>               the particle type
      * @return the holder reference
      */
@@ -584,8 +584,8 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      *
      * @param path         the registered name
      * @param defaultValue the default value when no base value is otherwise specified
-     * @param minValue     the min value
-     * @param maxValue     the max value
+     * @param minValue     the minimum attribute value
+     * @param maxValue     the maximum attribute value
      * @return the holder reference
      */
     default Holder.Reference<Attribute> registerAttribute(String path, double defaultValue, double minValue, double maxValue) {
@@ -597,9 +597,9 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      *
      * @param path         the registered name
      * @param defaultValue the default value when no base value is otherwise specified
-     * @param minValue     the min value
-     * @param maxValue     the max value
-     * @param syncable     is this attribute synced to clients
+     * @param minValue     the minimum attribute value
+     * @param maxValue     the maximum attribute value
+     * @param syncable     whether the attribute is synced to clients
      * @param sentiment    the sentiment used for the attribute color on tooltips
      * @return the holder reference
      */
@@ -618,7 +618,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * @param path         the registered name
      * @param category     the category for the game rules screen shown during world creation
      * @param defaultValue the default value for the game rule
-     * @return the game rule holder reference
+     * @return the holder reference
      */
     default Holder.Reference<GameRule<Boolean>> registerGameRule(String path, GameRuleCategory category, boolean defaultValue) {
         return this.register(Registries.GAME_RULE,
@@ -640,7 +640,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * @param category     the category for the game rules screen shown during world creation
      * @param defaultValue the default value for the game rule
      * @param min          the minimum value for this rule
-     * @return the game rule holder reference
+     * @return the holder reference
      *
      * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int, int)
      */
@@ -656,7 +656,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * @param defaultValue the default value for the game rule
      * @param min          the minimum value for this rule
      * @param max          the maximum value for this rule
-     * @return the game rule holder reference
+     * @return the holder reference
      *
      * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int, int, int)
      */
@@ -671,7 +671,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * @param category     the category for the game rules screen shown during world creation
      * @param defaultValue the default value for the game rule
      * @param bounds       the bounds for this rule
-     * @return the game rule holder reference
+     * @return the holder reference
      *
      * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int,
      *         MinMaxBounds.Bounds, FeatureFlagSet)
@@ -696,7 +696,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * loaders.
      *
      * @param path                         the registered name
-     * @param entityDataSerializerSupplier supplier for entry to register
+     * @param entityDataSerializerSupplier the supplier for the entity data serializer
      * @return the holder reference
      */
     <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier);

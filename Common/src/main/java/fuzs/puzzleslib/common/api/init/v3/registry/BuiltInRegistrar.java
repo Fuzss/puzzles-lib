@@ -12,20 +12,20 @@ import java.util.function.Supplier;
  */
 public interface BuiltInRegistrar {
     /**
-     * Create a new {@link Identifier} for the set mod id.
+     * Creates an identifier in this manager's namespace.
      *
-     * @param pathName path for location
-     * @return identifier for set namespace
+     * @param pathName the identifier path
+     * @return the identifier
      */
     Identifier id(String pathName);
 
     /**
-     * Creates a new {@link ResourceKey} for a provided registry from the given path.
+     * Creates a resource key in the given registry.
      *
-     * @param registryKey key for registry to create {@link ResourceKey} for
-     * @param pathName    the registered name
-     * @param <T>         registry type
-     * @return {@link ResourceKey} for path
+     * @param registryKey the registry
+     * @param pathName    the identifier path
+     * @param <T>         the registry value type
+     * @return the resource key
      */
     @SuppressWarnings("unchecked")
     default <T> ResourceKey<T> key(ResourceKey<? extends Registry<? super T>> registryKey, String pathName) {
@@ -33,22 +33,22 @@ public interface BuiltInRegistrar {
     }
 
     /**
-     * Creates a lazy holder reference that will update when used.
+     * Creates a holder reference that resolves the registered value on first use.
      *
-     * @param registryKey key for registry to register to
+     * @param registryKey the registry
      * @param pathName    the registered name
-     * @param <T>         registry type
-     * @return new placeholder registry object
+     * @param <T>         the registry value type
+     * @return the lazily resolved holder
      */
     <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String pathName);
 
     /**
-     * Register a supplied value to a given registry of that type returning a holder reference.
+     * Registers a supplied value under the given name.
      *
-     * @param registryKey   key for registry to register to
+     * @param registryKey   the registry
      * @param pathName      the registered name
-     * @param valueSupplier supplier for entry to register
-     * @param <T>           registry type
+     * @param valueSupplier the supplier for the value to register
+     * @param <T>           the registry value type
      * @return the holder reference
      */
     <T> Holder.Reference<T> register(ResourceKey<? extends Registry<? super T>> registryKey, String pathName, Supplier<T> valueSupplier);
