@@ -7,6 +7,9 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.function.Supplier;
 
+/**
+ * The registration surface shared by the server and client registry managers.
+ */
 public interface BuiltInRegistrar {
     /**
      * Create a new {@link Identifier} for the set mod id.

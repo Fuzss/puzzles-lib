@@ -45,7 +45,6 @@ public class FabricRegistryManager extends RegistryManagerImpl {
     @Override
     public <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
         this.isWritableOrThrow();
-        // TODO this cannot resolve client registries which also run through here though
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
         ResourceKey<T> resourceKey = this.key(registryKey, path);
         return new LazyHolder<>(registryKey, resourceKey, () -> {
@@ -64,7 +63,6 @@ public class FabricRegistryManager extends RegistryManagerImpl {
     protected <T> Holder.Reference<T> getHolderReference(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration) {
         T value = supplier.get();
         Objects.requireNonNull(value, "value is null");
-        // TODO this cannot resolve client registries which also run through here though
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
         Holder.Reference<T> holder;
         if (skipRegistration) {

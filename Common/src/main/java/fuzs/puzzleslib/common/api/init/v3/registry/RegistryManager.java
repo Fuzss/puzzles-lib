@@ -233,7 +233,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
     }
 
     /**
-     * Registers a boat item for an entity type.
+     * Registers a minecart item for an entity type.
      *
      * @param path             the registered name
      * @param entityTypeHolder the entity type holder
@@ -243,11 +243,10 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      */
     default Holder.Reference<Item> registerMinecartItem(String path, Holder<? extends EntityType<? extends AbstractMinecart>> entityTypeHolder) {
         return this.registerItem(path,
-                BoatItem::new,
-                () -> new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)
-                        .stacksTo(1)
+                MinecartItem::new,
+                () -> new Item.Properties().stacksTo(1)
                         .spawns(entityTypeHolder.value())
-                        .dispensed(DispenseBehaviorIds.BOAT));
+                        .dispensed(DispenseBehaviorIds.MINECART));
     }
 
     /**
@@ -671,8 +670,7 @@ public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<
      * @param path         the registered name
      * @param category     the category for the game rules screen shown during world creation
      * @param defaultValue the default value for the game rule
-     * @param min          the minimum value for this rule
-     * @param max          the maximum value for this rule
+     * @param bounds       the bounds for this rule
      * @return the game rule holder reference
      *
      * @see net.minecraft.world.level.gamerules.GameRules#registerInteger(String, GameRuleCategory, int,

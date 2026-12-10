@@ -3,10 +3,12 @@ package fuzs.puzzleslib.common.impl.client.core.proxy;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
+import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -14,9 +16,11 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.TickTask;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.util.thread.BlockableEventLoop;
@@ -28,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public interface ClientProxyImpl extends ProxyImpl {
 
@@ -58,6 +63,12 @@ public interface ClientProxyImpl extends ProxyImpl {
     int getLeftStatusBarHeight(Identifier layerId);
 
     int getRightStatusBarHeight(Identifier layerId);
+
+    @Override
+    default <T> Optional<Registry<T>> getRegistry(ResourceKey<? extends Registry<? super T>> registryKey) {
+        return LookupHelper.getRegistry(BuiltInClientRegistries.REGISTRY, registryKey)
+                .or(() -> ProxyImpl.super.getRegistry(registryKey));
+    }
 
     @Override
     default BlockableEventLoop<? super TickTask> getBlockableEventLoop(Level level) {

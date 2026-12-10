@@ -1,9 +1,9 @@
 package fuzs.puzzleslib.common.api.init.v3.registry;
 
+import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelReader;
@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A few shortcuts for looking up holders in a registry from a registry access.
+ * Shortcuts for looking up registries and holders.
  */
 public final class LookupHelper {
 
@@ -21,15 +21,14 @@ public final class LookupHelper {
     }
 
     /**
-     * Finds a registry for the provided {@link ResourceKey} in {@link BuiltInRegistries#REGISTRY}.
+     * Finds a registry for the provided {@link ResourceKey} in both the common and client base registries.
      *
      * @param registry the registry key
      * @param <T>      the registry value type
      * @return the registry
      */
     public static <T> Optional<Registry<T>> getRegistry(ResourceKey<? extends Registry<? super T>> registry) {
-        // TODO this overload is a bit dangerous when accidentally used for client registries
-        return getRegistry(BuiltInRegistries.REGISTRY, registry);
+        return ProxyImpl.get().getRegistry(registry);
     }
 
     /**

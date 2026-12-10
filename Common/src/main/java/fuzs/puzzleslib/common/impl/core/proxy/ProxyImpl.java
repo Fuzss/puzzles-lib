@@ -3,14 +3,18 @@ package fuzs.puzzleslib.common.impl.core.proxy;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.puzzleslib.common.api.core.v1.ServiceProviderHelper;
 import fuzs.puzzleslib.common.api.event.v1.LoadCompleteCallback;
+import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
 import fuzs.puzzleslib.common.impl.config.serialization.ConfigDataSetImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import fuzs.puzzleslib.common.impl.event.core.EventInvokerImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackCompatibility;
@@ -33,6 +37,7 @@ import org.jetbrains.annotations.MustBeInvokedByOverriders;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 public interface ProxyImpl extends SidedProxy, FactoriesProxy, NetworkingProxy, EntityProxy {
@@ -80,4 +85,8 @@ public interface ProxyImpl extends SidedProxy, FactoriesProxy, NetworkingProxy, 
     boolean canApplyAtEnchantingTable(Holder<Enchantment> enchantment, ItemStack itemStack);
 
     List<TagEntry> getTagFileRemovals(TagFile tagFile);
+
+    default <T> Optional<Registry<T>> getRegistry(ResourceKey<? extends Registry<? super T>> registryKey) {
+        return LookupHelper.getRegistry(BuiltInRegistries.REGISTRY, registryKey);
+    }
 }

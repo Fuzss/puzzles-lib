@@ -62,9 +62,9 @@ public interface ClientRegistryManager extends BuiltInRegistrar {
     /**
      * Register an {@link net.minecraft.client.renderer.entity.EntityRenderer} for an entity.
      *
-     * @param entityType the entity type
-     * @param provider   the entity renderer provider
-     * @param <T>        the type of entity
+     * @param holder   the entity type holder
+     * @param provider the entity renderer provider
+     * @param <T>      the type of entity
      * @see net.minecraft.client.renderer.entity.EntityRenderers#register(Registry, EntityType,
      *         EntityRendererProvider)
      */
