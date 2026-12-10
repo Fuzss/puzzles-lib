@@ -23,14 +23,28 @@ public final class LookupHelper {
     /**
      * Finds a registry for the provided {@link ResourceKey} in {@link BuiltInRegistries#REGISTRY}.
      *
-     * @param registryKey the registry key
-     * @param <T>         registry value type
+     * @param registry the registry key
+     * @param <T>      the registry value type
+     * @return the registry
+     */
+    public static <T> Optional<Registry<T>> getRegistry(ResourceKey<? extends Registry<? super T>> registry) {
+        // TODO this overload is a bit dangerous when accidentally used for client registries
+        return getRegistry(BuiltInRegistries.REGISTRY, registry);
+    }
+
+    /**
+     * Finds a registry for the provided {@link ResourceKey} in a base registry.
+     *
+     * @param baseRegistry the base registry key
+     * @param registry     the registry key
+     * @param <T>          the registry value type
      * @return the registry
      */
     @SuppressWarnings("unchecked")
-    public static <T> Optional<Registry<T>> getRegistry(ResourceKey<? extends Registry<? super T>> registryKey) {
-        Objects.requireNonNull(registryKey, "registry key is null");
-        return ((Registry<Registry<T>>) BuiltInRegistries.REGISTRY).getOptional((ResourceKey<Registry<T>>) registryKey);
+    public static <T> Optional<Registry<T>> getRegistry(Registry<? extends Registry<?>> baseRegistry, ResourceKey<? extends Registry<? super T>> registry) {
+        Objects.requireNonNull(baseRegistry, "base registry key is null");
+        Objects.requireNonNull(registry, "registry key is null");
+        return ((Registry<Registry<T>>) baseRegistry).getOptional((ResourceKey<Registry<T>>) registry);
     }
 
     /**
@@ -39,7 +53,7 @@ public final class LookupHelper {
      * @param entity      the registry access for retrieving the registry
      * @param registryKey the registry key
      * @param resourceKey the value key
-     * @param <T>         registry value type
+     * @param <T>         the registry value type
      * @return the holder from the registry
      */
     public static <T> Holder<T> lookup(Entity entity, ResourceKey<? extends Registry<? extends T>> registryKey, ResourceKey<T> resourceKey) {
@@ -53,7 +67,7 @@ public final class LookupHelper {
      * @param level       the registry access for retrieving the registry
      * @param registryKey the registry key
      * @param resourceKey the value key
-     * @param <T>         registry value type
+     * @param <T>         the registry value type
      * @return the holder from the registry
      */
     public static <T> Holder<T> lookup(LevelReader level, ResourceKey<? extends Registry<? extends T>> registryKey, ResourceKey<T> resourceKey) {
@@ -67,7 +81,7 @@ public final class LookupHelper {
      * @param registries  the registry access for retrieving the registry
      * @param registryKey the registry key
      * @param resourceKey the value key
-     * @param <T>         registry value type
+     * @param <T>         the registry value type
      * @return the holder from the registry
      */
     public static <T> Holder<T> lookup(HolderLookup.Provider registries, ResourceKey<? extends Registry<? extends T>> registryKey, ResourceKey<T> resourceKey) {

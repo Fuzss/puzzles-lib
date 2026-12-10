@@ -4,7 +4,6 @@ import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.neoforge.api.core.v1.NeoForgeModContainerHelper;
 import fuzs.puzzleslib.neoforge.impl.client.core.context.*;
-import fuzs.puzzleslib.neoforge.impl.core.context.AbstractNeoForgeContext;
 import net.minecraft.server.packs.PackType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -12,65 +11,18 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 public final class NeoForgeClientModConstructor implements ModConstructorImpl<ClientModConstructor> {
-
     @Override
     public void construct(String modId, ClientModConstructor modConstructor) {
         NeoForgeModContainerHelper.getOptionalModEventBus(modId).ifPresent((IEventBus eventBus) -> {
-            ParticleProvidersContextNeoForgeImpl[] particleProvidersContext = new ParticleProvidersContextNeoForgeImpl[1];
-            ItemModelsContextNeoForgeImpl[] itemModelsContext = new ItemModelsContextNeoForgeImpl[1];
             modConstructor.onConstructMod();
             eventBus.addListener((final FMLClientSetupEvent event) -> {
                 event.enqueueWork(modConstructor::onClientSetup);
             });
-            eventBus.addListener((final RegisterItemModelsEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterSpecialModelRendererEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterColorHandlersEvent.ItemTintSources event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterSelectItemModelPropertyEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterConditionalItemModelPropertyEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterRangeSelectItemModelPropertyEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(itemModelsContext,
-                        ItemModelsContextNeoForgeImpl::new,
-                        modConstructor::onRegisterItemModels).registerForEvent(event);
-            });
-            eventBus.addListener((final RegisterMenuScreensEvent event) -> {
-                modConstructor.onRegisterMenuScreens(new MenuScreensContextNeoForgeImpl(event));
-            });
-            eventBus.addListener((final EntityRenderersEvent.RegisterRenderers event) -> {
-                modConstructor.onRegisterEntityRenderers(new EntityRenderersContextNeoForgeImpl(event));
-                modConstructor.onRegisterBlockEntityRenderers(new BlockEntityRenderersContextNeoForgeImpl(event));
-            });
             eventBus.addListener((final RegisterClientTooltipComponentFactoriesEvent event) -> {
                 modConstructor.onRegisterClientTooltipComponents(new ClientTooltipComponentsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterParticleProvidersEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(particleProvidersContext,
-                        ParticleProvidersContextNeoForgeImpl::new,
-                        modConstructor::onRegisterParticleProviders).registerForEvent(event);
-            });
             eventBus.addListener((final RegisterParticleGroupsEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(particleProvidersContext,
-                        ParticleProvidersContextNeoForgeImpl::new,
-                        modConstructor::onRegisterParticleProviders).registerForEvent(event);
+                modConstructor.onRegisterParticleGroups(new ParticleGroupsContextNeoForgeImpl(event));
             });
             eventBus.addListener((final EntityRenderersEvent.RegisterLayerDefinitions event) -> {
                 modConstructor.onRegisterLayerDefinitions(new LayerDefinitionsContextNeoForgeImpl(event));

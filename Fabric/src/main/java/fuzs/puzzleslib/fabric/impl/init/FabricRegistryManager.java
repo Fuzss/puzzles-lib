@@ -34,11 +34,9 @@ import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
-public final class FabricRegistryManager extends RegistryManagerImpl {
+public class FabricRegistryManager extends RegistryManagerImpl {
     private static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZERS_REGISTRY_KEY = ResourceKey.createRegistryKey(
             Identifier.withDefaultNamespace("entity_data_serializers"));
-
-    private boolean isFrozen;
 
     public FabricRegistryManager(String modId) {
         super(modId);
@@ -47,6 +45,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     @Override
     public <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
         this.isWritableOrThrow();
+        // TODO this cannot resolve client registries which also run through here though
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
         ResourceKey<T> resourceKey = this.key(registryKey, path);
         return new LazyHolder<>(registryKey, resourceKey, () -> {
@@ -65,6 +64,7 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
     protected <T> Holder.Reference<T> getHolderReference(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration) {
         T value = supplier.get();
         Objects.requireNonNull(value, "value is null");
+        // TODO this cannot resolve client registries which also run through here though
         Registry<T> registry = LookupHelper.getRegistry(registryKey).orElseThrow();
         Holder.Reference<T> holder;
         if (skipRegistration) {
@@ -73,8 +73,8 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
             holder = Registry.registerForHolder(registry, this.id(path), value);
         }
 
-        // bind the value immediately, so we can use it
-        // Fabric Api should already do this for us, but better safe than sorry ¯\_(ツ)_/¯
+        // Bind the value immediately, so we can use it.
+        // Fabric Api should already do this for us, but better safe than sorry.
         if (!holder.isBound()) {
             holder.bindValue(value);
         }
@@ -124,16 +124,5 @@ public final class FabricRegistryManager extends RegistryManagerImpl {
                 entityDataSerializerSupplier.get());
         FabricEntityDataRegistry.register(holder.key().identifier(), holder.value());
         return holder;
-    }
-
-    @Override
-    public void freeze() {
-        this.isWritableOrThrow();
-        this.isFrozen = true;
-    }
-
-    @Override
-    public boolean isFrozen() {
-        return this.isFrozen;
     }
 }

@@ -9,16 +9,16 @@ import java.util.EnumSet;
 /**
  * A builder template that can be configured based on the current mod loader environment.
  *
- * @param <T> type of builder instance
+ * @param <R> type of builder instance
  */
-public interface EnvironmentAwareBuilder<T> {
+public interface ConditionalRegistrar<R> {
 
     /**
      * Allows for registering content in the common project for only Fabric-like mod loaders.
      *
      * @return this manager as a builder
      */
-    default T whenOnFabricLike() {
+    default R whenOnFabricLike() {
         return this.whenOn(ModLoader.getFabricLike());
     }
 
@@ -27,7 +27,7 @@ public interface EnvironmentAwareBuilder<T> {
      *
      * @return this manager as a builder
      */
-    default T whenOnForgeLike() {
+    default R whenOnForgeLike() {
         return this.whenOn(ModLoader.getForgeLike());
     }
 
@@ -37,7 +37,7 @@ public interface EnvironmentAwareBuilder<T> {
      * @param forbiddenModLoaders the mod loaders to not register on
      * @return this manager as a builder
      */
-    default T whenNotOn(ModLoader... forbiddenModLoaders) {
+    default R whenNotOn(ModLoader... forbiddenModLoaders) {
         Preconditions.checkState(forbiddenModLoaders.length > 0, "mod loaders is empty");
         return this.whenOn(EnumSet.complementOf(EnumSet.copyOf(Arrays.asList(forbiddenModLoaders)))
                 .toArray(ModLoader[]::new));
@@ -50,5 +50,5 @@ public interface EnvironmentAwareBuilder<T> {
      *                          the loader specific subproject
      * @return this manager as a builder
      */
-    T whenOn(ModLoader... allowedModLoaders);
+    R whenOn(ModLoader... allowedModLoaders);
 }

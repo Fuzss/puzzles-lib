@@ -69,13 +69,11 @@ public abstract class ModContext {
 
     public final RegistryManager getRegistryManager() {
         if (this.registryManager == null) {
-            return this.registryManager = this.createRegistryManager(this.modId);
+            return this.registryManager = ProxyImpl.get().getRegistryManager(this.modId);
         } else {
             return this.registryManager;
         }
     }
-
-    protected abstract RegistryManagerImpl createRegistryManager(String modId);
 
     public final void runBeforeConstruction() {
         if (this.configHolder != null) {

@@ -11,6 +11,7 @@ import fuzs.puzzleslib.common.impl.attachment.DataAttachmentRegistryImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.common.impl.data.IdBoundRecipeOutput;
+import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.neoforge.api.event.v1.core.NeoForgeEventInvokerRegistry;
 import fuzs.puzzleslib.neoforge.impl.attachment.NeoForgeDataAttachmentRegistryImpl;
 import fuzs.puzzleslib.neoforge.impl.core.context.PayloadTypesContextNeoForgeImpl;
@@ -21,6 +22,7 @@ import fuzs.puzzleslib.neoforge.impl.event.NeoForgeEventInvokerRegistryImpl;
 import fuzs.puzzleslib.neoforge.impl.event.NeoForgeEventInvokers;
 import fuzs.puzzleslib.neoforge.impl.init.MenuTypeWithData;
 import fuzs.puzzleslib.neoforge.impl.init.NeoForgeRegistryFactory;
+import fuzs.puzzleslib.neoforge.impl.init.NeoForgeRegistryManager;
 import fuzs.puzzleslib.neoforge.impl.item.NeoForgeToolTypeHelper;
 import fuzs.puzzleslib.neoforge.impl.item.crafting.NeoForgeCombinedIngredients;
 import fuzs.puzzleslib.neoforge.mixin.accessor.PackNeoForgeAccessor;
@@ -215,6 +217,11 @@ public class NeoForgeCommonProxy implements NeoForgeProxy {
     @Override
     public ModContext getModContext(String modId) {
         return new NeoForgeModContext(modId);
+    }
+
+    @Override
+    public RegistryManagerImpl getRegistryManager(String modId) {
+        return new NeoForgeRegistryManager(modId);
     }
 
     @Override

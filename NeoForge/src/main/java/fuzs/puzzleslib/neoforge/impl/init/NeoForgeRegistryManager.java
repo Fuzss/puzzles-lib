@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.neoforge.impl.init;
 
-import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import fuzs.puzzleslib.common.api.init.v3.registry.MenuSupplierWithData;
 import fuzs.puzzleslib.common.impl.init.LazyHolder;
@@ -27,46 +27,30 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public final class NeoForgeRegistryManager extends RegistryManagerImpl {
-    private List<Consumer<RegisterEvent>> registrars = new ArrayList<>();
+public class NeoForgeRegistryManager extends RegistryManagerImpl {
+    private Map<ResourceKey<? extends Registry<?>>, List<Consumer<RegisterEvent>>> registrars = new LinkedHashMap<>();
 
     public NeoForgeRegistryManager(String modId) {
         super(modId);
     }
 
-    private void submitRegistrar(Consumer<RegisterEvent> registrar) {
-        if (this.registrars.isEmpty()) {
-            NeoForgeModContainerHelper.getModEventBus(this.modId).addListener(this::registerAll);
-        }
-
-        this.registrars.add(registrar);
-    }
-
-    private void registerAll(RegisterEvent event) {
-        for (Consumer<RegisterEvent> registrar : this.registrars) {
-            registrar.accept(event);
-        }
-    }
-
     @Override
     public <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
         this.isWritableOrThrow();
-        return new LazyHolder<>(registryKey, DeferredHolder.create(this.key(registryKey, path)));
+        return new LazyHolder<>(registryKey,
+                DeferredHolder.create((ResourceKey<? extends Registry<T>>) registryKey, this.key(registryKey, path)));
     }
 
     @SuppressWarnings("unchecked")
     @Override
     protected <T> Holder.Reference<T> getHolderReference(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration) {
         if (!skipRegistration) {
-            this.submitRegistrar((RegisterEvent event) -> {
+            this.submitRegistrar(registryKey, (RegisterEvent event) -> {
                 event.register((ResourceKey<? extends Registry<T>>) registryKey, this.id(path), () -> {
                     T value = supplier.get();
                     Objects.requireNonNull(value, "value is null");
@@ -78,8 +62,30 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
         return this.registerLazily(registryKey, path);
     }
 
+    private void submitRegistrar(ResourceKey<? extends Registry<?>> registryKey, Consumer<RegisterEvent> registrar) {
+        if (this.registrars.isEmpty()) {
+            NeoForgeModContainerHelper.getModEventBus(this.modId).addListener(this::registerForEvent);
+        }
+
+        this.registrars.computeIfAbsent(registryKey, (ResourceKey<? extends Registry<?>> key) -> new ArrayList<>())
+                .add(registrar);
+    }
+
+    private void registerForEvent(RegisterEvent event) {
+        List<Consumer<RegisterEvent>> registrars = this.registrars.getOrDefault(event.getRegistryKey(), List.of());
+        for (Consumer<RegisterEvent> registrar : registrars) {
+            registrar.accept(event);
+        }
+    }
+
     @Override
-    protected CreativeModeTab.Builder getCreativeModeTabBuilder(boolean hasSearchBar) {
+    public void freeze() {
+        super.freeze();
+        this.registrars = ImmutableMap.copyOf(this.registrars);
+    }
+
+    @Override
+    public CreativeModeTab.Builder getCreativeModeTabBuilder(boolean hasSearchBar) {
         return hasSearchBar ? CreativeModeTab.builder().withSearchBar() : CreativeModeTab.builder();
     }
 
@@ -112,16 +118,5 @@ public final class NeoForgeRegistryManager extends RegistryManagerImpl {
     @Override
     public <T> Holder.Reference<EntityDataSerializer<T>> registerEntityDataSerializer(String path, Supplier<EntityDataSerializer<T>> entityDataSerializerSupplier) {
         return this.register(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, path, entityDataSerializerSupplier);
-    }
-
-    @Override
-    public void freeze() {
-        this.isWritableOrThrow();
-        this.registrars = ImmutableList.copyOf(this.registrars);
-    }
-
-    @Override
-    public boolean isFrozen() {
-        return this.registrars instanceof ImmutableList<Consumer<RegisterEvent>>;
     }
 }

@@ -14,11 +14,13 @@ import fuzs.puzzleslib.common.impl.attachment.DataAttachmentRegistryImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.common.impl.data.IdBoundRecipeOutput;
+import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.fabric.impl.attachment.FabricDataAttachmentRegistryImpl;
 import fuzs.puzzleslib.fabric.impl.core.context.PayloadTypesContextFabricImpl;
 import fuzs.puzzleslib.fabric.impl.data.FabricTagAppender;
 import fuzs.puzzleslib.fabric.impl.event.FabricEventInvokers;
 import fuzs.puzzleslib.fabric.impl.init.FabricRegistryFactory;
+import fuzs.puzzleslib.fabric.impl.init.FabricRegistryManager;
 import fuzs.puzzleslib.fabric.impl.item.FabricToolTypeHelper;
 import fuzs.puzzleslib.fabric.impl.item.crafting.FabricCombinedIngredients;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -88,11 +90,11 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 public class FabricCommonProxy implements FabricProxy {
-    private MinecraftServer minecraftServer;
+    private MinecraftServer server;
 
     @Override
     public MinecraftServer getMinecraftServer() {
-        return this.minecraftServer;
+        return this.server;
     }
 
     @Override
@@ -251,6 +253,11 @@ public class FabricCommonProxy implements FabricProxy {
     }
 
     @Override
+    public RegistryManagerImpl getRegistryManager(String modId) {
+        return new FabricRegistryManager(modId);
+    }
+
+    @Override
     public RegistryFactory getRegistryFactory() {
         return new FabricRegistryFactory();
     }
@@ -338,10 +345,10 @@ public class FabricCommonProxy implements FabricProxy {
         FabricProxy.super.registerEventHandlers();
         // registers for game server starting and stopping, so we can keep an instance of the server here
         ServerLifecycleEvents.STARTING.register(EventPhase.FIRST, (MinecraftServer minecraftServer) -> {
-            this.minecraftServer = minecraftServer;
+            this.server = minecraftServer;
         });
         ServerLifecycleEvents.STOPPED.register(EventPhase.LAST, (MinecraftServer minecraftServer) -> {
-            this.minecraftServer = null;
+            this.server = null;
         });
     }
 }

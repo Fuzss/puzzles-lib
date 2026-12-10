@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.client.init.v1;
+package fuzs.puzzleslib.common.api.client.init.v1.model;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;

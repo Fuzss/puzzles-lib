@@ -3,7 +3,7 @@ package fuzs.puzzleslib.common.api.init.v3.registry;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import fuzs.puzzleslib.common.api.core.v1.util.EnvironmentAwareBuilder;
+import fuzs.puzzleslib.common.api.core.v1.util.ConditionalRegistrar;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.arguments.BooleanArgument;
@@ -66,61 +66,20 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 /**
- * Handles registering to game registries. Registration is performed instantly on Fabric and is deferred on Forge.
+ * Handles registering to built-in registries.
+ *
+ * @see net.minecraft.core.registries.BuiltInRegistries
  */
-public interface RegistryManager extends EnvironmentAwareBuilder<RegistryManager> {
-
+public interface RegistryManager extends BuiltInRegistrar, ConditionalRegistrar<RegistryManager> {
     /**
-     * Creates a new registry manager for <code>modId</code> or returns an existing one.
+     * Retrieves the registry manager for the provided id.
      *
      * @param modId the namespace used for registration
-     * @return the mod-specific registry manager
+     * @return the id-bound registry manager
      */
     static RegistryManager from(String modId) {
         return ModContext.get(modId).getRegistryManager();
     }
-
-    /**
-     * Create a new {@link Identifier} for the set mod id.
-     *
-     * @param path path for location
-     * @return identifier for set namespace
-     */
-    Identifier id(String path);
-
-    /**
-     * Creates a new {@link ResourceKey} for a provided registry from the given path.
-     *
-     * @param registryKey key for registry to create {@link ResourceKey} for
-     * @param path        the registered name
-     * @param <T>         registry type
-     * @return {@link ResourceKey} for path
-     */
-    @SuppressWarnings("unchecked")
-    default <T> ResourceKey<T> key(ResourceKey<? extends Registry<? super T>> registryKey, String path) {
-        return ResourceKey.create((ResourceKey<Registry<T>>) registryKey, this.id(path));
-    }
-
-    /**
-     * Creates a lazy holder reference that will update when used.
-     *
-     * @param registryKey key for registry to register to
-     * @param path        the registered name
-     * @param <T>         registry type
-     * @return new placeholder registry object
-     */
-    <T> Holder.Reference<T> registerLazily(ResourceKey<? extends Registry<? super T>> registryKey, String path);
-
-    /**
-     * Register a supplied value to a given registry of that type returning a holder reference.
-     *
-     * @param registryKey key for registry to register to
-     * @param path        the registered name
-     * @param supplier    supplier for entry to register
-     * @param <T>         registry type
-     * @return the holder reference
-     */
-    <T> Holder.Reference<T> register(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier);
 
     /**
      * Register a block.

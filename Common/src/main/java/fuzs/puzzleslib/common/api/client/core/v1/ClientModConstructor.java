@@ -57,20 +57,6 @@ public interface ClientModConstructor {
     }
 
     /**
-     * @param context register an {@link net.minecraft.client.renderer.entity.EntityRenderer} for an entity
-     */
-    default void onRegisterEntityRenderers(EntityRenderersContext context) {
-        // NO-OP
-    }
-
-    /**
-     * @param context add a renderer to a block entity
-     */
-    default void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        // NO-OP
-    }
-
-    /**
      * @param context add a client tooltip component to a common tooltip component
      */
     default void onRegisterClientTooltipComponents(ClientTooltipComponentsContext context) {
@@ -78,16 +64,10 @@ public interface ClientModConstructor {
     }
 
     /**
-     * @param context add particle providers for a particle type
+     * @param context register a factory for a particle group, keyed by a
+     *                {@link net.minecraft.client.particle.ParticleRenderType}
      */
-    default void onRegisterParticleProviders(ParticleProvidersContext context) {
-        // NO-OP
-    }
-
-    /**
-     * @param context register a screen for a menu type
-     */
-    default void onRegisterMenuScreens(MenuScreensContext context) {
+    default void onRegisterParticleGroups(ParticleGroupsContext context) {
         // NO-OP
     }
 
@@ -110,13 +90,6 @@ public interface ClientModConstructor {
      * @param context register a custom shader that is applied when spectating a certain entity type
      */
     default void onRegisterEntitySpectatorShaders(EntitySpectatorShadersContext context) {
-        // NO-OP
-    }
-
-    /**
-     * @param context register codecs for handling custom item model types and properties
-     */
-    default void onRegisterItemModels(ItemModelsContext context) {
         // NO-OP
     }
 

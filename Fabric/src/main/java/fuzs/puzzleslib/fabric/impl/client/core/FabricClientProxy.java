@@ -7,10 +7,12 @@ import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
 import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
+import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.fabric.api.client.event.v1.FabricGuiEvents;
 import fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen;
 import fuzs.puzzleslib.fabric.impl.client.core.context.GuiLayersContextFabricImpl;
 import fuzs.puzzleslib.fabric.impl.client.event.FabricClientEventInvokers;
+import fuzs.puzzleslib.fabric.impl.client.init.FabricClientRegistryManager;
 import fuzs.puzzleslib.fabric.impl.client.key.FabricKeyMappingHelper;
 import fuzs.puzzleslib.fabric.impl.core.FabricCommonProxy;
 import fuzs.puzzleslib.fabric.impl.core.context.PayloadTypesContextFabricImpl;
@@ -96,6 +98,11 @@ public class FabricClientProxy extends FabricCommonProxy implements ClientProxyI
                 (BrandPayload payload, ClientPlayNetworking.Context context) -> {
                     // NO-OP
                 });
+    }
+
+    @Override
+    public RegistryManagerImpl getRegistryManager(String modId) {
+        return new FabricClientRegistryManager(modId);
     }
 
     @Override

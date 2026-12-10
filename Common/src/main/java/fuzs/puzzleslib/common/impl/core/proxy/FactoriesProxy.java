@@ -8,6 +8,7 @@ import fuzs.puzzleslib.common.api.item.v2.crafting.CombinedIngredients;
 import fuzs.puzzleslib.common.impl.attachment.DataAttachmentRegistryImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
+import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -23,6 +24,8 @@ public interface FactoriesProxy {
     ModConstructorImpl<ModConstructor> getModConstructorImpl();
 
     ModContext getModContext(String modId);
+
+    RegistryManagerImpl getRegistryManager(String modId);
 
     RegistryFactory getRegistryFactory();
 

@@ -8,17 +8,12 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.Minecraft;
 
 public final class FabricClientModConstructor implements ModConstructorImpl<ClientModConstructor> {
-
     @Override
     public void construct(String modId, ClientModConstructor modConstructor) {
         modConstructor.onConstructMod();
         modConstructor.onClientSetup();
-        modConstructor.onRegisterItemModels(new ItemModelsContextFabricImpl());
-        modConstructor.onRegisterEntityRenderers(new EntityRenderersContextFabricImpl());
-        modConstructor.onRegisterBlockEntityRenderers(new BlockEntityRenderersContextFabricImpl());
+        modConstructor.onRegisterParticleGroups(new ParticleGroupsContextFabricImpl());
         modConstructor.onRegisterClientTooltipComponents(new ClientTooltipComponentsContextFabricImpl());
-        modConstructor.onRegisterParticleProviders(new ParticleProvidersContextFabricImpl());
-        modConstructor.onRegisterMenuScreens(new MenuScreensContextFabricImpl());
         modConstructor.onRegisterLayerDefinitions(new LayerDefinitionsContextFabricImpl());
         LoadCompleteCallback.EVENT.register(() -> {
             modConstructor.onRegisterBlockStateResolver(new BlockStateResolverContextFabricImpl());

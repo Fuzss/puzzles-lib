@@ -3,11 +3,9 @@ package fuzs.puzzleslib.neoforge.impl.core;
 import fuzs.puzzleslib.common.api.data.v3.metadata.ModPackMetadataProvider;
 import fuzs.puzzleslib.common.impl.config.ConfigHolderImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;
-import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.neoforge.api.core.v1.NeoForgeModContainerHelper;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import fuzs.puzzleslib.neoforge.impl.config.NeoForgeConfigHolderImpl;
-import fuzs.puzzleslib.neoforge.impl.init.NeoForgeRegistryManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.BrandPayload;
@@ -59,10 +57,5 @@ public final class NeoForgeModContext extends ModContext {
     @Override
     protected ConfigHolderImpl createConfigHolder(String modId) {
         return new NeoForgeConfigHolderImpl(modId);
-    }
-
-    @Override
-    protected RegistryManagerImpl createRegistryManager(String modId) {
-        return new NeoForgeRegistryManager(modId);
     }
 }

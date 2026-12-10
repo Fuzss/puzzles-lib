@@ -7,15 +7,17 @@ import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
 import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
+import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.neoforge.api.core.v1.NeoForgeModContainerHelper;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import fuzs.puzzleslib.neoforge.impl.client.config.NeoForgeConfigurationScreen;
+import fuzs.puzzleslib.neoforge.impl.client.data.ConfigLanguageProvider;
 import fuzs.puzzleslib.neoforge.impl.client.event.NeoForgeClientEventInvokers;
+import fuzs.puzzleslib.neoforge.impl.client.init.NeoForgeClientRegistryManager;
 import fuzs.puzzleslib.neoforge.impl.client.key.NeoForgeKeyMappingHelper;
 import fuzs.puzzleslib.neoforge.impl.client.renderer.NeoForgeMutableBakedQuad;
 import fuzs.puzzleslib.neoforge.impl.core.NeoForgeCommonProxy;
 import fuzs.puzzleslib.neoforge.impl.core.context.PayloadTypesContextNeoForgeImpl;
-import fuzs.puzzleslib.neoforge.impl.client.data.ConfigLanguageProvider;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -57,6 +59,11 @@ public class NeoForgeClientProxy extends NeoForgeCommonProxy implements ClientPr
     @Override
     public PayloadTypesContext createPayloadTypesContext(String modId, RegisterPayloadHandlersEvent event) {
         return new PayloadTypesContextNeoForgeImpl.ClientImpl(modId, event);
+    }
+
+    @Override
+    public RegistryManagerImpl getRegistryManager(String modId) {
+        return new NeoForgeClientRegistryManager(modId);
     }
 
     @Override

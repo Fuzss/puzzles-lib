@@ -22,7 +22,8 @@ import java.util.function.UnaryOperator;
 
 public abstract class RegistryManagerImpl implements RegistryManager, Freezable {
     protected final String modId;
-    protected Set<ModLoader> allowedModLoaders = EnumSet.allOf(ModLoader.class);
+    private Set<ModLoader> allowedModLoaders = EnumSet.allOf(ModLoader.class);
+    private boolean isFrozen;
 
     protected RegistryManagerImpl(String modId) {
         this.modId = modId;
@@ -43,9 +44,9 @@ public abstract class RegistryManagerImpl implements RegistryManager, Freezable 
     }
 
     @Override
-    public final <T> Holder.Reference<T> register(final ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier) {
+    public final <T> Holder.Reference<T> register(final ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> valueSupplier) {
         this.isWritableOrThrow();
-        return this.register(registryKey, path, supplier, false);
+        return this.register(registryKey, path, valueSupplier, false);
     }
 
     public final <T> Holder.Reference<T> register(final ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration) {
@@ -65,6 +66,17 @@ public abstract class RegistryManagerImpl implements RegistryManager, Freezable 
     }
 
     protected abstract <T> Holder.Reference<T> getHolderReference(ResourceKey<? extends Registry<? super T>> registryKey, String path, Supplier<T> supplier, boolean skipRegistration);
+
+    @Override
+    public void freeze() {
+        this.isWritableOrThrow();
+        this.isFrozen = true;
+    }
+
+    @Override
+    public boolean isFrozen() {
+        return this.isFrozen;
+    }
 
     /**
      * @see net.minecraft.world.item.CreativeModeTab.ItemDisplayBuilder#accept(ItemStack,
