@@ -49,6 +49,7 @@ transitive-accessible   field   net/minecraft/client/gui/components/inventory/Sl
 transitive-accessible   field   net/minecraft/client/gui/components/inventory/SlotWidget    SLOT_HIGHLIGHT_FRONT_SPRITE Lnet/minecraft/resources/Identifier;
 transitive-accessible   field   net/minecraft/client/gui/screens/Screen minecraft   Lnet/minecraft/client/Minecraft;
 transitive-accessible   field   net/minecraft/client/gui/screens/Screen renderables Ljava/util/List;
+transitive-accessible   field   net/minecraft/client/gui/screens/Screen updatables  Ljava/util/List;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen addRenderableWidget (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen addWidget   (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
 transitive-accessible   method  net/minecraft/client/gui/screens/Screen removeWidget    (Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
