@@ -33,7 +33,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -258,8 +257,8 @@ public final class FabricEventInvokers {
         INSTANCE.register(ModifyEnchantmentsCallback.class,
                 EnchantmentEvents.MODIFY_WITH_LOOKUP,
                 (ModifyEnchantmentsCallback callback) -> {
-                    return (ResourceKey<Enchantment> key, Enchantment.Builder builder, ResourceSource source, RegistryOps.RegistryInfoLookup registries) -> {
-                        callback.onModifyEnchantment(key, builder, registries::lookup);
+                    return (ResourceKey<Enchantment> key, Enchantment.Builder builder, ResourceSource source, HolderGetter.Provider lookupProvider) -> {
+                        callback.onModifyEnchantment(key, builder, lookupProvider);
                     };
                 });
         INSTANCE.register(ItemEntityEvents.Touch.class, FabricPlayerEvents.ITEM_TOUCH);

@@ -243,36 +243,20 @@ public final class NeoForgeClientEventInvokers {
             callback.onRemove(event.getScreen());
         });
         registerScreenEvent(ScreenEvents.BeforeExtract.class, ScreenEvent.Render.Pre.class, (callback, event) -> {
-            callback.onBeforeExtract(event.getScreen(),
-                    event.getGuiGraphics(),
-                    event.getMouseX(),
-                    event.getMouseY(),
-                    event.getPartialTick());
+            callback.onBeforeExtract(event.getScreen(), event.getGuiGraphics());
         });
         registerScreenEvent(ScreenEvents.AfterBackground.class,
                 ScreenEvent.Render.Background.class,
                 (callback, event) -> {
-                    callback.onAfterBackground(event.getScreen(),
-                            event.getGuiGraphics(),
-                            event.getMouseX(),
-                            event.getMouseY(),
-                            event.getPartialTick());
+                    callback.onAfterBackground(event.getScreen(), event.getGuiGraphics());
                 });
         registerScreenEvent(ScreenEvents.AfterForeground.class,
                 ScreenEvent.Render.Foreground.class,
                 (callback, event) -> {
-                    callback.onAfterForeground(event.getScreen(),
-                            event.getGuiGraphics(),
-                            event.getMouseX(),
-                            event.getMouseY(),
-                            event.getPartialTick());
+                    callback.onAfterForeground(event.getScreen(), event.getGuiGraphics());
                 });
         registerScreenEvent(ScreenEvents.AfterExtract.class, ScreenEvent.Render.Post.class, (callback, event) -> {
-            callback.onAfterExtract(event.getScreen(),
-                    event.getGuiGraphics(),
-                    event.getMouseX(),
-                    event.getMouseY(),
-                    event.getPartialTick());
+            callback.onAfterExtract(event.getScreen(), event.getGuiGraphics());
         });
         registerScreenEvent(ScreenMouseEvents.BeforeMouseClick.class,
                 ScreenEvent.MouseButtonPressed.Pre.class,

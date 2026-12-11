@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import fuzs.puzzleslib.neoforge.impl.event.NeoForgeEventImplHelper;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.RegistryLoadTask;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceManagerRegistryLoadTask;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -21,8 +20,8 @@ abstract class ResourceManagerRegistryLoadTaskNeoForgeMixin {
     private HolderGetter.Provider puzzleslib$lookupProvider;
 
     @Inject(method = "load", at = @At("HEAD"))
-    public void load(RegistryOps.RegistryInfoLookup context, Executor executor, CallbackInfoReturnable<CompletableFuture<?>> callback) {
-        this.puzzleslib$lookupProvider = context::lookup;
+    public void load(HolderGetter.Provider context, Executor executor, CallbackInfoReturnable<CompletableFuture<?>> callback) {
+        this.puzzleslib$lookupProvider = context;
     }
 
     @ModifyReturnValue(method = "lambda$load$2", at = @At("RETURN"))
