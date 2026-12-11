@@ -31,7 +31,7 @@ public class PuzzlesLibNeoForgeClient {
             return;
         }
 
-        eventBus.addListener((final RegisterKeyMappingsEvent event) -> {
+        eventBus.addListener((RegisterKeyMappingsEvent event) -> {
             Options options = ((RegisterKeyMappingsEventNeoForgeAccessor) event).puzzleslib$getOptions();
             // We hijack the event as it fires at the perfect time for us to manipulate game options before the file can be written.
             PuzzlesLibClientDevelopment.setupGameOptions(options);

@@ -153,7 +153,7 @@ public final class NeoForgeEventInvokers {
         // active mod event bus is no longer available when ModifyRegistriesEvent fires,
         // so just use the Puzzles Lib event bus for everything
         IEventBus eventBus = NeoForgeModContainerHelper.getModEventBus(PuzzlesLib.MOD_ID);
-        eventBus.addListener((final RegisterEvent eventX) -> {
+        eventBus.addListener((RegisterEvent eventX) -> {
             if (eventX.getRegistryKey() != resourceKey) {
                 return;
             }

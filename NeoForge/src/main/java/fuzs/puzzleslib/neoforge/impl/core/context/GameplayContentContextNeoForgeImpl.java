@@ -47,7 +47,7 @@ public final class GameplayContentContextNeoForgeImpl implements GameplayContent
         Objects.requireNonNull(fuelItem, "fuel item is null");
         Objects.requireNonNull(fuelValue, "fuel value is null");
         if (this.furnaceFuels.isEmpty()) {
-            this.eventBus.addListener((final ModifyDefaultComponentsEvent event) -> {
+            this.eventBus.addListener((ModifyDefaultComponentsEvent event) -> {
                 this.furnaceFuels.forEach((Holder<? extends ItemLike> holder, ResourceKey<ContextIntProvider> key) -> {
                     event.modify(holder.value(),
                             (DataComponentMap.Builder builder, HolderLookup.Provider context, Item item) -> {
@@ -66,7 +66,7 @@ public final class GameplayContentContextNeoForgeImpl implements GameplayContent
         Objects.requireNonNull(compostableItem, "compostable item is null");
         Objects.requireNonNull(compostingChance, "composting chance is null");
         if (this.compostables.isEmpty()) {
-            this.eventBus.addListener((final ModifyDefaultComponentsEvent event) -> {
+            this.eventBus.addListener((ModifyDefaultComponentsEvent event) -> {
                 this.compostables.forEach((Holder<? extends ItemLike> holder, ResourceKey<ContextIntProvider> key) -> {
                     event.modify(holder.value(),
                             (DataComponentMap.Builder builder, HolderLookup.Provider context, Item item) -> {

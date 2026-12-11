@@ -27,7 +27,7 @@ public final class NeoForgeModContext extends ModContext {
     @Override
     protected void setupHandshakePayload(String modId, CustomPacketPayload.Type<BrandPayload> payloadType) {
         NeoForgeModContainerHelper.getOptionalModEventBus(modId).ifPresent((IEventBus eventBus) -> {
-            eventBus.addListener((final RegisterPayloadHandlersEvent event) -> {
+            eventBus.addListener((RegisterPayloadHandlersEvent event) -> {
                 event.registrar(payloadType.id().toString())
                         .optional()
                         .playBidirectional(payloadType,

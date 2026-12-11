@@ -16,52 +16,52 @@ public final class NeoForgeClientModConstructor implements ModConstructorImpl<Cl
     public void construct(String modId, ClientModConstructor modConstructor) {
         NeoForgeModContainerHelper.getOptionalModEventBus(modId).ifPresent((IEventBus eventBus) -> {
             modConstructor.onConstructMod();
-            eventBus.addListener((final FMLClientSetupEvent event) -> {
+            eventBus.addListener((FMLClientSetupEvent event) -> {
                 event.enqueueWork(modConstructor::onClientSetup);
             });
-            eventBus.addListener((final RegisterClientTooltipComponentFactoriesEvent event) -> {
+            eventBus.addListener((RegisterClientTooltipComponentFactoriesEvent event) -> {
                 modConstructor.onRegisterClientTooltipComponents(new ClientTooltipComponentsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterParticleGroupsEvent event) -> {
+            eventBus.addListener((RegisterParticleGroupsEvent event) -> {
                 modConstructor.onRegisterParticleGroups(new ParticleGroupsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            eventBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
                 modConstructor.onRegisterLayerDefinitions(new LayerDefinitionsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final ModelEvent.ModifyBakingResult event) -> {
+            eventBus.addListener((ModelEvent.ModifyBakingResult event) -> {
                 modConstructor.onRegisterBlockStateResolver(new BlockStateResolverContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterEntitySpectatorShadersEvent event) -> {
+            eventBus.addListener((RegisterEntitySpectatorShadersEvent event) -> {
                 modConstructor.onRegisterEntitySpectatorShaders(new EntitySpectatorShadersContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterBlockModelsEvent event) -> {
+            eventBus.addListener((RegisterBlockModelsEvent event) -> {
                 modConstructor.onRegisterBuiltInBlockModels(new BuiltInBlockModelsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final EntityRenderersEvent.CreateSkullModels event) -> {
+            eventBus.addListener((EntityRenderersEvent.CreateSkullModels event) -> {
                 modConstructor.onRegisterSkullRenderers(new SkullRenderersContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterKeyMappingsEvent event) -> {
+            eventBus.addListener((RegisterKeyMappingsEvent event) -> {
                 modConstructor.onRegisterKeyMappings(new KeyMappingsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterColorHandlersEvent.BlockTintSources event) -> {
+            eventBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> {
                 modConstructor.onRegisterBlockColorProviders(new BlockColorsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final AddPackFindersEvent event) -> {
+            eventBus.addListener((AddPackFindersEvent event) -> {
                 if (event.getPackType() == PackType.CLIENT_RESOURCES) {
                     modConstructor.onAddResourcePackFinders(new ResourcePackSourcesContextNeoForgeImpl(event));
                 }
             });
-            eventBus.addListener((final RegisterRenderPipelinesEvent event) -> {
+            eventBus.addListener((RegisterRenderPipelinesEvent event) -> {
                 modConstructor.onRegisterRenderPipelines(new RenderPipelinesContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterHudLayersEvent event) -> {
+            eventBus.addListener((RegisterHudLayersEvent event) -> {
                 modConstructor.onRegisterHudLayers(new HudLayersContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterPictureInPictureRenderersEvent event) -> {
+            eventBus.addListener((RegisterPictureInPictureRenderersEvent event) -> {
                 modConstructor.onRegisterPictureInPictureRenderers(new PictureInPictureRenderersContextNeoForgeImpl(
                         event));
             });
-            eventBus.addListener((final AddClientReloadListenersEvent event) -> {
+            eventBus.addListener((AddClientReloadListenersEvent event) -> {
                 modConstructor.onAddResourcePackReloadListeners(new ResourcePackReloadListenersContextNeoForgeImpl(event));
             });
         });

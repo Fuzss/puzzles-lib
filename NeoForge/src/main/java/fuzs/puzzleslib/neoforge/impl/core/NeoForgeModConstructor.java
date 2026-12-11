@@ -27,37 +27,37 @@ public final class NeoForgeModConstructor implements ModConstructorImpl<ModConst
             // which cannot be added during common setup, as it does not run during data generation
             modConstructor.onRegisterGameplayContent(new GameplayContentContextNeoForgeImpl(modId, eventBus));
             modConstructor.onRegisterBiomeTransformations(new BiomeTransformationsContextNeoForgeImpl(modId, eventBus));
-            eventBus.addListener((final FMLCommonSetupEvent event) -> {
+            eventBus.addListener((FMLCommonSetupEvent event) -> {
                 event.enqueueWork(modConstructor::onCommonSetup);
             });
-            eventBus.addListener((final RegisterPayloadHandlersEvent event) -> {
+            eventBus.addListener((RegisterPayloadHandlersEvent event) -> {
                 modConstructor.onRegisterPayloadTypes(NeoForgeProxy.get().createPayloadTypesContext(modId, event));
             });
-            eventBus.addListener((final RegisterSpawnPlacementsEvent event) -> {
+            eventBus.addListener((RegisterSpawnPlacementsEvent event) -> {
                 modConstructor.onRegisterSpawnPlacements(new SpawnPlacementsContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final EntityAttributeCreationEvent event) -> {
+            eventBus.addListener((EntityAttributeCreationEvent event) -> {
                 AbstractNeoForgeContext.computeIfAbsent(entityAttributesStorage,
                         EntityAttributesContextNeoForgeImpl::new,
                         modConstructor::onRegisterEntityAttributes).registerForEvent(event);
             });
-            eventBus.addListener((final EntityAttributeModificationEvent event) -> {
+            eventBus.addListener((EntityAttributeModificationEvent event) -> {
                 AbstractNeoForgeContext.computeIfAbsent(entityAttributesStorage,
                         EntityAttributesContextNeoForgeImpl::new,
                         modConstructor::onRegisterEntityAttributes).registerForEvent(event);
             });
-            eventBus.addListener((final AddPackFindersEvent event) -> {
+            eventBus.addListener((AddPackFindersEvent event) -> {
                 if (event.getPackType() == PackType.SERVER_DATA) {
                     modConstructor.onAddDataPackFinders(new DataPackSourcesContextNeoForgeImpl(event));
                 }
             });
-            eventBus.addListener((final NewRegistryEvent event) -> {
+            eventBus.addListener((NewRegistryEvent event) -> {
                 modConstructor.onRegisterGameRegistries(new GameRegistriesContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final NewDatapackRegistryEvent event) -> {
+            eventBus.addListener((NewDatapackRegistryEvent event) -> {
                 modConstructor.onRegisterDataPackRegistries(new DataPackRegistriesContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final ModifyDefaultComponentsEvent event) -> {
+            eventBus.addListener((ModifyDefaultComponentsEvent event) -> {
                 modConstructor.onRegisterItemComponentPatches(new ItemComponentsContextNeoForgeImpl(event));
             });
         });

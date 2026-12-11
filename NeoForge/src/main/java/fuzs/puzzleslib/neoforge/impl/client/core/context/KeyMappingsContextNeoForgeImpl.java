@@ -45,7 +45,7 @@ public final class KeyMappingsContextNeoForgeImpl implements KeyMappingsContext 
 
     private void registerKeyActivationHandles(KeyMapping keyMapping, KeyActivationHandler activationHandler) {
         if (activationHandler.gameHandler() != null) {
-            NeoForge.EVENT_BUS.addListener((final ClientTickEvent.Pre event) -> {
+            NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> {
                 Minecraft minecraft = Minecraft.getInstance();
                 if (minecraft.player != null) {
                     while (keyMapping.consumeClick()) {
@@ -57,7 +57,7 @@ public final class KeyMappingsContextNeoForgeImpl implements KeyMappingsContext 
 
         Consumer<Screen> screenConsumer = (Consumer<Screen>) activationHandler.screenHandler();
         if (screenConsumer != null) {
-            NeoForge.EVENT_BUS.addListener((final ScreenEvent.KeyPressed.Pre event) -> {
+            NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Pre event) -> {
                 if (activationHandler.screenType().isInstance(event.getScreen())) {
                     if (keyMapping.matches(event.getKeyEvent())) {
                         screenConsumer.accept(event.getScreen());
@@ -65,7 +65,7 @@ public final class KeyMappingsContextNeoForgeImpl implements KeyMappingsContext 
                     }
                 }
             });
-            NeoForge.EVENT_BUS.addListener((final ScreenEvent.CharacterTyped.Pre event) -> {
+            NeoForge.EVENT_BUS.addListener((ScreenEvent.CharacterTyped.Pre event) -> {
                 if (activationHandler.screenType().isInstance(event.getScreen())) {
                     if (KeyMappingHelper.matchesCodePoint(keyMapping, event.getCodePoint())) {
                         screenConsumer.accept(event.getScreen());

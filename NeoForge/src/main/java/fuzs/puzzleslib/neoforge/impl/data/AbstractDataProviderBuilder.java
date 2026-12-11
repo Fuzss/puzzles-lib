@@ -280,7 +280,7 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
                 eventBus.addListener(this::addGlobalRegistryEntries);
             }
 
-            eventBus.addListener((final GatherDataEvent.Client event) -> {
+            eventBus.addListener((GatherDataEvent.Client event) -> {
                 this.addDataProviders(event);
             });
         });

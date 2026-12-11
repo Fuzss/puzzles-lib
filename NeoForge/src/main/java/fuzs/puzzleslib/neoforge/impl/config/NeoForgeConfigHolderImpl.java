@@ -45,15 +45,15 @@ public class NeoForgeConfigHolderImpl extends ConfigHolderImpl {
     }
 
     private void registerLoadingHandlers(IEventBus eventBus, ConfigDataHolderImpl<?> holder) {
-        eventBus.addListener((final ModConfigEvent.Loading event) -> {
+        eventBus.addListener((ModConfigEvent.Loading event) -> {
             ((NeoForgeConfigDataHolderImpl<?>) holder).onModConfig(event.getConfig(),
                     ConfigDataHolderImpl.ModConfigEventType.LOADING);
         });
-        eventBus.addListener((final ModConfigEvent.Reloading event) -> {
+        eventBus.addListener((ModConfigEvent.Reloading event) -> {
             ((NeoForgeConfigDataHolderImpl<?>) holder).onModConfig(event.getConfig(),
                     ConfigDataHolderImpl.ModConfigEventType.RELOADING);
         });
-        eventBus.addListener((final ModConfigEvent.Unloading event) -> {
+        eventBus.addListener((ModConfigEvent.Unloading event) -> {
             ((NeoForgeConfigDataHolderImpl<?>) holder).onModConfig(event.getConfig(),
                     ConfigDataHolderImpl.ModConfigEventType.UNLOADING);
         });

@@ -177,7 +177,7 @@ public final class NeoForgeCapabilityHelper {
         Preconditions.checkState(types.length > 0, "capability provider types is empty");
         Identifier identifier = types[0].unwrapKey().orElseThrow().identifier();
         NeoForgeModContainerHelper.getOptionalModEventBus(identifier.getNamespace()).ifPresent((IEventBus eventBus) -> {
-            eventBus.addListener((final RegisterCapabilitiesEvent event) -> {
+            eventBus.addListener((RegisterCapabilitiesEvent event) -> {
                 for (Holder<? extends T> holder : types) {
                     consumer.accept(event, holder.value());
                 }
