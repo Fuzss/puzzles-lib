@@ -10,7 +10,7 @@ import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.fabric.api.client.event.v1.FabricGuiEvents;
 import fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen;
-import fuzs.puzzleslib.fabric.impl.client.core.context.GuiLayersContextFabricImpl;
+import fuzs.puzzleslib.fabric.impl.client.core.context.HudLayersContextFabricImpl;
 import fuzs.puzzleslib.fabric.impl.client.event.FabricClientEventInvokers;
 import fuzs.puzzleslib.fabric.impl.client.init.FabricClientRegistryManager;
 import fuzs.puzzleslib.fabric.impl.client.key.FabricKeyMappingHelper;
@@ -206,7 +206,7 @@ public class FabricClientProxy extends FabricCommonProxy implements ClientProxyI
     private int getStatusBarHeight(Identifier layerId) {
         // Fabric now returns the top height of the whole layer, while NeoForge provides the bottom height.
         // We need to streamline the behavior on Fabric, as only here the height of the layer can be provided.
-        Identifier updatedLayerId = GuiLayersContextFabricImpl.getVanillaGuiLayer(layerId);
+        Identifier updatedLayerId = HudLayersContextFabricImpl.getVanillaLayerId(layerId);
         int layerHeight = HudStatusBarHeightRegistry.getElementHeight(updatedLayerId);
         int hudHeight = HudStatusBarHeightRegistry.getHeight(updatedLayerId);
         return hudHeight - layerHeight + 10;

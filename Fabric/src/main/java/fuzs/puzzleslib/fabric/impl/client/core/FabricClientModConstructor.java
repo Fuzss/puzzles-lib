@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.Minecraft;
 
 public final class FabricClientModConstructor implements ModConstructorImpl<ClientModConstructor> {
+
     @Override
     public void construct(String modId, ClientModConstructor modConstructor) {
         modConstructor.onConstructMod();
@@ -24,7 +25,7 @@ public final class FabricClientModConstructor implements ModConstructorImpl<Clie
         modConstructor.onRegisterKeyMappings(new KeyMappingsContextFabricImpl());
         modConstructor.onAddResourcePackFinders(new ResourcePackSourcesContextFabricImpl());
         modConstructor.onRegisterRenderPipelines(new RenderPipelinesContextFabricImpl());
-        modConstructor.onRegisterGuiLayers(new GuiLayersContextFabricImpl());
+        modConstructor.onRegisterHudLayers(new HudLayersContextFabricImpl());
         modConstructor.onRegisterPictureInPictureRenderers(new PictureInPictureRenderersContextFabricImpl());
         modConstructor.onAddResourcePackReloadListeners(new ResourcePackReloadListenersContextFabricImpl());
         ClientLifecycleEvents.CLIENT_STARTED.register((Minecraft minecraft) -> {

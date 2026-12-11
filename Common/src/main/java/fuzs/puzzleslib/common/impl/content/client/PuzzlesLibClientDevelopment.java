@@ -3,7 +3,7 @@ package fuzs.puzzleslib.common.impl.content.client;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.platform.InputConstants;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.AddToastCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenMouseEvents;
@@ -12,7 +12,6 @@ import fuzs.puzzleslib.common.api.client.gui.v2.ScreenHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
 import fuzs.puzzleslib.common.impl.content.ServerPropertiesHelper;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -258,9 +257,9 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.replaceGuiLayer(GuiLayersContext.PLAYER_LIST, (GuiLayersContext.Layer layer) -> {
-            return (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.replaceHudLayer(HudLayersContext.PLAYER_LIST, (HudLayersContext.Layer layer) -> {
+            return (GuiGraphicsExtractor graphics) -> {
                 Minecraft minecraft = Minecraft.getInstance();
                 Scoreboard scoreboard = minecraft.level.getScoreboard();
                 Objective objective = scoreboard.getDisplayObjective(DisplaySlot.LIST);
@@ -269,7 +268,7 @@ public class PuzzlesLibClientDevelopment implements ClientModConstructor {
                     minecraft.gui.hud.getTabList().setVisible(true);
                     minecraft.gui.hud.getTabList().extractRenderState(graphics);
                 } else {
-                    layer.extractRenderState(graphics, deltaTracker);
+                    layer.extractRenderState(graphics);
                 }
             };
         });

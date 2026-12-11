@@ -21,7 +21,7 @@ public final class NeoForgeModConstructor implements ModConstructorImpl<ModConst
     @Override
     public void construct(String modId, ModConstructor modConstructor) {
         NeoForgeModContainerHelper.getOptionalModEventBus(modId).ifPresent((IEventBus eventBus) -> {
-            EntityAttributesContextNeoForgeImpl[] entityAttributesContext = new EntityAttributesContextNeoForgeImpl[1];
+            EntityAttributesContextNeoForgeImpl[] entityAttributesStorage = new EntityAttributesContextNeoForgeImpl[1];
             modConstructor.onConstructMod();
             // these need to run immediately, as they register content for data generation,
             // which cannot be added during common setup, as it does not run during data generation
@@ -37,12 +37,12 @@ public final class NeoForgeModConstructor implements ModConstructorImpl<ModConst
                 modConstructor.onRegisterSpawnPlacements(new SpawnPlacementsContextNeoForgeImpl(event));
             });
             eventBus.addListener((final EntityAttributeCreationEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(entityAttributesContext,
+                AbstractNeoForgeContext.computeIfAbsent(entityAttributesStorage,
                         EntityAttributesContextNeoForgeImpl::new,
                         modConstructor::onRegisterEntityAttributes).registerForEvent(event);
             });
             eventBus.addListener((final EntityAttributeModificationEvent event) -> {
-                AbstractNeoForgeContext.computeIfAbsent(entityAttributesContext,
+                AbstractNeoForgeContext.computeIfAbsent(entityAttributesStorage,
                         EntityAttributesContextNeoForgeImpl::new,
                         modConstructor::onRegisterEntityAttributes).registerForEvent(event);
             });

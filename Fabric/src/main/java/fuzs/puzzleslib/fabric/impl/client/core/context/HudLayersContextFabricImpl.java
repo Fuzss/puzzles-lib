@@ -1,11 +1,13 @@
 package fuzs.puzzleslib.fabric.impl.client.core.context;
 
 import com.google.common.collect.ImmutableMap;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.HudLayersContext;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
@@ -14,7 +16,7 @@ import java.util.Objects;
 import java.util.function.ToIntFunction;
 import java.util.function.UnaryOperator;
 
-public final class GuiLayersContextFabricImpl implements GuiLayersContext {
+public final class HudLayersContextFabricImpl implements HudLayersContext {
     private static final Map<Identifier, Identifier> VANILLA_GUI_LAYERS = ImmutableMap.<Identifier, Identifier>builder()
             .put(CAMERA_OVERLAYS, VanillaHudElements.MISC_OVERLAYS)
             .put(CROSSHAIR, VanillaHudElements.CROSSHAIR)
@@ -40,63 +42,73 @@ public final class GuiLayersContextFabricImpl implements GuiLayersContext {
             .put(SUBTITLES, VanillaHudElements.SUBTITLES)
             .build();
 
-    public static Identifier getVanillaGuiLayer(Identifier layerId) {
+    public static Identifier getVanillaLayerId(Identifier layerId) {
         return VANILLA_GUI_LAYERS.getOrDefault(layerId, layerId);
     }
 
-    @Override
-    public void registerGuiLayer(Identifier layerId, GuiLayersContext.Layer guiLayer) {
-        Objects.requireNonNull(layerId, "layer id is null");
-        Objects.requireNonNull(guiLayer, "gui layer is null");
-        HudElementRegistry.addLast(layerId, guiLayer::extractRenderState);
+    private static HudElement toHudElement(HudLayersContext.Layer layer) {
+        return new HudElement() {
+            @Override
+            public void extractRenderState(GuiGraphicsExtractor graphics) {
+                layer.extractRenderState(graphics);
+            }
+
+            @Override
+            public void update(DeltaTracker deltaTracker) {
+                layer.update(deltaTracker);
+            }
+        };
     }
 
     @Override
-    public void registerGuiLayer(Identifier layerId, Identifier otherLayerId, GuiLayersContext.Layer guiLayer) {
+    public void registerHudLayer(Identifier layerId, HudLayersContext.Layer layer) {
+        Objects.requireNonNull(layerId, "layer id is null");
+        Objects.requireNonNull(layer, "layer is null");
+        HudElementRegistry.addLast(layerId, toHudElement(layer));
+    }
+
+    @Override
+    public void registerHudLayer(Identifier layerId, Identifier otherLayerId, HudLayersContext.Layer layer) {
         Objects.requireNonNull(layerId, "layer id is null");
         Objects.requireNonNull(otherLayerId, "other layer id is null");
-        Objects.requireNonNull(guiLayer, "gui layer is null");
+        Objects.requireNonNull(layer, "layer is null");
         // only check for vanilla layers, it simplifies the implementation and is all we need
         if (VANILLA_GUI_LAYERS.containsKey(layerId)) {
-            HudElementRegistry.attachElementAfter(VANILLA_GUI_LAYERS.get(layerId),
-                    otherLayerId,
-                    guiLayer::extractRenderState);
+            HudElementRegistry.attachElementAfter(VANILLA_GUI_LAYERS.get(layerId), otherLayerId, toHudElement(layer));
         } else if (VANILLA_GUI_LAYERS.containsKey(otherLayerId)) {
-            HudElementRegistry.attachElementBefore(VANILLA_GUI_LAYERS.get(otherLayerId),
-                    layerId,
-                    guiLayer::extractRenderState);
+            HudElementRegistry.attachElementBefore(VANILLA_GUI_LAYERS.get(otherLayerId), layerId, toHudElement(layer));
         } else {
-            throw new RuntimeException("Unknown gui layers: " + layerId + ", " + otherLayerId);
+            throw new IllegalArgumentException("Unknown layers: " + layerId + ", " + otherLayerId);
         }
     }
 
     @Override
-    public void replaceGuiLayer(Identifier layerId, UnaryOperator<GuiLayersContext.Layer> guiLayerFactory) {
+    public void replaceHudLayer(Identifier layerId, UnaryOperator<HudLayersContext.Layer> factory) {
         Objects.requireNonNull(layerId, "layer id is null");
-        Objects.requireNonNull(guiLayerFactory, "gui layer factory is null");
+        Objects.requireNonNull(factory, "layer factory is null");
         // only check for vanilla layers, it simplifies the implementation and is all we need
         if (VANILLA_GUI_LAYERS.containsKey(layerId)) {
             HudElementRegistry.replaceElement(VANILLA_GUI_LAYERS.get(layerId), (HudElement hudElement) -> {
-                return guiLayerFactory.apply(hudElement::extractRenderState)::extractRenderState;
+                return toHudElement(factory.apply(hudElement::extractRenderState));
             });
         } else {
-            throw new RuntimeException("Unknown gui layer: " + layerId);
+            throw new IllegalArgumentException("Unknown layer: " + layerId);
         }
     }
 
     @Override
-    public void addLeftStatusBarHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider) {
+    public void addLeftHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider) {
         Objects.requireNonNull(layerId, "layer id is null");
         Objects.requireNonNull(heightProvider, "height provider is null");
-        layerId = getVanillaGuiLayer(layerId);
-        HudStatusBarHeightRegistry.addLeft(layerId, heightProvider::applyAsInt);
+        Identifier vanillaLayerId = getVanillaLayerId(layerId);
+        HudStatusBarHeightRegistry.addLeft(vanillaLayerId, heightProvider::applyAsInt);
     }
 
     @Override
-    public void addRightStatusBarHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider) {
+    public void addRightHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider) {
         Objects.requireNonNull(layerId, "layer id is null");
         Objects.requireNonNull(heightProvider, "height provider is null");
-        layerId = getVanillaGuiLayer(layerId);
-        HudStatusBarHeightRegistry.addRight(layerId, heightProvider::applyAsInt);
+        Identifier vanillaLayerId = getVanillaLayerId(layerId);
+        HudStatusBarHeightRegistry.addRight(vanillaLayerId, heightProvider::applyAsInt);
     }
 }

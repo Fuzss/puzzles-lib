@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.client.event.v1.gui;
 
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.event.v1.core.EventInvoker;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -21,7 +21,7 @@ public final class RenderGuiEvents {
          * {@link net.minecraft.client.gui.Hud#extractRenderState(GuiGraphicsExtractor, DeltaTracker)}, before vanilla
          * has drawn any gui elements.
          * <p>
-         * For rendering additional elements on the screen use {@link GuiLayersContext}.
+         * For rendering additional elements on the screen use {@link HudLayersContext}.
          *
          * @param graphics  the gui graphics component
          * @param deltaTracker the delta tracker, get the partial tick via
@@ -38,7 +38,7 @@ public final class RenderGuiEvents {
          * {@link net.minecraft.client.gui.Hud#extractRenderState(GuiGraphicsExtractor, DeltaTracker)}, after vanilla
          * has drawn all gui elements.
          * <p>
-         * For rendering additional elements on the screen use {@link GuiLayersContext}.
+         * For rendering additional elements on the screen use {@link HudLayersContext}.
          *
          * @param graphics  the gui graphics component
          * @param deltaTracker the delta tracker, get the partial tick via

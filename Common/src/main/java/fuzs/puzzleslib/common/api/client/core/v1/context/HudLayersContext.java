@@ -3,6 +3,8 @@ package fuzs.puzzleslib.common.api.client.core.v1.context;
 import fuzs.puzzleslib.common.api.client.gui.v2.ScreenHelper;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.Updatable;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
@@ -12,7 +14,7 @@ import java.util.function.UnaryOperator;
 /**
  * Register new {@link Layer Layers} to be drawn as part of the {@link net.minecraft.client.gui.Hud}.
  */
-public interface GuiLayersContext {
+public interface HudLayersContext {
     /**
      * The layer for rendering camera-related overlays like pumpkin blur.
      */
@@ -104,31 +106,31 @@ public interface GuiLayersContext {
     Identifier SUBTITLES = Identifier.withDefaultNamespace("subtitles");
 
     /**
-     * Register a new gui layer rendered after all existing layers.
+     * Register a new hud layer rendered after all existing layers.
      *
-     * @param layerId  the gui layer id
-     * @param guiLayer the gui layer
+     * @param layerId the hud layer id
+     * @param layer   the hud layer
      */
-    void registerGuiLayer(Identifier layerId, Layer guiLayer);
+    void registerHudLayer(Identifier layerId, Layer layer);
 
     /**
-     * Register a new gui layer rendered before or after an existing vanilla gui layer.
+     * Register a new hud layer rendered before or after an existing vanilla hud layer.
      * <p>
      * The ordering depends on the order in which both id arguments are passed.
      *
-     * @param layerId      the gui layer id, either for the new layer or for the existing vanilla layer
-     * @param otherLayerId the other gui layer id, either for the new layer or for the existing vanilla layer
-     * @param guiLayer     the gui layer
+     * @param layerId      the hud layer id, either for the new layer or for the existing vanilla layer
+     * @param otherLayerId the other hud layer id, either for the new layer or for the existing vanilla layer
+     * @param layer        the hud layer
      */
-    void registerGuiLayer(Identifier layerId, Identifier otherLayerId, Layer guiLayer);
+    void registerHudLayer(Identifier layerId, Identifier otherLayerId, Layer layer);
 
     /**
-     * Replace an existing vanilla gui layer. Replacing custom layers is not supported.
+     * Replace an existing vanilla hud layer. Replacing custom layers is not supported.
      *
-     * @param layerId         the vanilla gui layer id
-     * @param guiLayerFactory the gui layer factory, receiving the existing layer
+     * @param layerId the vanilla hud layer id
+     * @param factory the hud layer factory, receiving the existing layer
      */
-    void replaceGuiLayer(Identifier layerId, UnaryOperator<Layer> guiLayerFactory);
+    void replaceHudLayer(Identifier layerId, UnaryOperator<Layer> factory);
 
     /**
      * Register an additional height provider for a status bar layer rendered on the left side above the hotbar.
@@ -138,10 +140,10 @@ public interface GuiLayersContext {
      * To retrieve the render height for a status bar during rendering of the layer use
      * {@link ScreenHelper#getLeftStatusBarHeight(Identifier)}.
      *
-     * @param layerId        the gui layer id
+     * @param layerId        the hud layer id
      * @param heightProvider the status bar height provider
      */
-    void addLeftStatusBarHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider);
+    void addLeftHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider);
 
     /**
      * Register an additional height provider for a status bar layer rendered on the right side above the hotbar.
@@ -151,20 +153,25 @@ public interface GuiLayersContext {
      * To retrieve the render height for a status bar during rendering of the layer use
      * {@link ScreenHelper#getRightStatusBarHeight(Identifier)}.
      *
-     * @param layerId        the gui layer id
+     * @param layerId        the hud layer id
      * @param heightProvider the status bar height provider
      */
-    void addRightStatusBarHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider);
+    void addRightHeightProvider(Identifier layerId, ToIntFunction<Player> heightProvider);
 
     @FunctionalInterface
-    interface Layer {
+    interface Layer extends Renderable, Updatable {
+        /**
+         * Renders the hud layer.
+         */
+        @Override
+        void extractRenderState(GuiGraphicsExtractor graphics);
 
         /**
-         * Renders the gui layer.
-         *
-         * @param graphics     the gui graphics
-         * @param deltaTracker the delta tracker
+         * Updates the hud layer once per frame, before any layer is rendered, even when the hud is hidden.
          */
-        void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker);
+        @Override
+        default void update(DeltaTracker deltaTracker) {
+            // NO-OP
+        }
     }
 }

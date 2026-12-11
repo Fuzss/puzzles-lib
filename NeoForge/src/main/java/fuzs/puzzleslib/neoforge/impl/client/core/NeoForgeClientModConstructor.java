@@ -11,6 +11,7 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 public final class NeoForgeClientModConstructor implements ModConstructorImpl<ClientModConstructor> {
+
     @Override
     public void construct(String modId, ClientModConstructor modConstructor) {
         NeoForgeModContainerHelper.getOptionalModEventBus(modId).ifPresent((IEventBus eventBus) -> {
@@ -54,7 +55,7 @@ public final class NeoForgeClientModConstructor implements ModConstructorImpl<Cl
                 modConstructor.onRegisterRenderPipelines(new RenderPipelinesContextNeoForgeImpl(event));
             });
             eventBus.addListener((final RegisterGuiLayersEvent event) -> {
-                modConstructor.onRegisterGuiLayers(new GuiLayersContextNeoForgeImpl(event));
+                modConstructor.onRegisterHudLayers(new HudLayersContextNeoForgeImpl(event));
             });
             eventBus.addListener((final RegisterPictureInPictureRenderersEvent event) -> {
                 modConstructor.onRegisterPictureInPictureRenderers(new PictureInPictureRenderersContextNeoForgeImpl(

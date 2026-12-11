@@ -138,10 +138,10 @@ public interface ClientModConstructor {
     }
 
     /**
-     * @param context register new {@link GuiLayersContext.Layer Layers} to be drawn as part of the
+     * @param context register new {@link HudLayersContext.Layer Layers} to be drawn as part of the
      *                {@link net.minecraft.client.gui.Hud}
      */
-    default void onRegisterGuiLayers(GuiLayersContext context) {
+    default void onRegisterHudLayers(HudLayersContext context) {
         // NO-OP
     }
 
