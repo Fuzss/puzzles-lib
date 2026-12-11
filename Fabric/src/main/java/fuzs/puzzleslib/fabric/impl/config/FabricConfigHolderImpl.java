@@ -1,14 +1,14 @@
 package fuzs.puzzleslib.fabric.impl.config;
 
 import com.electronwill.nightconfig.core.file.FileWatcher;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import fuzs.puzzleslib.common.api.config.v3.ConfigCore;
 import fuzs.puzzleslib.common.api.config.v3.ConfigHolder;
 import fuzs.puzzleslib.common.impl.PuzzlesLib;
 import fuzs.puzzleslib.common.impl.config.ConfigDataHolderImpl;
 import fuzs.puzzleslib.common.impl.config.ConfigHolderImpl;
-import net.neoforged.fml.config.ModConfig;
 
 import java.nio.file.Path;
 import java.util.function.Supplier;
@@ -21,17 +21,17 @@ public class FabricConfigHolderImpl extends ConfigHolderImpl {
 
     @Override
     protected <T extends ConfigCore> ConfigDataHolderImpl<T> client(Supplier<T> supplier) {
-        return new FabricConfigDataHolderImpl<>(ModConfig.Type.STARTUP, ModConfig.Type.CLIENT, supplier);
+        return new FabricConfigDataHolderImpl<>(ModConfig.Type.STARTUP, "client", supplier);
     }
 
     @Override
     protected <T extends ConfigCore> ConfigDataHolderImpl<T> common(Supplier<T> supplier) {
-        return new FabricConfigDataHolderImpl<>(ModConfig.Type.STARTUP, ModConfig.Type.COMMON, supplier);
+        return new FabricConfigDataHolderImpl<>(ModConfig.Type.STARTUP, "common", supplier);
     }
 
     @Override
     protected <T extends ConfigCore> ConfigDataHolderImpl<T> server(Supplier<T> supplier) {
-        return new FabricConfigDataHolderImpl<>(ModConfig.Type.SERVER, supplier);
+        return new FabricConfigDataHolderImpl<>(ModConfig.Type.SYNCED, "server", supplier);
     }
 
     @Override
@@ -54,13 +54,9 @@ public class FabricConfigHolderImpl extends ConfigHolderImpl {
     private static class FabricConfigDataHolderImpl<T extends ConfigCore> extends ConfigDataHolderImpl<T> {
         private final ModConfig.Type configType;
 
-        FabricConfigDataHolderImpl(ModConfig.Type configType, Supplier<T> supplier) {
-            this(configType, configType, supplier);
-        }
-
-        FabricConfigDataHolderImpl(ModConfig.Type configType, ModConfig.Type configNameType, Supplier<T> supplier) {
+        FabricConfigDataHolderImpl(ModConfig.Type configType, String fileExtension, Supplier<T> supplier) {
             super(supplier);
-            this.setFileNameFactory(ConfigHolder.getDefaultNameFactory(configNameType.extension()));
+            this.setFileNameFactory(ConfigHolder.getDefaultNameFactory(fileExtension));
             this.configType = configType;
         }
 

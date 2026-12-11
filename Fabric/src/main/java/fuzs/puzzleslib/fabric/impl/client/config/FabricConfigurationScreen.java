@@ -2,6 +2,9 @@ package fuzs.puzzleslib.fabric.impl.client.config;
 
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.google.common.collect.ImmutableSet;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import fuzs.puzzleslib.common.api.core.v1.ModContainer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -13,9 +16,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
@@ -33,9 +33,9 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
      * Show server configs last; all else are global configs that are merged under the same section header.
      */
     private static final List<ModConfig.Type> CONFIG_TYPE_DISPLAY_ORDER = List.of(ModConfig.Type.STARTUP,
-            ModConfig.Type.COMMON,
+            ModConfig.Type.LOCAL,
             ModConfig.Type.CLIENT,
-            ModConfig.Type.SERVER);
+            ModConfig.Type.SYNCED);
     /**
      * @see ConfigurationScreen#LANG_PREFIX
      */
@@ -78,7 +78,7 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
         List<Optional<ModConfig>> modConfigs = new ArrayList<>();
         for (ModConfig.Type type : CONFIG_TYPE_DISPLAY_ORDER) {
             // We combine all global config types under the same header, while only server configs get their own.
-            if (type == ModConfig.Type.SERVER) {
+            if (type == ModConfig.Type.SYNCED) {
                 hasSectionHeader = false;
             }
 
@@ -137,10 +137,10 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
     protected Component getTooltipComponent(ModConfig.Type type, ModConfig modConfig) {
         if (!((ModConfigSpec) modConfig.getSpec()).isLoaded()) {
             return ConfigurationScreen.TOOLTIP_CANNOT_EDIT_NOT_LOADED;
-        } else if (type == ModConfig.Type.SERVER && this.minecraft.getCurrentServer() != null && (
+        } else if (type == ModConfig.Type.SYNCED && this.minecraft.getCurrentServer() != null && (
                 !this.minecraft.hasSingleplayerServer() || !this.minecraft.getSingleplayerServer().isPublished())) {
             return ConfigurationScreen.TOOLTIP_CANNOT_EDIT_THIS_WHILE_ONLINE;
-        } else if (type == ModConfig.Type.SERVER && this.minecraft.hasSingleplayerServer()
+        } else if (type == ModConfig.Type.SYNCED && this.minecraft.hasSingleplayerServer()
                 && this.minecraft.getSingleplayerServer().isPublished()) {
             return ConfigurationScreen.TOOLTIP_CANNOT_EDIT_THIS_WHILE_OPEN_TO_LAN;
         } else {
@@ -166,7 +166,7 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
      */
     private static Component getConfigSectionComponent(ModConfig.Type type) {
         String message;
-        if (type != ModConfig.Type.SERVER) {
+        if (type != ModConfig.Type.SYNCED) {
             message = "Global Configurations";
         } else {
             message = "World Configurations";

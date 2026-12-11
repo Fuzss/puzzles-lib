@@ -62,9 +62,9 @@ public class NeoForgeConfigHolderImpl extends ConfigHolderImpl {
     private static class NeoForgeConfigDataHolderImpl<T extends ConfigCore> extends ConfigDataHolderImpl<T> {
         private final ModConfig.Type configType;
 
-        NeoForgeConfigDataHolderImpl(ModConfig.Type configType, String nameExtension, Supplier<T> supplier) {
+        NeoForgeConfigDataHolderImpl(ModConfig.Type configType, String fileExtension, Supplier<T> supplier) {
             super(supplier);
-            this.setFileNameFactory(ConfigHolder.getDefaultNameFactory(nameExtension));
+            this.setFileNameFactory(ConfigHolder.getDefaultNameFactory(fileExtension));
             this.configType = configType;
         }
 

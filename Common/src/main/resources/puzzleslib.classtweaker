@@ -315,6 +315,7 @@ mutable field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet
 accessible  field   net/minecraft/client/gui/components/Tooltip MAX_WIDTH   I
 accessible  field   net/minecraft/client/gui/components/Tooltip cachedTitleLineCount    I
 accessible  field   net/minecraft/client/gui/components/Tooltip cachedTooltip   Ljava/util/List;
+accessible  field   net/minecraft/client/gui/components/Tooltip messages    Ljava/util/List;
 mutable field   net/minecraft/client/gui/components/Tooltip messages    Ljava/util/List;
 accessible  field   net/minecraft/client/gui/components/Tooltip splitLines  Z
 accessible  field   net/minecraft/client/gui/components/Tooltip splitWithLanguage   Lnet/minecraft/locale/Language;

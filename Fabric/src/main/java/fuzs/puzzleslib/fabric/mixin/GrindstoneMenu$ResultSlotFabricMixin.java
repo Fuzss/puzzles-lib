@@ -18,8 +18,8 @@ abstract class GrindstoneMenu$ResultSlotFabricMixin extends Slot {
     @Final
     GrindstoneMenu this$0;
 
-    public GrindstoneMenu$ResultSlotFabricMixin(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public GrindstoneMenu$ResultSlotFabricMixin(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Inject(method = "getExperienceAmount", at = @At("HEAD"), cancellable = true)

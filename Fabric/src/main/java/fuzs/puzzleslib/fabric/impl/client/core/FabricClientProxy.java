@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.fabric.impl.client.core;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
@@ -22,6 +22,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallbac
 import net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -188,8 +189,8 @@ public class FabricClientProxy extends FabricCommonProxy implements ClientProxyI
 
     @Override
     public void registerConfigurationScreen(String modId, String... otherModIds) {
-        ConfigScreenFactoryRegistry.INSTANCE.register(modId, (String string, Screen screen) -> {
-            return new FabricConfigurationScreen(screen, string, otherModIds);
+        ConfigScreenFactoryRegistry.INSTANCE.register(modId, (ModContainer container, Screen screen) -> {
+            return new FabricConfigurationScreen(screen, modId, otherModIds);
         });
     }
 
