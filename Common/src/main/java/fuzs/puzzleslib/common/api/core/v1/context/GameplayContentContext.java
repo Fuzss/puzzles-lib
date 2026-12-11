@@ -19,21 +19,21 @@ public interface GameplayContentContext {
     void registerFuel(Holder<? extends ItemLike> fuelItem, ResourceKey<ContextIntProvider> fuelValue);
 
     /**
-     * Register blocks that fire can spread to.
-     *
-     * @param flammableBlock the flammable block
-     * @param encouragement  a value determining how fast this block will spread fire to other nearby flammable blocks
-     * @param flammability   a value determining how easily this block catches on fire from nearby fires
-     */
-    void registerFlammable(Holder<Block> flammableBlock, int encouragement, int flammability);
-
-    /**
      * Register items for usage with the composter.
      *
      * @param compostableItem  the compostable item
      * @param compostingChance the context provider determining the chance the compost level will increase
      */
     void registerCompostable(Holder<? extends ItemLike> compostableItem, ResourceKey<ContextIntProvider> compostingChance);
+
+    /**
+     * Register blocks that fire can spread to.
+     *
+     * @param flammableBlock the flammable block
+     * @param igniteOdds     a value determining how fast this block will spread fire to other nearby flammable blocks
+     * @param burnOdds       a value determining how easily this block catches on fire from nearby fires
+     */
+    void registerFlammable(Holder<Block> flammableBlock, int igniteOdds, int burnOdds);
 
     /**
      * Register blocks to be converted from interacting with an axe.

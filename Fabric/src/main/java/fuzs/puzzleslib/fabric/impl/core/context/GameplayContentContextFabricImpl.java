@@ -47,15 +47,6 @@ public final class GameplayContentContextFabricImpl implements GameplayContentCo
     }
 
     @Override
-    public void registerFlammable(Holder<Block> flammableBlock, int encouragement, int flammability) {
-        Preconditions.checkArgument(encouragement > 0, "encouragement is non-positive");
-        Preconditions.checkArgument(flammability > 0, "flammability is non-positive");
-        Objects.requireNonNull(flammableBlock, "flammable block is null");
-        // flammability == burn, encouragement == spread
-        FlammableBlockRegistry.getDefaultInstance().add(flammableBlock.value(), flammability, encouragement);
-    }
-
-    @Override
     public void registerCompostable(Holder<? extends ItemLike> compostableItem, ResourceKey<ContextIntProvider> compostingChance) {
         Objects.requireNonNull(compostableItem, "compostable item is null");
         Objects.requireNonNull(compostingChance, "composting chance is null");
@@ -70,6 +61,14 @@ public final class GameplayContentContextFabricImpl implements GameplayContentCo
             });
         }
         this.compostables.put(compostableItem, compostingChance);
+    }
+
+    @Override
+    public void registerFlammable(Holder<Block> flammableBlock, int igniteOdds, int burnOdds) {
+        Preconditions.checkArgument(igniteOdds > 0, "ignite odds are non-positive");
+        Preconditions.checkArgument(burnOdds > 0, "burn odds are non-positive");
+        Objects.requireNonNull(flammableBlock, "flammable block is null");
+        FlammableBlockRegistry.getDefaultInstance().add(flammableBlock.value(), igniteOdds, burnOdds);
     }
 
     @Override

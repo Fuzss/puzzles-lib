@@ -15,6 +15,7 @@ public abstract class AbstractNeoForgeContext {
             storage[0] = supplier.get();
             consumer.accept(storage[0]);
         }
+
         return storage[0];
     }
 
