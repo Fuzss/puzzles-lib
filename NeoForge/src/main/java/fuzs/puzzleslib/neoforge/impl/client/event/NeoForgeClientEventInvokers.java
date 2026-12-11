@@ -163,16 +163,6 @@ public final class NeoForgeClientEventInvokers {
                 (ClientTickEvents.End callback, ClientTickEvent.Post _) -> {
                     callback.onEndClientTick(Minecraft.getInstance());
                 });
-        INSTANCE.register(RenderGuiEvents.Before.class,
-                RenderGuiEvent.Pre.class,
-                (RenderGuiEvents.Before callback, RenderGuiEvent.Pre event) -> {
-                    callback.onBeforeRenderGui(event.getGuiGraphics(), event.getPartialTick());
-                });
-        INSTANCE.register(RenderGuiEvents.After.class,
-                RenderGuiEvent.Post.class,
-                (RenderGuiEvents.After callback, RenderGuiEvent.Post event) -> {
-                    callback.onAfterRenderGui(event.getGuiGraphics(), event.getPartialTick());
-                });
         INSTANCE.register(ItemTooltipCallback.class,
                 ItemTooltipEvent.class,
                 (ItemTooltipCallback callback, ItemTooltipEvent event) -> {

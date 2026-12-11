@@ -12,12 +12,9 @@ import fuzs.puzzleslib.common.api.client.event.v1.renderer.*;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
-import fuzs.puzzleslib.common.impl.PuzzlesLibMod;
 import fuzs.puzzleslib.fabric.api.client.event.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.event.Event;
@@ -26,7 +23,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -61,7 +57,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -129,45 +124,6 @@ public final class FabricClientEventInvokers {
                 (ClientTickEvents.End callback) -> {
                     return callback::onEndClientTick;
                 });
-        AtomicInteger atomicInteger = new AtomicInteger();
-        INSTANCE.register(RenderGuiEvents.Before.class, (RenderGuiEvents.Before callback, @Nullable Object context) -> {
-            // register as late as possible, so we capture as many hud layers as possible
-            net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register((Minecraft minecraft) -> {
-                HudElementRegistry.addFirst(PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
-                            if (!minecraft.gui.hud.isHidden()) {
-                                callback.onBeforeRenderGui(graphics, deltaTracker);
-                            }
-                        });
-                // the sleep layer is the only layer that renders when the gui is hidden
-                HudElementRegistry.attachElementBefore(VanillaHudElements.SLEEP,
-                        PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
-                            if (minecraft.gui.hud.isHidden()) {
-                                callback.onBeforeRenderGui(graphics, deltaTracker);
-                            }
-                        });
-            });
-        });
-        INSTANCE.register(RenderGuiEvents.After.class, (RenderGuiEvents.After callback, @Nullable Object context) -> {
-            // register as late as possible, so we capture as many hud layers as possible
-            net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register((Minecraft minecraft) -> {
-                HudElementRegistry.addLast(PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
-                            if (!minecraft.gui.hud.isHidden()) {
-                                callback.onAfterRenderGui(graphics, deltaTracker);
-                            }
-                        });
-                // the sleep layer is the only layer that renders when the gui is hidden
-                HudElementRegistry.attachElementAfter(VanillaHudElements.SLEEP,
-                        PuzzlesLibMod.id(String.valueOf(atomicInteger.getAndIncrement())),
-                        (GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) -> {
-                            if (minecraft.gui.hud.isHidden()) {
-                                callback.onAfterRenderGui(graphics, deltaTracker);
-                            }
-                        });
-            });
-        });
         INSTANCE.register(ItemTooltipCallback.class,
                 net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT,
                 (ItemTooltipCallback callback) -> {
