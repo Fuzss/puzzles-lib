@@ -114,11 +114,7 @@ public final class NeoForgeClientEventInvokers {
                 (ExtractItemStackDecorationsCallback callback, RegisterItemDecorationsEvent event, @Nullable Object context) -> {
                     Objects.requireNonNull(context, "context is null");
                     Item item = (Item) context;
-                    event.register(item,
-                            (GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int posX, int posY) -> {
-                                callback.onExtractItemStackDecorations(graphics, font, itemStack, posX, posY);
-                                return false;
-                            });
+                    event.register(item, callback::onExtractItemStackDecorations);
                 });
         INSTANCE.register(AddLivingEntityRenderLayersCallback.class,
                 EntityRenderersEvent.AddLayers.class,

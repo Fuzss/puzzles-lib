@@ -22,11 +22,11 @@ public interface ExtractItemStackDecorationsCallback {
      * <p>
      * In vanilla these are: durability bar, cooldown overlay, and stack count.
      *
-     * @param graphics the gui graphics
-     * @param font        the font renderer
-     * @param itemStack   the item stack
-     * @param posX        the x-position of the item stack
-     * @param posY        the y-position of the item stack
+     * @param graphics  the gui graphics
+     * @param font      the font renderer
+     * @param itemStack the item stack
+     * @param posX      the x-position of the item stack
+     * @param posY      the y-position of the item stack
      */
     void onExtractItemStackDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int posX, int posY);
 }

@@ -8,11 +8,11 @@ import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.Updatable;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.LinkedHashMap;
@@ -25,34 +25,34 @@ import java.util.function.UnaryOperator;
 
 public final class HudLayersContextNeoForgeImpl implements HudLayersContext {
     private static final Map<Identifier, Identifier> VANILLA_GUI_LAYERS = ImmutableMap.<Identifier, Identifier>builder()
-            .put(CAMERA_OVERLAYS, VanillaGuiLayers.CAMERA_OVERLAYS)
-            .put(CROSSHAIR, VanillaGuiLayers.CROSSHAIR)
-            .put(HOTBAR, VanillaGuiLayers.HOTBAR)
-            .put(INFO_BAR, VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND)
-            .put(PLAYER_HEALTH, VanillaGuiLayers.PLAYER_HEALTH)
-            .put(ARMOR_LEVEL, VanillaGuiLayers.ARMOR_LEVEL)
-            .put(FOOD_LEVEL, VanillaGuiLayers.FOOD_LEVEL)
-            .put(VEHICLE_HEALTH, VanillaGuiLayers.VEHICLE_HEALTH)
-            .put(AIR_LEVEL, VanillaGuiLayers.AIR_LEVEL)
-            .put(HELD_ITEM_TOOLTIP, VanillaGuiLayers.SELECTED_ITEM_NAME)
-            .put(EXPERIENCE_LEVEL, VanillaGuiLayers.EXPERIENCE_LEVEL)
-            .put(SPECTATOR_TOOLTIP, VanillaGuiLayers.SPECTATOR_TOOLTIP)
-            .put(STATUS_EFFECTS, VanillaGuiLayers.EFFECTS)
-            .put(BOSS_BAR, VanillaGuiLayers.BOSS_OVERLAY)
-            .put(SLEEP_OVERLAY, VanillaGuiLayers.SLEEP_OVERLAY)
-            .put(DEMO_TIMER, VanillaGuiLayers.DEMO_OVERLAY)
-            .put(SCOREBOARD, VanillaGuiLayers.SCOREBOARD_SIDEBAR)
-            .put(OVERLAY_MESSAGE, VanillaGuiLayers.OVERLAY_MESSAGE)
-            .put(TITLE, VanillaGuiLayers.TITLE)
-            .put(CHAT, VanillaGuiLayers.CHAT)
-            .put(PLAYER_LIST, VanillaGuiLayers.TAB_LIST)
-            .put(SUBTITLES, VanillaGuiLayers.SUBTITLE_OVERLAY)
+            .put(CAMERA_OVERLAYS, VanillaHudLayers.CAMERA_OVERLAYS)
+            .put(CROSSHAIR, VanillaHudLayers.CROSSHAIR)
+            .put(HOTBAR, VanillaHudLayers.HOTBAR)
+            .put(INFO_BAR, VanillaHudLayers.CONTEXTUAL_INFO_BAR_BACKGROUND)
+            .put(PLAYER_HEALTH, VanillaHudLayers.PLAYER_HEALTH)
+            .put(ARMOR_LEVEL, VanillaHudLayers.ARMOR_LEVEL)
+            .put(FOOD_LEVEL, VanillaHudLayers.FOOD_LEVEL)
+            .put(VEHICLE_HEALTH, VanillaHudLayers.VEHICLE_HEALTH)
+            .put(AIR_LEVEL, VanillaHudLayers.AIR_LEVEL)
+            .put(HELD_ITEM_TOOLTIP, VanillaHudLayers.SELECTED_ITEM_NAME)
+            .put(EXPERIENCE_LEVEL, VanillaHudLayers.EXPERIENCE_LEVEL)
+            .put(SPECTATOR_TOOLTIP, VanillaHudLayers.SPECTATOR_TOOLTIP)
+            .put(STATUS_EFFECTS, VanillaHudLayers.EFFECTS)
+            .put(BOSS_BAR, VanillaHudLayers.BOSS_OVERLAY)
+            .put(SLEEP_OVERLAY, VanillaHudLayers.SLEEP_OVERLAY)
+            .put(DEMO_TIMER, VanillaHudLayers.DEMO_OVERLAY)
+            .put(SCOREBOARD, VanillaHudLayers.SCOREBOARD_SIDEBAR)
+            .put(OVERLAY_MESSAGE, VanillaHudLayers.OVERLAY_MESSAGE)
+            .put(TITLE, VanillaHudLayers.TITLE)
+            .put(CHAT, VanillaHudLayers.CHAT)
+            .put(PLAYER_LIST, VanillaHudLayers.TAB_LIST)
+            .put(SUBTITLES, VanillaHudLayers.SUBTITLE_OVERLAY)
             .build();
-    private final RegisterGuiLayersEvent event;
-    private final Map<Identifier, Consumer<RenderGuiEvent.Pre>> updatableLayers = new LinkedHashMap<>();
-    private final Map<Identifier, Consumer<RenderGuiLayerEvent.Post>> heightProviders = new LinkedHashMap<>();
+    private final RegisterHudLayersEvent event;
+    private final Map<Identifier, Consumer<RenderHudEvent.Pre>> updatableLayers = new LinkedHashMap<>();
+    private final Map<Identifier, Consumer<RenderHudLayerEvent.Post>> heightProviders = new LinkedHashMap<>();
 
-    public HudLayersContextNeoForgeImpl(RegisterGuiLayersEvent event) {
+    public HudLayersContextNeoForgeImpl(RegisterHudLayersEvent event) {
         this.event = event;
     }
 
@@ -88,8 +88,8 @@ public final class HudLayersContextNeoForgeImpl implements HudLayersContext {
         // only check for vanilla layers, it simplifies the implementation and is all we need
         if (VANILLA_GUI_LAYERS.containsKey(layerId)) {
             Identifier vanillaLayerId = VANILLA_GUI_LAYERS.get(layerId);
-            boolean isSleepOverlay = vanillaLayerId.equals(VanillaGuiLayers.SLEEP_OVERLAY);
-            this.event.wrapLayer(vanillaLayerId, (GuiLayer layer) -> {
+            boolean isSleepOverlay = vanillaLayerId.equals(VanillaHudLayers.SLEEP_OVERLAY);
+            this.event.wrapLayer(vanillaLayerId, (HudLayer layer) -> {
                 HudLayersContext.Layer replacedLayer = factory.apply(layer::render);
                 this.submitUpdatableLayer(vanillaLayerId, replacedLayer);
                 return (GuiGraphicsExtractor graphics) -> {
@@ -107,14 +107,14 @@ public final class HudLayersContextNeoForgeImpl implements HudLayersContext {
 
     private void submitUpdatableLayer(Identifier layerId, Updatable layer) {
         if (this.updatableLayers.isEmpty()) {
-            NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Pre event) -> {
-                this.updatableLayers.values().forEach((Consumer<RenderGuiEvent.Pre> consumer) -> {
+            NeoForge.EVENT_BUS.addListener((RenderHudEvent.Pre event) -> {
+                this.updatableLayers.values().forEach((Consumer<RenderHudEvent.Pre> consumer) -> {
                     consumer.accept(event);
                 });
             });
         }
 
-        this.updatableLayers.put(layerId, (RenderGuiEvent.Pre event) -> {
+        this.updatableLayers.put(layerId, (RenderHudEvent.Pre event) -> {
             layer.update(event.getGuiGraphics().deltaTracker());
         });
     }
@@ -137,14 +137,14 @@ public final class HudLayersContextNeoForgeImpl implements HudLayersContext {
         Objects.requireNonNull(layerId, "layer id is null");
         Objects.requireNonNull(heightProvider, "height provider is null");
         if (this.heightProviders.isEmpty()) {
-            NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Post event) -> {
-                this.heightProviders.values().forEach((Consumer<RenderGuiLayerEvent.Post> consumer) -> {
+            NeoForge.EVENT_BUS.addListener((RenderHudLayerEvent.Post event) -> {
+                this.heightProviders.values().forEach((Consumer<RenderHudLayerEvent.Post> consumer) -> {
                     consumer.accept(event);
                 });
             });
         }
 
-        this.heightProviders.put(layerId, (RenderGuiLayerEvent.Post event) -> {
+        this.heightProviders.put(layerId, (RenderHudLayerEvent.Post event) -> {
             if (event.getName().equals(layerId)) {
                 Hud hud = Minecraft.getInstance().gui.hud;
                 if (hud.getCameraPlayer() != null) {

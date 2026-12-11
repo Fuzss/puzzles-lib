@@ -54,7 +54,7 @@ public final class NeoForgeClientModConstructor implements ModConstructorImpl<Cl
             eventBus.addListener((final RegisterRenderPipelinesEvent event) -> {
                 modConstructor.onRegisterRenderPipelines(new RenderPipelinesContextNeoForgeImpl(event));
             });
-            eventBus.addListener((final RegisterGuiLayersEvent event) -> {
+            eventBus.addListener((final RegisterHudLayersEvent event) -> {
                 modConstructor.onRegisterHudLayers(new HudLayersContextNeoForgeImpl(event));
             });
             eventBus.addListener((final RegisterPictureInPictureRenderersEvent event) -> {
