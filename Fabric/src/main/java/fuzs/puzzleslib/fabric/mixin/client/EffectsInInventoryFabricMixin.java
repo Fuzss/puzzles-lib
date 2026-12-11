@@ -41,8 +41,8 @@ abstract class EffectsInInventoryFabricMixin {
 
     @WrapOperation(method = "extractRenderState",
                    at = @At(value = "INVOKE",
-                            target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractEffects(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/Collection;IIIII)V"))
-    public void render(EffectsInInventory effectsInInventory, GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int mouseX, int mouseY, int maxWidth, Operation<Void> operation) {
+                            target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractEffects(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/util/Collection;III)V"))
+    public void render(EffectsInInventory effectsInInventory, GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int maxWidth, Operation<Void> operation) {
         int availableWidth = this.screen.width - x0;
         boolean smallWidgets = maxWidth == 32;
         MutableBoolean smallWidgetsValue = MutableBoolean.fromValue(smallWidgets);
@@ -58,9 +58,8 @@ abstract class EffectsInInventoryFabricMixin {
             operation.call(effectsInInventory,
                     graphics,
                     activeEffects,
-                    horizontalPositionValue.getAsInt(), yStep,
-                    mouseX,
-                    mouseY,
+                    horizontalPositionValue.getAsInt(),
+                    yStep,
                     maxWidth);
         }
     }

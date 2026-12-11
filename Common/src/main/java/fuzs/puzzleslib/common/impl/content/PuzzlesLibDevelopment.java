@@ -19,7 +19,7 @@ public class PuzzlesLibDevelopment extends PuzzlesLib implements ModConstructor 
 
     @Override
     public void onCommonSetup() {
-//        MixinEnvironment.getCurrentEnvironment().audit();
+//        org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
         initializeGameRules();
         initializeCommands();
     }

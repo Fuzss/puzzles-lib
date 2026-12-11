@@ -14,9 +14,9 @@ abstract class TagsProviderMixin<T> {
 
     @ModifyArg(method = "lambda$run$5",
                at = @At(value = "INVOKE",
-                        target = "Lnet/minecraft/data/DataProvider;saveStable(Lnet/minecraft/data/CachedOutput;Lnet/minecraft/core/HolderLookup$Provider;Lcom/mojang/serialization/Codec;Ljava/lang/Object;Ljava/nio/file/Path;)Ljava/util/concurrent/CompletableFuture;"),
+                        target = "Lnet/minecraft/data/DataProvider;saveStable(Lnet/minecraft/data/CachedOutput;Lnet/minecraft/core/HolderGetter$Provider;Lcom/mojang/serialization/Codec;Ljava/lang/Object;Ljava/nio/file/Path;)Ljava/util/concurrent/CompletableFuture;"),
                index = 2)
-    private Codec<TagFile> addRemove(Codec<TagFile> codec) {
+    public Codec<TagFile> run$addRemove(Codec<TagFile> codec) {
         return ModLoaderEnvironment.INSTANCE.isDataGeneration() ? DataGenerationCodecs.TAG_FILE_CODEC : codec;
     }
 }

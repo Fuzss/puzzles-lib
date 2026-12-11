@@ -247,16 +247,16 @@ abstract class LivingEntityFabricMixin extends Entity implements CapturedDropsEn
 
     @ModifyExpressionValue(method = "applyItemBlocking",
                            at = @At(value = "INVOKE",
-                                    target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
-    public float applyItemBlocking(float blockedDamage, ServerLevel level, DamageSource source, float damage, @Cancellable CallbackInfoReturnable<Float> callback) {
-        MutableFloat blockedDamageValue = MutableFloat.fromValue(blockedDamage);
+                                    target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;"))
+    public Optional<Float> applyItemBlocking(Optional<Float> blockedDamage, ServerLevel level, DamageSource source, float damage, @Cancellable CallbackInfoReturnable<Optional<Float>> callback) {
+        MutableFloat blockedDamageValue = MutableFloat.fromValue(blockedDamage.orElse(0.0F));
         EventResult result = FabricLivingEvents.SHIELD_BLOCK.invoker()
                 .onShieldBlock((LivingEntity) (Object) this, source, blockedDamageValue);
         if (result.isInterrupt()) {
-            callback.setReturnValue(0.0F);
-            return 0.0F;
+            callback.setReturnValue(Optional.empty());
+            return Optional.empty();
         } else {
-            return blockedDamageValue.getAsFloat();
+            return Optional.of(blockedDamageValue.getAsFloat());
         }
     }
 
@@ -387,7 +387,7 @@ abstract class LivingEntityFabricMixin extends Entity implements CapturedDropsEn
     }
 
     @ModifyArg(method = "getVisibilityPercent",
-               at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"),
+               at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"),
                index = 0)
     public double getVisibilityPercent(double visibilityPercent, @Local(argsOnly = true) @Nullable Entity targetingEntity) {
         MutableDouble visibilityPercentValue = MutableDouble.fromValue(visibilityPercent);
