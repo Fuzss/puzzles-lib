@@ -10,13 +10,10 @@ import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.SingleRegistryBootstrap;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
@@ -29,17 +26,12 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-import net.neoforged.neoforge.data.event.PackGenerator;
+import net.neoforged.neoforge.data.event.*;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.function.BiFunction;
+import java.util.stream.Stream;
 
 /**
  * The shared implementation of {@link DataProviderBuilder}, handling both generation for the mod itself and for
@@ -66,8 +58,12 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
      * The loot table sub-providers accumulated into a single loot table provider.
      */
     private final List<SubProviderEntry> lootTableSubProviders = new ArrayList<>();
+    /**
+     * Additional namespaces for which registry entries are generated besides the mod id.
+     */
+    private final Set<String> generatedNamespaces = new LinkedHashSet<>();
 
-    protected AbstractDataProviderBuilder(String modId) {
+    AbstractDataProviderBuilder(String modId) {
         this.modId = Objects.requireNonNull(modId, "mod id is null");
     }
 
@@ -158,6 +154,21 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
     }
 
     @Override
+    public DataProviderBuilder addGeneratedNamespace(String namespace) {
+        this.generatedNamespaces.add(Objects.requireNonNull(namespace, "namespace is null"));
+        return this;
+    }
+
+    @Override
+    public DataProviderBuilder addGeneratedNamespace(String... namespaces) {
+        for (String namespace : namespaces) {
+            this.addGeneratedNamespace(namespace);
+        }
+
+        return this;
+    }
+
+    @Override
     public DataProviderBuilder addProvider(DataProviderContext.Factory dataProvider) {
         this.dataProviders.add(Objects.requireNonNull(dataProvider, "data provider is null"));
         return this;
@@ -224,20 +235,12 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
     }
 
     /**
-     * Creates the factory responsible for adding providers to the target generator.
+     * Creates the pack gatherer responsible for adding providers to the target output.
      *
      * @param event the event
-     * @return the root data provider factory
+     * @return the pack gatherer targeting the output
      */
-    protected abstract RootDataProviderFactory createRootDataProviderFactory(GatherDataEvent event);
-
-    /**
-     * Creates the pack generator used for generating the registry set builders.
-     *
-     * @param event the event
-     * @return the pack generator targeting the registry output
-     */
-    protected abstract PackGenerator createRegistryPackGenerator(GatherDataEvent event);
+    abstract PackGatherer.WithRegistries createPackGatherer(GatherDataEvent event);
 
     /**
      * Whether registry entries are added to the global registry set via {@link GatherDataRegistryEntriesEvent} instead
@@ -245,31 +248,8 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
      *
      * @return whether registry entries are gathered globally
      */
-    protected abstract boolean generatesGlobalRegistryEntries();
+    abstract boolean generatesGlobalRegistryEntries();
 
-    /**
-     * The provider name used for generating world registry objects. This must be unique per event, since
-     * {@link PackGenerator} registers providers by their bare name.
-     *
-     * @return the world registry provider name
-     */
-    protected String getWorldRegistryProviderName() {
-        return "world";
-    }
-
-    /**
-     * The provider name used for generating reloadable registry objects. This must be unique per event, since
-     * {@link PackGenerator} registers providers by their bare name.
-     *
-     * @return the reloadable registry provider name
-     */
-    protected String getReloadableRegistryProviderName() {
-        return "reloadable";
-    }
-
-    /**
-     * Registers the data generation event listeners reading this builder's current state when the events fire.
-     */
     private void registerEventListener() {
         if (!ModLoaderEnvironment.INSTANCE.isDataGeneration()) {
             return;
@@ -277,7 +257,7 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
 
         NeoForgeModContainerHelper.getOptionalModEventBus(this.modId).ifPresent((IEventBus eventBus) -> {
             if (this.generatesGlobalRegistryEntries()) {
-                eventBus.addListener(this::addGlobalRegistryEntries);
+                eventBus.addListener(this::addRegistryEntries);
             }
 
             eventBus.addListener((GatherDataEvent.Client event) -> {
@@ -286,47 +266,28 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         });
     }
 
-    private void addGlobalRegistryEntries(GatherDataRegistryEntriesEvent event) {
+    void addRegistryEntries(GlobalDatapackRegistryGatherer globalGatherer) {
         this.addLootTableProvider();
+        if (this.worldRegistryEntries.isEmpty() && this.reloadableRegistryEntries.isEmpty()) {
+            return;
+        }
+
+        DatapackRegistryGatherer gatherer = this.getDatapackRegistryGatherer(globalGatherer);
         for (RegistryEntry entry : this.worldRegistryEntries) {
-            entry.add(event);
+            entry.add(gatherer);
         }
 
         for (RegistryEntry entry : this.reloadableRegistryEntries) {
-            entry.add(event);
+            entry.add(gatherer);
         }
     }
 
-    private void addDataProviders(GatherDataEvent event) {
-        RootDataProviderFactory factory = this.createRootDataProviderFactory(event);
-        PackGenerator generator = this.createRegistryPackGenerator(event);
-
-        if (!this.generatesGlobalRegistryEntries()) {
-            this.addLocalRegistryEntries(generator);
-        }
-
-        for (DataProviderContext.Factory dataProvider : this.dataProviders) {
-            factory.apply((PackOutput packOutput) -> {
-                return dataProvider.apply(new EventBackedDataProviderContext(event, packOutput, generator));
-            });
-        }
-    }
-
-    private void addLocalRegistryEntries(PackGenerator generator) {
-        this.addLootTableProvider();
-        if (!this.worldRegistryEntries.isEmpty()) {
-            // Make sure this generates for all namespaces (namely vanilla) by passing a null set.
-            generator.createWorldRegistryObjects(createRegistrySetBuilder(this.worldRegistryEntries),
-                    null,
-                    this.getWorldRegistryProviderName());
-        }
-
-        if (!this.reloadableRegistryEntries.isEmpty()) {
-            // Make sure this generates for all namespaces (namely vanilla) by passing a null set.
-            generator.createReloadableRegistryObjects(createRegistrySetBuilder(this.reloadableRegistryEntries),
-                    null,
-                    this.getReloadableRegistryProviderName());
-        }
+    private DatapackRegistryGatherer getDatapackRegistryGatherer(GlobalDatapackRegistryGatherer globalGatherer) {
+        // This replaces the default mod gatherer for serialization, so the id set is the complete namespace filter.
+        // Must include the mod's own namespace, otherwise none of these entries would be written.
+        String[] namespaces = Stream.concat(Stream.of(this.modId), this.generatedNamespaces.stream())
+                .toArray(String[]::new);
+        return globalGatherer.gatherFor(namespaces[0], Arrays.copyOfRange(namespaces, 1, namespaces.length));
     }
 
     private void addLootTableProvider() {
@@ -342,29 +303,22 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         this.addReloadableBootstrap(Registries.LOOT_TABLE, new LootTableProvider(Set.of(), providers));
     }
 
-    private static RegistrySetBuilder createRegistrySetBuilder(List<RegistryEntry> entries) {
-        RegistrySetBuilder registrySetBuilder = new RegistrySetBuilder();
+    private void addDataProviders(GatherDataEvent event) {
+        PackGatherer.WithRegistries packGatherer = this.createPackGatherer(event);
 
-        for (RegistryEntry entry : entries) {
-            entry.add(registrySetBuilder);
+        for (DataProviderContext.Factory dataProvider : this.dataProviders) {
+            packGatherer.addProvider((PackOutput packOutput) -> {
+                return dataProvider.apply(new EventBackedDataProviderContext(event, packOutput, packGatherer));
+            });
         }
-
-        return registrySetBuilder;
     }
 
     private sealed interface RegistryEntry {
-        void add(RegistrySetBuilder registrySetBuilder);
-
         void add(DatapackRegistryGatherer gatherer);
     }
 
     private record SingleRegistryEntry<T>(ResourceKey<? extends Registry<T>> key,
                                           SingleRegistryBootstrap<T> bootstrap) implements RegistryEntry {
-        @Override
-        public void add(RegistrySetBuilder registrySetBuilder) {
-            registrySetBuilder.add(this.key, this.bootstrap);
-        }
-
         @Override
         public void add(DatapackRegistryGatherer gatherer) {
             gatherer.add(this.key, this.bootstrap);
@@ -372,11 +326,6 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
     }
 
     private record MultiRegistryEntry(MultiRegistryBootstrap bootstrap) implements RegistryEntry {
-        @Override
-        public void add(RegistrySetBuilder registrySetBuilder) {
-            registrySetBuilder.add(this.bootstrap);
-        }
-
         @Override
         public void add(DatapackRegistryGatherer gatherer) {
             gatherer.add(this.bootstrap);
@@ -389,11 +338,6 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         }
     }
 
-    @FunctionalInterface
-    protected interface RootDataProviderFactory {
-        <T extends DataProvider> T apply(DataProvider.Factory<T> factory);
-    }
-
     private static final class RootDataProviderBuilder extends AbstractDataProviderBuilder {
 
         RootDataProviderBuilder(String modId) {
@@ -401,22 +345,12 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         }
 
         @Override
-        protected RootDataProviderFactory createRootDataProviderFactory(GatherDataEvent event) {
-            return new RootDataProviderFactory() {
-                @Override
-                public <T extends DataProvider> T apply(DataProvider.Factory<T> providerFactory) {
-                    return event.createProvider(providerFactory::create);
-                }
-            };
+        PackGatherer.WithRegistries createPackGatherer(GatherDataEvent event) {
+            return event;
         }
 
         @Override
-        protected PackGenerator createRegistryPackGenerator(GatherDataEvent event) {
-            return event.getDefaultPackGenerator();
-        }
-
-        @Override
-        protected boolean generatesGlobalRegistryEntries() {
+        boolean generatesGlobalRegistryEntries() {
             return true;
         }
     }
@@ -432,21 +366,8 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         }
 
         @Override
-        protected RootDataProviderFactory createRootDataProviderFactory(GatherDataEvent event) {
-            DataGenerator.PackGenerator packGenerator = event.getGenerator()
-                    .getPackGenerator(true, this.packId.toString(), this.getOutputFolder().toString());
-            return packGenerator::addProvider;
-        }
-
-        @Override
-        protected PackGenerator createRegistryPackGenerator(GatherDataEvent event) {
-            PackOutput packOutput = event.getGenerator().getPackOutput(this.getOutputFolder().toString());
-            return event.getPackGenerator(packOutput);
-        }
-
-        @Override
-        protected boolean generatesGlobalRegistryEntries() {
-            return false;
+        PackGatherer.WithRegistries createPackGatherer(GatherDataEvent event) {
+            return event.subpack(this.getOutputFolder().toString(), this::addRegistryEntries);
         }
 
         private Path getOutputFolder() {
@@ -457,15 +378,8 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
         }
 
         @Override
-        protected String getWorldRegistryProviderName() {
-            // The pack id makes the provider name unique, as PackGenerator registers providers by their bare name.
-            return this.packId + "/" + super.getWorldRegistryProviderName();
-        }
-
-        @Override
-        protected String getReloadableRegistryProviderName() {
-            // The pack id makes the provider name unique, as PackGenerator registers providers by their bare name.
-            return this.packId + "/" + super.getReloadableRegistryProviderName();
+        boolean generatesGlobalRegistryEntries() {
+            return false;
         }
     }
 }

@@ -6,7 +6,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.data.event.PackGenerator;
+import net.neoforged.neoforge.data.event.PackGatherer;
 
 import java.nio.file.Path;
 import java.util.Collection;
@@ -14,11 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public record EventBackedDataProviderContext(GatherDataEvent event,
                                              PackOutput packOutput,
-                                             PackGenerator packGenerator) implements DataProviderContext {
-
-    public EventBackedDataProviderContext(GatherDataEvent event) {
-        this(event, event.getGenerator().getPackOutput(), event.getDefaultPackGenerator());
-    }
+                                             PackGatherer.WithRegistries packGatherer) implements DataProviderContext {
 
     @Override
     public String getModId() {
@@ -37,7 +33,7 @@ public record EventBackedDataProviderContext(GatherDataEvent event,
 
     @Override
     public CompletableFuture<HolderLookup.Provider> getRegistries() {
-        return this.packGenerator.getReloadableLookupProvider();
+        return this.packGatherer.registries();
     }
 
     @Override
