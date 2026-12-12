@@ -633,51 +633,32 @@ public final class NeoForgeEventInvokers {
         INSTANCE.register(PlayerTrackingEvents.Start.class,
                 PlayerEvent.StartTracking.class,
                 (PlayerTrackingEvents.Start callback, PlayerEvent.StartTracking event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onStartTracking(event.getTarget(), serverPlayer);
+                    callback.onStartTracking(event.getTarget(), event.getEntity());
                 });
         INSTANCE.register(PlayerTrackingEvents.Stop.class,
                 PlayerEvent.StopTracking.class,
                 (PlayerTrackingEvents.Stop callback, PlayerEvent.StopTracking event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onStopTracking(event.getTarget(), serverPlayer);
+                    callback.onStopTracking(event.getTarget(), event.getEntity());
                 });
         INSTANCE.register(PlayerNetworkEvents.Join.class,
                 PlayerEvent.PlayerLoggedInEvent.class,
                 (PlayerNetworkEvents.Join callback, PlayerEvent.PlayerLoggedInEvent event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onPlayerJoin(serverPlayer);
+                    callback.onPlayerJoin(event.getEntity());
                 });
         INSTANCE.register(PlayerNetworkEvents.Leave.class,
                 PlayerEvent.PlayerLoggedOutEvent.class,
                 (PlayerNetworkEvents.Leave callback, PlayerEvent.PlayerLoggedOutEvent event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onPlayerLeave(serverPlayer);
+                    callback.onPlayerLeave(event.getEntity());
                 });
         INSTANCE.register(AfterChangeDimensionCallback.class,
                 PlayerEvent.PlayerChangedDimensionEvent.class,
                 (AfterChangeDimensionCallback callback, PlayerEvent.PlayerChangedDimensionEvent event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    ServerLevel originalLevel = serverPlayer.level().getServer().getLevel(event.getFrom());
-                    ServerLevel newLevel = serverPlayer.level().getServer().getLevel(event.getTo());
+                    ServerPlayer player = event.getEntity();
+                    ServerLevel originalLevel = player.level().getServer().getLevel(event.getFrom());
+                    ServerLevel newLevel = player.level().getServer().getLevel(event.getTo());
                     Objects.requireNonNull(originalLevel, "original level is null");
                     Objects.requireNonNull(newLevel, "new level is null");
-                    callback.onAfterChangeDimension(serverPlayer, originalLevel, newLevel);
+                    callback.onAfterChangeDimension(player, originalLevel, newLevel);
                 });
         INSTANCE.register(BabyEntitySpawnCallback.class,
                 BabyEntitySpawnEvent.class,
@@ -705,24 +686,12 @@ public final class NeoForgeEventInvokers {
         INSTANCE.register(PlayerCopyEvents.Copy.class,
                 PlayerEvent.Clone.class,
                 (PlayerCopyEvents.Copy callback, PlayerEvent.Clone event) -> {
-                    if (!(event.getOriginal() instanceof ServerPlayer originalServerPlayer)) {
-                        return;
-                    }
-
-                    if (!(event.getEntity() instanceof ServerPlayer newServerPlayer)) {
-                        return;
-                    }
-
-                    callback.onCopy(originalServerPlayer, newServerPlayer, !event.isWasDeath());
+                    callback.onCopy(event.getOriginal(), event.getEntity(), !event.isWasDeath());
                 });
         INSTANCE.register(PlayerCopyEvents.Respawn.class,
                 PlayerEvent.PlayerRespawnEvent.class,
                 (PlayerCopyEvents.Respawn callback, PlayerEvent.PlayerRespawnEvent event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onRespawn(serverPlayer, event.isEndConquered());
+                    callback.onRespawn(event.getEntity(), event.isEndConquered());
                 });
         INSTANCE.register(ServerTickEvents.Start.class,
                 ServerTickEvent.Pre.class,
@@ -982,20 +951,12 @@ public final class NeoForgeEventInvokers {
         INSTANCE.register(ContainerEvents.Open.class,
                 PlayerContainerEvent.Open.class,
                 (ContainerEvents.Open callback, PlayerContainerEvent.Open event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onContainerOpen(serverPlayer, event.getContainer());
+                    callback.onContainerOpen(event.getEntity(), event.getContainer());
                 });
         INSTANCE.register(ContainerEvents.Close.class,
                 PlayerContainerEvent.Close.class,
                 (ContainerEvents.Close callback, PlayerContainerEvent.Close event) -> {
-                    if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
-                        return;
-                    }
-
-                    callback.onContainerClose(serverPlayer, event.getContainer());
+                    callback.onContainerClose(event.getEntity(), event.getContainer());
                 });
         INSTANCE.register(LookingAtEndermanCallback.class,
                 EndermanAngerEvent.class,
