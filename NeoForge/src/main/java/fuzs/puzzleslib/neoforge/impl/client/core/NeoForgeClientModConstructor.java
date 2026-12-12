@@ -8,6 +8,7 @@ import net.minecraft.server.packs.PackType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.registries.NewClientRegistryEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 public final class NeoForgeClientModConstructor implements ModConstructorImpl<ClientModConstructor> {
@@ -18,6 +19,9 @@ public final class NeoForgeClientModConstructor implements ModConstructorImpl<Cl
             modConstructor.onConstructMod();
             eventBus.addListener((FMLClientSetupEvent event) -> {
                 event.enqueueWork(modConstructor::onClientSetup);
+            });
+            eventBus.addListener((NewClientRegistryEvent event) -> {
+                modConstructor.onRegisterClientGameRegistries(new ClientGameRegistriesContextNeoForgeImpl(event));
             });
             eventBus.addListener((RegisterClientTooltipComponentFactoriesEvent event) -> {
                 modConstructor.onRegisterClientTooltipComponents(new ClientTooltipComponentsContextNeoForgeImpl(event));

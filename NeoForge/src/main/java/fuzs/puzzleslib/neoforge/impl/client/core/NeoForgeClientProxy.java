@@ -2,6 +2,7 @@ package fuzs.puzzleslib.neoforge.impl.client.core;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
+import fuzs.puzzleslib.common.api.client.init.v1.registry.BuiltInClientRegistryFactory;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
 import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
@@ -13,6 +14,7 @@ import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import fuzs.puzzleslib.neoforge.impl.client.config.NeoForgeConfigurationScreen;
 import fuzs.puzzleslib.neoforge.impl.client.data.ConfigLanguageProvider;
 import fuzs.puzzleslib.neoforge.impl.client.event.NeoForgeClientEventInvokers;
+import fuzs.puzzleslib.neoforge.impl.client.init.NeoForgeClientBuiltInRegistryFactory;
 import fuzs.puzzleslib.neoforge.impl.client.init.NeoForgeClientRegistryManager;
 import fuzs.puzzleslib.neoforge.impl.client.key.NeoForgeKeyMappingHelper;
 import fuzs.puzzleslib.neoforge.impl.client.renderer.NeoForgeMutableBakedQuad;
@@ -69,6 +71,11 @@ public class NeoForgeClientProxy extends NeoForgeCommonProxy implements ClientPr
     @Override
     public ModConstructorImpl<ClientModConstructor> getClientModConstructorImpl() {
         return new NeoForgeClientModConstructor();
+    }
+
+    @Override
+    public BuiltInClientRegistryFactory getClientRegistryFactory() {
+        return new NeoForgeClientBuiltInRegistryFactory();
     }
 
     @Override

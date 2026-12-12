@@ -48,6 +48,13 @@ public interface ClientModConstructor {
     }
 
     /**
+     * @param context register built-in static client registries
+     */
+    default void onRegisterClientGameRegistries(ClientGameRegistriesContext context) {
+        // NO-OP
+    }
+
+    /**
      * Runs after content has been registered. Used to set various values and settings for already registered content.
      *
      * @see ClientSetupCallback

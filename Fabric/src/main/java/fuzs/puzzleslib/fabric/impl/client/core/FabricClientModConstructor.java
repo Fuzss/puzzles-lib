@@ -13,6 +13,7 @@ public final class FabricClientModConstructor implements ModConstructorImpl<Clie
     public void construct(String modId, ClientModConstructor modConstructor) {
         modConstructor.onConstructMod();
         modConstructor.onClientSetup();
+        modConstructor.onRegisterClientGameRegistries(new ClientGameRegistriesContextFabricImpl());
         modConstructor.onRegisterParticleGroups(new ParticleGroupsContextFabricImpl());
         modConstructor.onRegisterClientTooltipComponents(new ClientTooltipComponentsContextFabricImpl());
         modConstructor.onRegisterLayerDefinitions(new LayerDefinitionsContextFabricImpl());

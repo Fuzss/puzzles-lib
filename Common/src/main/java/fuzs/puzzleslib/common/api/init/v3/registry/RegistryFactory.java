@@ -1,19 +1,24 @@
 package fuzs.puzzleslib.common.api.init.v3.registry;
 
-import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
+import com.google.common.base.Preconditions;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Objects;
+
 /**
  * Create new {@link Registry Registries}.
  */
 public interface RegistryFactory {
-    /**
-     * the instance
-     */
-    RegistryFactory INSTANCE = ProxyImpl.get().getRegistryFactory();
+    static void validateRootRegistry(ResourceKey<? extends Registry<?>> registryKey, Identifier rootRegistryName) {
+        Objects.requireNonNull(registryKey, "registry key is null");
+        Objects.requireNonNull(rootRegistryName, "root registry name is null");
+        Preconditions.checkArgument(registryKey.registry().equals(rootRegistryName),
+                "Registry key must be rooted at %s",
+                rootRegistryName);
+    }
 
     /**
      * Create an un-synchronized {@link net.minecraft.core.DefaultedMappedRegistry}.
@@ -24,18 +29,6 @@ public interface RegistryFactory {
      */
     default <T> Registry<T> create(ResourceKey<Registry<T>> registryKey) {
         return this.create(registryKey, (String) null);
-    }
-
-    /**
-     * Create a synchronized {@link net.minecraft.core.DefaultedMappedRegistry}, so that numeric registry ids can be
-     * used in networking.
-     *
-     * @param registryKey the registry key
-     * @param <T>         the registry value type
-     * @return the new registry
-     */
-    default <T> Registry<T> createSynced(ResourceKey<Registry<T>> registryKey) {
-        return this.createSynced(registryKey, (String) null);
     }
 
     /**
@@ -51,20 +44,6 @@ public interface RegistryFactory {
     }
 
     /**
-     * Create a synchronized {@link net.minecraft.core.DefaultedMappedRegistry}, so that numeric registry ids can be
-     * used in networking.
-     *
-     * @param registryKey the registry key
-     * @param defaultKey  the default value key
-     * @param <T>         the registry value type
-     * @return the new registry
-     */
-    default <T> Registry<T> createSynced(ResourceKey<Registry<T>> registryKey, @Nullable String defaultKey) {
-        return this.createSynced(registryKey,
-                defaultKey != null ? registryKey.identifier().withPath(defaultKey) : null);
-    }
-
-    /**
      * Create an un-synchronized {@link net.minecraft.core.DefaultedMappedRegistry}.
      *
      * @param registryKey the registry key
@@ -74,14 +53,5 @@ public interface RegistryFactory {
      */
     <T> Registry<T> create(ResourceKey<Registry<T>> registryKey, @Nullable Identifier defaultKey);
 
-    /**
-     * Create a synchronized {@link net.minecraft.core.DefaultedMappedRegistry}, so that numeric registry ids can be
-     * used in networking.
-     *
-     * @param registryKey the registry key
-     * @param defaultKey  the default value key
-     * @param <T>         the registry value type
-     * @return the new registry
-     */
-    <T> Registry<T> createSynced(ResourceKey<Registry<T>> registryKey, @Nullable Identifier defaultKey);
+    Identifier getRootRegistryName();
 }

@@ -2,6 +2,7 @@ package fuzs.puzzleslib.fabric.impl.client.core;
 
 import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
+import fuzs.puzzleslib.common.api.client.init.v1.registry.BuiltInClientRegistryFactory;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
 import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
@@ -12,6 +13,7 @@ import fuzs.puzzleslib.fabric.api.client.event.v1.FabricGuiEvents;
 import fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen;
 import fuzs.puzzleslib.fabric.impl.client.core.context.HudLayersContextFabricImpl;
 import fuzs.puzzleslib.fabric.impl.client.event.FabricClientEventInvokers;
+import fuzs.puzzleslib.fabric.impl.client.init.FabricClientBuiltInRegistryFactory;
 import fuzs.puzzleslib.fabric.impl.client.init.FabricClientRegistryManager;
 import fuzs.puzzleslib.fabric.impl.client.key.FabricKeyMappingHelper;
 import fuzs.puzzleslib.fabric.impl.core.FabricCommonProxy;
@@ -130,6 +132,11 @@ public class FabricClientProxy extends FabricCommonProxy implements ClientProxyI
     @Override
     public ModConstructorImpl<ClientModConstructor> getClientModConstructorImpl() {
         return new FabricClientModConstructor();
+    }
+
+    @Override
+    public BuiltInClientRegistryFactory getClientRegistryFactory() {
+        return new FabricClientBuiltInRegistryFactory();
     }
 
     @Override

@@ -2,7 +2,7 @@ package fuzs.puzzleslib.common.impl.core.proxy;
 
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagAppender;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryFactory;
+import fuzs.puzzleslib.common.api.init.v3.registry.BuiltInRegistryFactory;
 import fuzs.puzzleslib.common.api.item.v2.ToolTypeHelper;
 import fuzs.puzzleslib.common.api.item.v2.crafting.CombinedIngredients;
 import fuzs.puzzleslib.common.impl.attachment.DataAttachmentRegistryImpl;
@@ -27,7 +27,7 @@ public interface FactoriesProxy {
 
     RegistryManagerImpl getRegistryManager(String modId);
 
-    RegistryFactory getRegistryFactory();
+    BuiltInRegistryFactory getRegistryFactory();
 
     ToolTypeHelper getToolTypeHelper();
 

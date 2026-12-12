@@ -7,7 +7,6 @@ import net.neoforged.neoforge.registries.NewRegistryEvent;
 import java.util.Objects;
 
 public record GameRegistriesContextNeoForgeImpl(NewRegistryEvent event) implements GameRegistriesContext {
-
     @Override
     public <T> void registerRegistry(Registry<T> registry) {
         Objects.requireNonNull(registry, "registry is null");

@@ -7,7 +7,7 @@ import fuzs.puzzleslib.common.api.data.v3.recipes.TransformingRecipeOutput;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagAppender;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.puzzleslib.common.api.event.v1.server.ServerLifecycleEvents;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryFactory;
+import fuzs.puzzleslib.common.api.init.v3.registry.BuiltInRegistryFactory;
 import fuzs.puzzleslib.common.api.item.v2.ToolTypeHelper;
 import fuzs.puzzleslib.common.api.item.v2.crafting.CombinedIngredients;
 import fuzs.puzzleslib.common.impl.attachment.DataAttachmentRegistryImpl;
@@ -19,7 +19,7 @@ import fuzs.puzzleslib.fabric.impl.attachment.FabricDataAttachmentRegistryImpl;
 import fuzs.puzzleslib.fabric.impl.core.context.PayloadTypesContextFabricImpl;
 import fuzs.puzzleslib.fabric.impl.data.FabricTagAppender;
 import fuzs.puzzleslib.fabric.impl.event.FabricEventInvokers;
-import fuzs.puzzleslib.fabric.impl.init.FabricRegistryFactory;
+import fuzs.puzzleslib.fabric.impl.init.FabricBuiltInRegistryFactory;
 import fuzs.puzzleslib.fabric.impl.init.FabricRegistryManager;
 import fuzs.puzzleslib.fabric.impl.item.FabricToolTypeHelper;
 import fuzs.puzzleslib.fabric.impl.item.crafting.FabricCombinedIngredients;
@@ -258,8 +258,8 @@ public class FabricCommonProxy implements FabricProxy {
     }
 
     @Override
-    public RegistryFactory getRegistryFactory() {
-        return new FabricRegistryFactory();
+    public BuiltInRegistryFactory getRegistryFactory() {
+        return new FabricBuiltInRegistryFactory();
     }
 
     @Override

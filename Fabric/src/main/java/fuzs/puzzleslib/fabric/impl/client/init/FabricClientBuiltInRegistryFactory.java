@@ -1,5 +1,6 @@
-package fuzs.puzzleslib.fabric.impl.init;
+package fuzs.puzzleslib.fabric.impl.client.init;
 
+import fuzs.puzzleslib.common.api.client.init.v1.registry.BuiltInClientRegistryFactory;
 import fuzs.puzzleslib.common.api.init.v3.registry.RegistryFactory;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
@@ -10,21 +11,20 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-public final class FabricRegistryFactory implements RegistryFactory {
-
+public final class FabricClientBuiltInRegistryFactory implements BuiltInClientRegistryFactory {
     @Override
     public <T> Registry<T> create(ResourceKey<Registry<T>> registryKey, @Nullable Identifier defaultKey) {
+        if (true) {
+            throw new UnsupportedOperationException("Client registries are not supported on Fabric yet");
+        }
+
         Objects.requireNonNull(registryKey, "registry key is null");
+        RegistryFactory.validateRootRegistry(registryKey, this.getRootRegistryName());
         return this.builder(registryKey, defaultKey).buildAndRegister();
     }
 
-    @Override
-    public <T> Registry<T> createSynced(ResourceKey<Registry<T>> registryKey, @Nullable Identifier defaultKey) {
-        Objects.requireNonNull(registryKey, "registry key is null");
-        return this.builder(registryKey, defaultKey).attribute(RegistryAttribute.SYNCED).buildAndRegister();
-    }
-
     private <T> FabricRegistryBuilder<T, ? extends Registry<T>> builder(ResourceKey<Registry<T>> registryKey, @Nullable Identifier defaultKey) {
+        // TODO: Fabric has no client registry event yet, use FabricClientRegistryBuilder when merged
         if (defaultKey != null) {
             return FabricRegistryBuilder.createDefaulted(registryKey, defaultKey).attribute(RegistryAttribute.OPTIONAL);
         } else {
