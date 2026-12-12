@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.client.core.v1.context;
+package fuzs.puzzleslib.common.api.client.core.v2.context;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.RenderPassLayout;

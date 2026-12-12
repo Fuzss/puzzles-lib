@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.client.init.v1.registry;
+package fuzs.puzzleslib.common.api.client.init.v2.registry;
 
 import fuzs.puzzleslib.common.api.init.v3.registry.BuiltInRegistrar;
 import fuzs.puzzleslib.common.impl.core.ModContext;

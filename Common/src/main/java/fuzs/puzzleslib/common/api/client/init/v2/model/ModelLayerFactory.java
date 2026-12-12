@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.client.init.v1.model;
+package fuzs.puzzleslib.common.api.client.init.v2.model;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -13,7 +13,6 @@ import net.minecraft.resources.Identifier;
  */
 @FunctionalInterface
 public interface ModelLayerFactory {
-
     /**
      * Creates a new instance from a mod id.
      *

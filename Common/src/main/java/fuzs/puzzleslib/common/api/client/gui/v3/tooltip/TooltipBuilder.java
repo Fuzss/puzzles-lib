@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.client.gui.v2.tooltip;
+package fuzs.puzzleslib.common.api.client.gui.v3.tooltip;
 
 import fuzs.puzzleslib.common.impl.client.gui.TooltipBuilderImpl;
 import net.minecraft.client.Minecraft;

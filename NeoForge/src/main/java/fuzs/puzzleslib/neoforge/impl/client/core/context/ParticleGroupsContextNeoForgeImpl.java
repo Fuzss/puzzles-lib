@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.neoforge.impl.client.core.context;
 
-import fuzs.puzzleslib.common.api.client.core.v1.context.ParticleGroupsContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.ParticleGroupsContext;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleGroup;
 import net.minecraft.client.particle.ParticleRenderType;

@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.neoforge.impl.client.init;
 
-import fuzs.puzzleslib.common.api.client.init.v1.registry.BuiltInClientRegistryFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.BuiltInClientRegistryFactory;
 import fuzs.puzzleslib.neoforge.impl.init.NeoForgeBuiltInRegistryFactory;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;

@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.neoforge.impl.client.core.context;
 
 import com.google.common.collect.ImmutableMap;
-import fuzs.puzzleslib.common.api.client.core.v1.context.HudLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;

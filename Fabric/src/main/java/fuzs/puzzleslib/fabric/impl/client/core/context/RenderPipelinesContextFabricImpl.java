@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.pipeline.PipelineCache;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
-import fuzs.puzzleslib.common.api.client.core.v1.context.RenderPipelinesContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.RenderPipelinesContext;
 import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.ShaderManager;
 import net.minecraft.client.renderer.oit.OitStage;

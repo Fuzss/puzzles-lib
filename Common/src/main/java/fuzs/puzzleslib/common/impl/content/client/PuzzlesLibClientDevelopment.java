@@ -3,7 +3,7 @@ package fuzs.puzzleslib.common.impl.content.client;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.platform.InputConstants;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.HudLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.AddToastCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ScreenMouseEvents;

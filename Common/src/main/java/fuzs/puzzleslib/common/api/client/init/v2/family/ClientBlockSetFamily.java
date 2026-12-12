@@ -1,6 +1,6 @@
-package fuzs.puzzleslib.common.api.client.init.v1.family;
+package fuzs.puzzleslib.common.api.client.init.v2.family;
 
-import fuzs.puzzleslib.common.api.client.init.v1.registry.ClientRegistryManager;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
 import net.minecraft.client.model.geom.ModelLayerLocation;

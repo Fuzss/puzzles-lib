@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.fabric.impl.client.init;
 
-import fuzs.puzzleslib.common.api.client.init.v1.registry.ClientRegistryManager;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.fabric.impl.init.FabricRegistryManager;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.client.particle.ParticleResources;

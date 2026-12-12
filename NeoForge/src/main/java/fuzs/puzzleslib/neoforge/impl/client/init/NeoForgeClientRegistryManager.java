@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.neoforge.impl.client.init;
 
-import fuzs.puzzleslib.common.api.client.init.v1.registry.ClientRegistryManager;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.neoforge.impl.init.NeoForgeRegistryManager;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.particle.ParticleProvider;

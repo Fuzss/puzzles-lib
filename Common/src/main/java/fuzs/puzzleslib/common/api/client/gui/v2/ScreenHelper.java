@@ -19,15 +19,6 @@ public final class ScreenHelper {
     }
 
     /**
-     * Get the current partial tick time; respecting whether the game is paused.
-     *
-     * @return the current partial tick time
-     */
-    public static float getPartialTick() {
-        return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
-    }
-
-    /**
      * @param mouseButtonEvent the mouse button event
      * @return is this a double click
      */

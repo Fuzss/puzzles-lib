@@ -1,6 +1,10 @@
 package fuzs.puzzleslib.common.api.client.core.v1;
 
 import fuzs.puzzleslib.common.api.client.core.v1.context.*;
+import fuzs.puzzleslib.common.api.client.core.v2.context.ClientGameRegistriesContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.ParticleGroupsContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.RenderPipelinesContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientSetupCallback;
 import fuzs.puzzleslib.common.api.core.v1.context.PackRepositorySourcesContext;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
