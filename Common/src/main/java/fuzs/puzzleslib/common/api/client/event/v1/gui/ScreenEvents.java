@@ -99,7 +99,7 @@ public final class ScreenEvents {
 
         /**
          * Runs before a screen is extracted in
-         * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor, int, int, float)}.
+         * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor)}.
          *
          * @param screen   the currently displayed screen
          * @param graphics the gui graphics component
@@ -111,8 +111,7 @@ public final class ScreenEvents {
     public interface AfterBackground<T extends Screen> {
 
         /**
-         * Runs after a screen's background is extracted in
-         * {@link Screen#extractBackground(GuiGraphicsExtractor, int, int, float)}.
+         * Runs after a screen's background is extracted in {@link Screen#extractBackground(GuiGraphicsExtractor)}.
          *
          * @param screen   the currently displayed screen
          * @param graphics the gui graphics component
@@ -126,9 +125,8 @@ public final class ScreenEvents {
         /**
          * Runs after a screen's foreground is extracted in
          * {@link
-         * net.minecraft.client.gui.screens.inventory.AbstractContainerScreen#extractContents(GuiGraphicsExtractor, int,
-         * int, float)} or via {@link GuiGraphicsExtractor#extractDeferredElements(int, int, float)} for generic
-         * screens.
+         * net.minecraft.client.gui.screens.inventory.AbstractContainerScreen#extractContents(GuiGraphicsExtractor)} or
+         * via {@link GuiGraphicsExtractor#extractDeferredElements()} for generic screens.
          *
          * @param screen   the currently displayed screen
          * @param graphics the gui graphics component
@@ -141,7 +139,7 @@ public final class ScreenEvents {
 
         /**
          * Runs after a screen is extracted in
-         * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor, int, int, float)}.
+         * {@link Screen#extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor)}.
          *
          * @param screen   the currently displayed screen
          * @param graphics the gui graphics component
