@@ -257,7 +257,9 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
 
         NeoForgeModContainerHelper.getOptionalModEventBus(this.modId).ifPresent((IEventBus eventBus) -> {
             if (this.generatesGlobalRegistryEntries()) {
-                eventBus.addListener(this::addRegistryEntries);
+                eventBus.addListener((GatherDataRegistryEntriesEvent event) -> {
+                    this.addRegistryEntries(event);
+                });
             }
 
             eventBus.addListener((GatherDataEvent.Client event) -> {
