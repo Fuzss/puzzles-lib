@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.common.api.data.v3.recipes;
 
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import fuzs.puzzleslib.common.impl.data.DataGenerationScopes;
 import net.minecraft.advancements.Advancement;

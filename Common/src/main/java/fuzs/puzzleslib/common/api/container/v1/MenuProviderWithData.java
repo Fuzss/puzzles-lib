@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.container.v1;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.MenuSupplierWithData;
+import fuzs.puzzleslib.common.api.init.v4.menu.MenuSupplierWithData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 

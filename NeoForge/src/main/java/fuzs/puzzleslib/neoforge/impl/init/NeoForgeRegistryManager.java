@@ -2,7 +2,7 @@ package fuzs.puzzleslib.neoforge.impl.init;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
-import fuzs.puzzleslib.common.api.init.v3.registry.MenuSupplierWithData;
+import fuzs.puzzleslib.common.api.init.v4.menu.MenuSupplierWithData;
 import fuzs.puzzleslib.common.impl.init.LazyHolder;
 import fuzs.puzzleslib.common.impl.init.RegistryManagerImpl;
 import fuzs.puzzleslib.neoforge.api.core.v1.NeoForgeModContainerHelper;

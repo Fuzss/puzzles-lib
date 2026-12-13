@@ -2,8 +2,8 @@ package fuzs.puzzleslib.common.api.client.data.v3.models;
 
 import com.google.common.collect.ImmutableMap;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.puzzleslib.common.impl.client.data.BlockStateOutputImpl;
 import fuzs.puzzleslib.common.impl.client.data.ItemModelOutputImpl;
 import net.minecraft.client.data.models.BlockModelGenerators;

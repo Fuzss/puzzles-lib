@@ -1,6 +1,8 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4;
 
 import fuzs.puzzleslib.common.api.event.v1.CommonSetupCallback;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.recipe.TransmuteRecipeFactory;
 import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import fuzs.puzzleslib.common.impl.item.TransmuteShapedRecipe;
 import fuzs.puzzleslib.common.impl.item.TransmuteShapelessRecipe;

@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.client.init.v2.registry;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.BuiltInRegistrar;
+import fuzs.puzzleslib.common.api.init.v4.registrar.BuiltInRegistrar;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;

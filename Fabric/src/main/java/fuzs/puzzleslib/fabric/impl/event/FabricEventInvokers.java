@@ -10,7 +10,7 @@ import fuzs.puzzleslib.common.api.event.v1.entity.player.*;
 import fuzs.puzzleslib.common.api.event.v1.level.*;
 import fuzs.puzzleslib.common.api.event.v1.level.BlockEvents;
 import fuzs.puzzleslib.common.api.event.v1.server.*;
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import fuzs.puzzleslib.fabric.api.event.v1.*;
 import fuzs.puzzleslib.fabric.impl.core.FabricProxy;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;

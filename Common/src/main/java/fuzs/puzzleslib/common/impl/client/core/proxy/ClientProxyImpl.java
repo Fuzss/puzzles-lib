@@ -4,7 +4,7 @@ import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.init.v2.registry.BuiltInClientRegistryFactory;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.client.renderer.v2.model.MutableBakedQuad;
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import fuzs.puzzleslib.common.impl.core.context.ModConstructorImpl;
 import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import net.minecraft.client.KeyMapping;

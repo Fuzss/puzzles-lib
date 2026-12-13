@@ -3,7 +3,7 @@ package fuzs.puzzleslib.common.impl.init;
 import com.google.common.base.Preconditions;
 import fuzs.puzzleslib.common.api.core.v1.ModLoader;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.impl.core.Freezable;
 import fuzs.puzzleslib.common.impl.item.CreativeModeTabHelper;
 import net.minecraft.core.Holder;

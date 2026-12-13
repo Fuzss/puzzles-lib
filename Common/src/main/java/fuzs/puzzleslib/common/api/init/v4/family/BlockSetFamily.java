@@ -1,8 +1,8 @@
-package fuzs.puzzleslib.common.api.init.v3.family;
+package fuzs.puzzleslib.common.api.init.v4.family;
 
 import com.google.common.collect.ImmutableMap;
 import fuzs.puzzleslib.common.api.core.v1.context.GameplayContentContext;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.impl.init.BlockSetFamilyRegistrar;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;

@@ -1,7 +1,8 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.impl.item.CustomTransmuteRecipe;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;

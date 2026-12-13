@@ -1,9 +1,9 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4.registrar;
 
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import fuzs.puzzleslib.common.api.core.v1.util.ConditionalRegistrar;
+import fuzs.puzzleslib.common.api.init.v4.menu.MenuSupplierWithData;
 import fuzs.puzzleslib.common.impl.core.ModContext;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.arguments.BooleanArgument;

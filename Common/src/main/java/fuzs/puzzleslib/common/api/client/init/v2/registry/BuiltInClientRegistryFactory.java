@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.client.init.v2.registry;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryFactory;
+import fuzs.puzzleslib.common.api.init.v4.registry.RegistryFactory;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.resources.Identifier;

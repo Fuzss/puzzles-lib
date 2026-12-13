@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.common.api.core.v1;
 
 import com.google.common.collect.ImmutableMap;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import fuzs.puzzleslib.common.impl.PuzzlesLib;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;

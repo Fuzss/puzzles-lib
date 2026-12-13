@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4.registrar;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;

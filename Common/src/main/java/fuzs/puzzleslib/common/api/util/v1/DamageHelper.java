@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.util.v1;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;

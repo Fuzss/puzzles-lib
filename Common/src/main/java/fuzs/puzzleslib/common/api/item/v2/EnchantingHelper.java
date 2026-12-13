@@ -1,6 +1,6 @@
 package fuzs.puzzleslib.common.api.item.v2;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import fuzs.puzzleslib.common.impl.core.proxy.ProxyImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

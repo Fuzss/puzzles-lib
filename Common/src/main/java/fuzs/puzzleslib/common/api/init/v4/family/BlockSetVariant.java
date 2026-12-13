@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.init.v3.family;
+package fuzs.puzzleslib.common.api.init.v4.family;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;

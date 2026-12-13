@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.common.api.event.v1;
 
 import fuzs.puzzleslib.common.api.event.v1.core.EventInvoker;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 

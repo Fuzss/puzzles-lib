@@ -1,11 +1,12 @@
 package fuzs.puzzleslib.common.api.core.v1.context;
 
+import fuzs.puzzleslib.common.api.init.v4.registry.BuiltInRegistryFactory;
 import net.minecraft.core.Registry;
 
 /**
  * Register built-in static registries.
  * <p>
- * For creating static registries see {@link fuzs.puzzleslib.common.api.init.v3.registry.BuiltInRegistryFactory}.
+ * For creating static registries see {@link BuiltInRegistryFactory}.
  * <p>
  * Registries can be synchronized, and support using tags.
  * <p>

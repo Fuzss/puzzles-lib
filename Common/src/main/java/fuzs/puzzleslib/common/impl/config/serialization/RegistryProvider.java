@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.common.impl.config.serialization;
 
 import fuzs.puzzleslib.common.api.config.v3.serialization.KeyedValueProvider;
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;

@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.core.v1.util;
+package fuzs.puzzleslib.common.api.init.v4.registrar;
 
 import com.google.common.base.Preconditions;
 import fuzs.puzzleslib.common.api.core.v1.ModLoader;

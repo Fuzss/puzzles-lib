@@ -3,7 +3,7 @@ package fuzs.puzzleslib.common.impl.core.proxy;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.puzzleslib.common.api.core.v1.ServiceProviderHelper;
 import fuzs.puzzleslib.common.api.event.v1.LoadCompleteCallback;
-import fuzs.puzzleslib.common.api.init.v3.registry.LookupHelper;
+import fuzs.puzzleslib.common.api.init.v4.LookupHelper;
 import fuzs.puzzleslib.common.impl.client.core.proxy.ClientProxyImpl;
 import fuzs.puzzleslib.common.impl.config.serialization.ConfigDataSetImpl;
 import fuzs.puzzleslib.common.impl.core.ModContext;

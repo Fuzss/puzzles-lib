@@ -1,7 +1,7 @@
 package fuzs.puzzleslib.fabric.impl.client.init;
 
 import fuzs.puzzleslib.common.api.client.init.v2.registry.BuiltInClientRegistryFactory;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryFactory;
+import fuzs.puzzleslib.common.api.init.v4.registry.RegistryFactory;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.minecraft.core.Registry;

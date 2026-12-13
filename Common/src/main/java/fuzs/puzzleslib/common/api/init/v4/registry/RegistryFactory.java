@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4.registry;
 
 import com.google.common.base.Preconditions;
 import net.minecraft.core.Registry;
@@ -12,6 +12,12 @@ import java.util.Objects;
  * Create new {@link Registry Registries}.
  */
 public interface RegistryFactory {
+    /**
+     * Validates that a registry key is rooted at the given root registry name.
+     *
+     * @param registryKey      the registry key
+     * @param rootRegistryName the expected root registry name
+     */
     static void validateRootRegistry(ResourceKey<? extends Registry<?>> registryKey, Identifier rootRegistryName) {
         Objects.requireNonNull(registryKey, "registry key is null");
         Objects.requireNonNull(rootRegistryName, "root registry name is null");

@@ -1,4 +1,4 @@
-package fuzs.puzzleslib.common.api.init.v3.registry;
+package fuzs.puzzleslib.common.api.init.v4.menu;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
  */
 @FunctionalInterface
 public interface MenuSupplierWithData<T extends AbstractContainerMenu, S> {
-
     /**
      * Create the container menu.
      *

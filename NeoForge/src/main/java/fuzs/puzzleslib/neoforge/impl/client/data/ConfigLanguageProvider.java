@@ -3,7 +3,7 @@ package fuzs.puzzleslib.neoforge.impl.client.data;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.neoforged.fml.config.ModConfig;
