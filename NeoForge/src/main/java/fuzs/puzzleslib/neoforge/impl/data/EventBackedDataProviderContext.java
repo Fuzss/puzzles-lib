@@ -18,7 +18,7 @@ public record EventBackedDataProviderContext(GatherDataEvent event,
 
     @Override
     public String getModId() {
-        return this.event.getModContainer().getModId();
+        return this.packOutput.getModIdOrThrow();
     }
 
     @Override

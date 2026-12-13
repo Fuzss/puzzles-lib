@@ -218,7 +218,6 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
     @Override
     public DataProviderBuilder addRecipeProvider(BiFunction<BootstrapContext<Recipe<?>>, BootstrapContext<Advancement>, ? extends Runnable> provider) {
         Objects.requireNonNull(provider, "recipe provider is null");
-        String modId = this.modId;
         return this.addReloadableBootstrap(new MultiRegistryBootstrap() {
             @Override
             public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
@@ -227,7 +226,7 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
 
             @Override
             public void run(BootstrapGetter registries) {
-                ScopedValue.where(DataGenerationScopes.MOD_ID, modId)
+                ScopedValue.where(DataGenerationScopes.MOD_ID, AbstractDataProviderBuilder.this.modId)
                         .run(() -> provider.apply(registries.get(Registries.RECIPE),
                                 registries.get(Registries.ADVANCEMENT)).run());
             }
@@ -310,7 +309,9 @@ public abstract class AbstractDataProviderBuilder implements DataProviderBuilder
 
         for (DataProviderContext.Factory dataProvider : this.dataProviders) {
             packGatherer.addProvider((PackOutput packOutput) -> {
-                return dataProvider.apply(new EventBackedDataProviderContext(event, packOutput, packGatherer));
+                return dataProvider.apply(new EventBackedDataProviderContext(event,
+                        packOutput.withModId(this.modId),
+                        packGatherer));
             });
         }
     }

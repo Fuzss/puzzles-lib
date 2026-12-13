@@ -21,15 +21,14 @@ public abstract class AbstractSoundProvider extends SoundDefinitionsProvider {
      * @param context the data provider context
      */
     public AbstractSoundProvider(DataProviderContext context) {
-        this(context.getModId(), context.getPackOutput());
+        this(context.getPackOutput());
     }
 
     /**
-     * @param modId      the mod id
      * @param packOutput the pack output instance
      */
-    public AbstractSoundProvider(String modId, PackOutput packOutput) {
-        super(packOutput, modId);
+    public AbstractSoundProvider(PackOutput packOutput) {
+        super(packOutput);
     }
 
     /**

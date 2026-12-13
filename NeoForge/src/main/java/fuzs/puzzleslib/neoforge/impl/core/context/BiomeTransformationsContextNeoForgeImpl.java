@@ -55,8 +55,7 @@ public final class BiomeTransformationsContextNeoForgeImpl implements BiomeTrans
                         PackOutput.Target.DATA_PACK,
                         NeoForgeRegistries.Keys.BIOME_MODIFIERS.identifier().toString().replace(':', '/'),
                         BiomeModifier.DIRECT_CODEC,
-                        context.getRegistries(),
-                        context.getModId()) {
+                        context.getRegistries()) {
                     @Override
                     protected void gather() {
                         this.unconditional(holder.key().identifier(), biomeModifier);
