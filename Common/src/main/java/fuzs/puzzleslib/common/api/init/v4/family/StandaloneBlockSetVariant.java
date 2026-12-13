@@ -1,6 +1,7 @@
 package fuzs.puzzleslib.common.api.init.v4.family;
 
 import net.minecraft.data.BlockFamily;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -9,7 +10,7 @@ import java.util.Objects;
  * A {@link BlockSetVariant} that is not backed by a vanilla {@link BlockFamily.Variant}, used for variants that have no
  * vanilla equivalent such as shelves and boats.
  */
-public abstract class StandaloneBlockSetVariant implements BlockSetVariant {
+public class StandaloneBlockSetVariant implements BlockSetVariant {
     private final String name;
 
     /**
@@ -31,7 +32,13 @@ public abstract class StandaloneBlockSetVariant implements BlockSetVariant {
     }
 
     @Override
-    public abstract void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride);
+    public void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+        context.registerBlock(this,
+                context.getRegistries().registerBlock(this.getName(context, baseNameOverride), () -> {
+                    return BlockBehaviour.Properties.ofFullCopy(context.getBaseBlock().value());
+                }));
+        context.registerItem(this, context.getRegistries().registerBlockItem(context.getBlock(this)));
+    }
 
     @Override
     public String toString() {
