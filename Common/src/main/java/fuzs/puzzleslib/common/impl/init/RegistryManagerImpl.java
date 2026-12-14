@@ -3,6 +3,7 @@ package fuzs.puzzleslib.common.impl.init;
 import com.google.common.base.Preconditions;
 import fuzs.puzzleslib.common.api.core.v1.ModLoader;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
+import fuzs.puzzleslib.common.api.core.v1.context.BuiltInContentContext;
 import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.impl.core.Freezable;
 import fuzs.puzzleslib.common.impl.item.CreativeModeTabHelper;
@@ -20,7 +21,7 @@ import java.util.*;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-public abstract class RegistryManagerImpl implements RegistryManager, Freezable {
+public abstract class RegistryManagerImpl implements RegistryManager, Freezable, BuiltInContentContext {
     protected final String modId;
     private Set<ModLoader> allowedModLoaders = EnumSet.allOf(ModLoader.class);
     private boolean isFrozen;

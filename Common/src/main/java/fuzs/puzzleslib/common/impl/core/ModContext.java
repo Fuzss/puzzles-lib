@@ -18,17 +18,18 @@ import java.util.function.Consumer;
 
 public abstract class ModContext {
     private static final Map<String, ModContext> MOD_CONTEXTS = new ConcurrentHashMap<>();
+    private static final Map<String, ModContext> MOD_CONTEXTS_VIEW = Collections.unmodifiableMap(MOD_CONTEXTS);
 
     private final String modId;
     private final CustomPacketPayload.Type<BrandPayload> payloadType;
+    private final RegistryManagerImpl registryManager;
     @Nullable
     private ConfigHolderImpl configHolder;
-    @Nullable
-    private RegistryManagerImpl registryManager;
 
     public ModContext(String modId) {
         this.modId = modId;
         this.payloadType = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(modId, "handshake"));
+        this.registryManager = ProxyImpl.get().getRegistryManager(modId);
     }
 
     public static void forEach(Consumer<ModContext> modContextConsumer) {
@@ -36,11 +37,15 @@ public abstract class ModContext {
     }
 
     public static Map<String, ModContext> getModContexts() {
-        return Collections.unmodifiableMap(MOD_CONTEXTS);
+        return MOD_CONTEXTS_VIEW;
     }
 
     public static ModContext get(String modId) {
         return MOD_CONTEXTS.computeIfAbsent(modId, ProxyImpl.get()::getModContext);
+    }
+
+    public String modId() {
+        return this.modId;
     }
 
     protected abstract void setupHandshakePayload(String modId, CustomPacketPayload.Type<BrandPayload> payloadType);
@@ -68,11 +73,7 @@ public abstract class ModContext {
     protected abstract ConfigHolderImpl createConfigHolder(String modId);
 
     public final RegistryManager getRegistryManager() {
-        if (this.registryManager == null) {
-            return this.registryManager = ProxyImpl.get().getRegistryManager(this.modId);
-        } else {
-            return this.registryManager;
-        }
+        return this.registryManager;
     }
 
     public final void runBeforeConstruction() {

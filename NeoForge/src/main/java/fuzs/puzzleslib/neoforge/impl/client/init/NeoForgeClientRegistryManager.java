@@ -1,5 +1,6 @@
 package fuzs.puzzleslib.neoforge.impl.client.init;
 
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.neoforge.impl.init.NeoForgeRegistryManager;
 import net.minecraft.client.core.registries.ClientRegistries;
@@ -12,7 +13,7 @@ import net.minecraft.core.particles.ParticleType;
 import java.util.Objects;
 import java.util.function.Supplier;
 
-public class NeoForgeClientRegistryManager extends NeoForgeRegistryManager implements ClientRegistryManager {
+public class NeoForgeClientRegistryManager extends NeoForgeRegistryManager implements ClientRegistryManager, BuiltInClientContentContext {
 
     public NeoForgeClientRegistryManager(String modId) {
         super(modId);

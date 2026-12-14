@@ -28,11 +28,11 @@ public interface ModConstructor {
     /**
      * Construct the {@link ModConstructor} instance to begin initialization of a mod.
      *
-     * @param identifier             the identifier for the provided mod instance
+     * @param id                     the identifier for the provided mod instance
      * @param modConstructorSupplier the mod instance for the setup
      */
-    static void construct(Identifier identifier, Supplier<ModConstructor> modConstructorSupplier) {
-        ModConstructorImpl.construct(identifier,
+    static void construct(Identifier id, Supplier<ModConstructor> modConstructorSupplier) {
+        ModConstructorImpl.construct(id,
                 modConstructorSupplier,
                 ProxyImpl.get()::getModConstructorImpl,
                 ModContext::runBeforeConstruction);
@@ -52,6 +52,13 @@ public interface ModConstructor {
      * @see CommonSetupCallback
      */
     default void onCommonSetup() {
+        // NO-OP
+    }
+
+    /**
+     * @param context register gameplay content to built-in registries.
+     */
+    default void onRegisterBuiltInContent(BuiltInContentContext context) {
         // NO-OP
     }
 

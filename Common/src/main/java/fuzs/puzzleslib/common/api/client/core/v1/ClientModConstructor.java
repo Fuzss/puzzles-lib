@@ -35,13 +35,11 @@ public interface ClientModConstructor {
     /**
      * Construct the {@link ClientModConstructor} instance to begin client-side initialization of a mod.
      *
-     * @param identifier             the identifier for the provided mod instance
+     * @param id                     the identifier for the provided mod instance
      * @param modConstructorSupplier the mod instance for the setup
      */
-    static void construct(Identifier identifier, Supplier<ClientModConstructor> modConstructorSupplier) {
-        ModConstructorImpl.construct(identifier,
-                modConstructorSupplier,
-                ClientProxyImpl.get()::getClientModConstructorImpl);
+    static void construct(Identifier id, Supplier<ClientModConstructor> modConstructorSupplier) {
+        ModConstructorImpl.construct(id, modConstructorSupplier, ClientProxyImpl.get()::getClientModConstructorImpl);
     }
 
     /**
@@ -64,6 +62,13 @@ public interface ClientModConstructor {
      * @see ClientSetupCallback
      */
     default void onClientSetup() {
+        // NO-OP
+    }
+
+    /**
+     * @param context register gameplay content to built-in client registries.
+     */
+    default void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
         // NO-OP
     }
 
