@@ -19,6 +19,31 @@ public final class ScreenHelper {
     }
 
     /**
+     * Get the current partial tick time; respecting whether the game is paused.
+     *
+     * @return the current partial tick time
+     */
+    public static float getPartialTick() {
+        return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    }
+
+    /**
+     * @return the current mouse x-position
+     */
+    public static int getMouseX() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+    }
+
+    /**
+     * @return the current mouse y-position
+     */
+    public static int getMouseY() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+    }
+
+    /**
      * @param mouseButtonEvent the mouse button event
      * @return is this a double click
      */
