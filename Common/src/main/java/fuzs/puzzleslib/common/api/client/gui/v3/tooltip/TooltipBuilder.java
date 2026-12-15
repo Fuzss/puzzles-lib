@@ -44,6 +44,7 @@ public interface TooltipBuilder {
      *
      * @param itemStack the item stack to retrieve the tooltip lines, style, image component and line splitting from
      * @return a builder configured like vanilla's item tooltips
+     *
      * @see #item(List, ItemStack)
      */
     static TooltipBuilder item(ItemStack itemStack) {
@@ -183,6 +184,18 @@ public interface TooltipBuilder {
      * @return the builder instance
      */
     TooltipBuilder lineProcessor(LineProcessor processor);
+
+    /**
+     * Set a handler for positioning the tooltip around a widget.
+     *
+     * @param positioner the positioner
+     * @return the builder instance
+     *
+     * @see net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner
+     * @see net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner
+     * @see net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner
+     */
+    TooltipBuilder positioner(ClientTooltipPositioner positioner);
 
     /**
      * Set a custom factory for positioning the tooltip around a widget.

@@ -4,6 +4,8 @@ import com.google.common.base.Preconditions;
 import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -94,6 +96,15 @@ public final class TooltipBuilderImpl implements TooltipBuilder {
     @Override
     public TooltipBuilder lineProcessor(LineProcessor processor) {
         this.lineProcessor = Objects.requireNonNull(processor, "tooltip line processor is null");
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder positioner(ClientTooltipPositioner positioner) {
+        Objects.requireNonNull(positioner, "tooltip positioner factory is null");
+        this.positionerFactory = (ScreenRectangle screenRectangle, boolean isKeyboard, boolean besideCursor1) -> {
+            return positioner;
+        };
         return this;
     }
 
