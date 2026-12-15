@@ -37,6 +37,7 @@ public class AbstractMenuSelectionList<E extends AbstractMenuSelectionList.Entry
     public AbstractMenuSelectionList(Minecraft minecraft, int x, int y, int width, int height, int itemHeight) {
         super(minecraft, width, height, y, itemHeight);
         this.setX(x);
+        this.allowTabNavigationInside(false);
     }
 
     @Override
