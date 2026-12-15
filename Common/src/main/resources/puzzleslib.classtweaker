@@ -45,6 +45,7 @@ transitive-extendable   method  net/minecraft/client/gui/components/AbstractSele
 transitive-accessible   field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
 transitive-accessible   field   net/minecraft/client/gui/components/AbstractWidget$WithInactiveMessage  inactiveMessage Lnet/minecraft/network/chat/Component;
 transitive-mutable  field   net/minecraft/client/gui/components/ImageButton sprites Lnet/minecraft/client/gui/components/WidgetSprites;
+transitive-accessible   field   net/minecraft/client/gui/components/Tooltip MAX_WIDTH   I
 transitive-accessible   field   net/minecraft/client/gui/components/inventory/SlotWidget    SLOT_HIGHLIGHT_BACK_SPRITE  Lnet/minecraft/resources/Identifier;
 transitive-accessible   field   net/minecraft/client/gui/components/inventory/SlotWidget    SLOT_HIGHLIGHT_FRONT_SPRITE Lnet/minecraft/resources/Identifier;
 transitive-accessible   field   net/minecraft/client/gui/screens/Screen minecraft   Lnet/minecraft/client/Minecraft;
@@ -314,7 +315,6 @@ accessible  method  net/minecraft/client/data/models/ModelProvider$SimpleModelCo
 accessible  field   net/minecraft/client/gui/Hud    displayHealth   I
 accessible  field   net/minecraft/client/gui/Hud    tabList Lnet/minecraft/client/gui/components/PlayerTabOverlay;
 mutable field   net/minecraft/client/gui/components/AbstractWidget  tooltip Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
-accessible  field   net/minecraft/client/gui/components/Tooltip MAX_WIDTH   I
 accessible  field   net/minecraft/client/gui/components/Tooltip cachedTitleLineCount    I
 accessible  field   net/minecraft/client/gui/components/Tooltip cachedTooltip   Ljava/util/List;
 accessible  field   net/minecraft/client/gui/components/Tooltip messages    Ljava/util/List;
