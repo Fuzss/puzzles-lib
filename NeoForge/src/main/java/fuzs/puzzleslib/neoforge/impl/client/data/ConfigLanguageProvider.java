@@ -6,10 +6,10 @@ import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
+import net.minecraft.util.StringUtil;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.config.ModConfigs;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import org.apache.logging.log4j.util.Strings;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -104,13 +104,19 @@ public class ConfigLanguageProvider extends AbstractLanguageProvider {
     }
 
     private void addConfigValueCommentKey(String translationKey, @Nullable String comment) {
-        if (Strings.isBlank(comment)) {
-            this.add(translationKey + ".tooltip", "");
+        String tooltipKey = translationKey + ".tooltip";
+        if (StringUtil.isBlank(comment)) {
+            // We must always provide a translation for all tooltips,
+            // as otherwise the translation checker on the configuration screen will complain.
+            if (!this.output.has(tooltipKey)) {
+                this.add(tooltipKey, "");
+            }
+
             return;
         }
 
         List<String> styledStrings = this.getStylizedStrings(new ArrayList<>(Arrays.asList(comment.split("\\R"))));
-        this.add(translationKey + ".tooltip", String.join("\n", styledStrings));
+        this.add(tooltipKey, String.join("\n", styledStrings));
     }
 
     private void addConfigValueButton(String translationKey) {
