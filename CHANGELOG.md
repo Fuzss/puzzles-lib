@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v26.4.3-mc26.4.x] - 2026-12-18
+
+### Added
+
+- Add `TooltipBuilder::positioner` overload accepting `ClientTooltipPositioner`
+
+### Changed
+
+- Use translation keys for all custom configuration screen components
+- Set translation keys on all config builder categories and entries
+- Disable tab navigation inside `AbstractMenuSelectionList`
+- Widen `RenderPipelines::finishDynamicPipeline` methods
+
+### Fixed
+
+- Add `ValueSerializationHelper::save` and `load` overloads for `HolderGetter.Provider` and deprecate the old ones
+- Prevent valid config translations from being replaced with empty placeholder strings
+
 ## [v26.4.2-mc26.4.x] - 2026-12-14
 
 ### Added
