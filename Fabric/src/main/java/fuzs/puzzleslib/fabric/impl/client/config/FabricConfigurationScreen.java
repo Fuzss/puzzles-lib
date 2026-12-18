@@ -6,6 +6,7 @@ import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
 import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import fuzs.puzzleslib.common.api.core.v1.ModContainer;
+import fuzs.puzzleslib.common.impl.config.ConfigDataHolderImpl;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -98,9 +99,13 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
                         hasSectionHeader = true;
                     }
 
-                    Button button = Button.builder(Component.literal(modConfig.getFileName()), (Button buttonX) -> {
-                        this.openModConfigScreen(modConfig, this);
-                    }).width(ConfigurationScreen.BIG_BUTTON_WIDTH).build();
+                    Button button = Button.builder(Component.translatable(SECTION,
+                                            translatableConfig(modConfig,
+                                                    "",
+                                                    LANG_PREFIX + "type." + modConfig.getType().name().toLowerCase(Locale.ROOT))),
+                                    (Button buttonX) -> this.openModConfigScreen(modConfig, this))
+                            .width(ConfigurationScreen.BIG_BUTTON_WIDTH)
+                            .build();
                     Component tooltip = this.getTooltipComponent(type, modConfig);
                     if (tooltip != null) {
                         button.setTooltip(Tooltip.create(tooltip));
@@ -124,11 +129,12 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
     }
 
     protected void openModConfigScreen(ModConfig modConfig, Screen lastScreen) {
-        Component component = getConfigTitleComponent(modConfig.getModId());
         this.minecraft.gui.setScreen(new CustomConfigurationSectionScreen(lastScreen,
                 modConfig.getType(),
                 modConfig,
-                component));
+                translatableConfig(modConfig,
+                        ".title",
+                        LANG_PREFIX + "title." + modConfig.getType().name().toLowerCase(Locale.ROOT))));
     }
 
     /**
@@ -148,14 +154,18 @@ public class FabricConfigurationScreen extends OptionsSubScreen {
         }
     }
 
-    /**
-     * The title component shown on top of the config selection screen.
-     *
-     * @param modId the mod id
-     * @return the title component
-     */
     private static Component getConfigTitleComponent(String modId) {
-        return Component.literal(ModContainer.getDisplayName(modId) + " Settings");
+        String translationKey = ConfigDataHolderImpl.getTranslationKey(modId, "title");
+        return Component.translatable(translationChecker.check(translationKey, LANG_PREFIX + "title"),
+                ModContainer.getDisplayName(modId));
+    }
+
+    private static Component translatableConfig(ModConfig modConfig, String suffix, String fallback) {
+        String translationKey =
+                ConfigDataHolderImpl.getTranslationKeyPrefix(modConfig.getModId(), "section", modConfig.getFileName())
+                        + suffix;
+        return Component.translatable(translationChecker.check(translationKey, fallback),
+                ModContainer.getDisplayName(modConfig.getModId()));
     }
 
     /**

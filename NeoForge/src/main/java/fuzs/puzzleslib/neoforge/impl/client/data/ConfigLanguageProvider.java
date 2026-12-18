@@ -13,11 +13,7 @@ import net.neoforged.fml.config.ModConfigs;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class ConfigLanguageProvider extends AbstractLanguageProvider {
     private final String modId;
@@ -55,12 +51,13 @@ public class ConfigLanguageProvider extends AbstractLanguageProvider {
     }
 
     private void addConfigTitle(String modId) {
-        this.add(modId + ".configuration.title", "%s Configuration");
+        String translationKey = ConfigDataHolderImpl.getTranslationKey(modId, "title");
+        this.add(translationKey, "%s Configuration");
     }
 
     private void addConfigFile(String modId, String fileName, String configType) {
         String configTypeName = this.sanitizeValueName(this.getConfigTypeName(fileName).orElse(configType));
-        String translationKeyPrefix = ConfigDataHolderImpl.getTranslationKeyPrefix(modId, fileName, "section");
+        String translationKeyPrefix = ConfigDataHolderImpl.getTranslationKeyPrefix(modId, "section", fileName);
         this.add(translationKeyPrefix, "%s " + configTypeName + " Settings");
         this.add(translationKeyPrefix + ".title", "%s " + configTypeName + " Configuration");
     }
@@ -91,13 +88,13 @@ public class ConfigLanguageProvider extends AbstractLanguageProvider {
 
     private String getTranslationKey(String modId, ModConfigSpec.ValueSpec valueSpec, String valueName) {
         String translationKey = valueSpec.getTranslationKey();
-        return translationKey == null ? modId + ".configuration." + valueName : translationKey;
+        return translationKey == null ? ConfigDataHolderImpl.getTranslationKey(modId, valueName) : translationKey;
     }
 
     @SuppressWarnings("ConstantValue")
     private String getLevelTranslationKey(String modId, ModConfigSpec configSpec, List<String> subPath, String valueName) {
         String translationKey = configSpec.getLevelTranslationKey(subPath);
-        return translationKey == null ? modId + ".configuration." + valueName : translationKey;
+        return translationKey == null ? ConfigDataHolderImpl.getTranslationKey(modId, valueName) : translationKey;
     }
 
     private void addConfigValueKey(String translationKey, String valueName) {
