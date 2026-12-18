@@ -38,7 +38,7 @@ public abstract class ValueEntry<T> extends ConfigEntry<T> {
     }
 
     @Override
-    public final void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o) {
+    public final void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o, String translationKeyPrefix, List<String> path) {
         // final fields are permitted until here, since values must be able to change
         // previously only new config categories are handled, those instances never change
         if (Modifier.isFinal(this.field.getModifiers())) {

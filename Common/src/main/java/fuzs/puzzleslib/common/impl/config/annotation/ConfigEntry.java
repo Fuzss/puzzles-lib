@@ -45,7 +45,7 @@ public abstract class ConfigEntry<T> {
         return this.field.getAnnotation(Config.class);
     }
 
-    public abstract void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o);
+    public abstract void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o, String translationKeyPrefix, List<String> path);
 
     public static final class ChildEntry extends ConfigEntry<ConfigCore> {
 
@@ -54,11 +54,11 @@ public abstract class ConfigEntry<T> {
         }
 
         @Override
-        public void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o) {
+        public void defineValue(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, @Nullable Object o, String translationKeyPrefix, List<String> path) {
             List<String> comments = this.getComments(o);
             builder.comment(comments.toArray(String[]::new));
             builder.push(this.getName());
-            ConfigBuilder.build(builder, context, (Class<? extends ConfigCore>) this.field.getType(), this.getDefaultValue(o));
+            ConfigBuilder.build(builder, context, (Class<? extends ConfigCore>) this.field.getType(), this.getDefaultValue(o), translationKeyPrefix, path);
             builder.pop();
         }
     }

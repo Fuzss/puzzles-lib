@@ -25,38 +25,47 @@ public final class ConfigBuilder {
         // NO-OP
     }
 
-    public static <T extends ConfigCore> void build(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, T o) {
+    public static <T extends ConfigCore> void build(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, T o, String translationKeyPrefix) {
         Objects.requireNonNull(o, "object is null");
-        build(builder, context, o.getClass(), o);
+        build(builder, context, o.getClass(), o, translationKeyPrefix, List.of());
     }
 
-    public static <T extends ConfigCore> void build(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, Class<? extends T> clazz) {
-        build(builder, context, clazz, null);
-    }
-
-    public static <T extends ConfigCore> void build(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, Class<? extends T> clazz, @Nullable T o) {
+    public static <T extends ConfigCore> void build(ModConfigSpec.Builder builder, ConfigDataHolderImpl<?> context, Class<? extends T> clazz, @Nullable T o, String translationKeyPrefix, List<String> parentPath) {
         Objects.requireNonNull(clazz, "clazz is null");
-        // we support defining config values in categories that don't actually exist in dedicated classes by setting Config::category
-        // those categories will be created here instead of inside #buildConfig, so they don't support their own category comments
+        // We support defining config values in categories that don't actually exist in dedicated classes by setting Config::category.
+        // Those categories will be created here instead of inside #buildConfig, so they don't support their own category comments.
         Map<List<String>, Collection<Field>> pathToFields = getAllFieldsWithPath(clazz);
         for (Map.Entry<List<String>, Collection<Field>> entry : pathToFields.entrySet()) {
             List<String> path = entry.getKey();
+            List<String> fullPath = new ArrayList<>(parentPath);
             if (!path.isEmpty()) {
                 for (String category : path) {
-                    builder.push(category);
+                    fullPath.add(category);
+                    String translationKey = getTranslationKey(translationKeyPrefix, fullPath);
+                    builder.translation(translationKey).push(category);
                 }
             }
+
             for (Field field : entry.getValue()) {
                 field.setAccessible(true);
                 boolean isStatic = Modifier.isStatic(field.getModifiers());
-                if (!isStatic) Objects.requireNonNull(o, "Null instance for non-static field");
+                if (!isStatic) {
+                    Objects.requireNonNull(o, "Null instance for non-static field");
+                }
+
                 ConfigEntry<?> configEntry = getConfigEntry(field);
-                configEntry.defineValue(builder, context, isStatic ? null : o);
+                List<String> fieldPath = new ArrayList<>(fullPath);
+                fieldPath.add(configEntry.getName());
+                String translationKey = getTranslationKey(translationKeyPrefix, fieldPath);
+                builder.translation(translationKey);
+                configEntry.defineValue(builder, context, isStatic ? null : o, translationKeyPrefix, fieldPath);
             }
+
             if (!path.isEmpty()) {
                 builder.pop(path.size());
             }
         }
+
         if (o != null) {
             o.addToBuilder(builder, context);
             // add config reload callback last to make sure it runs together with value callbacks, not with the additional callbacks
@@ -81,7 +90,12 @@ public final class ConfigBuilder {
             fields.addAll(Arrays.asList(clazz.getDeclaredFields()));
             clazz = clazz.getSuperclass();
         }
+
         return fields;
+    }
+
+    private static String getTranslationKey(String translationKeyPrefix, List<String> path) {
+        return translationKeyPrefix + "." + String.join(".", path);
     }
 
     private static ConfigEntry<?> getConfigEntry(Field field) {

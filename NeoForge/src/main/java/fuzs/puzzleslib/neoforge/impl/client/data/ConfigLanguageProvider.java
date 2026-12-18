@@ -4,6 +4,7 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.impl.config.ConfigDataHolderImpl;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.util.StringUtil;
@@ -12,7 +13,11 @@ import net.neoforged.fml.config.ModConfigs;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 public class ConfigLanguageProvider extends AbstractLanguageProvider {
     private final String modId;
@@ -55,13 +60,9 @@ public class ConfigLanguageProvider extends AbstractLanguageProvider {
 
     private void addConfigFile(String modId, String fileName, String configType) {
         String configTypeName = this.sanitizeValueName(this.getConfigTypeName(fileName).orElse(configType));
-        String sanitizedFileName = fileName.replaceAll("[^a-zA-Z0-9]+", ".")
-                .replaceFirst("^\\.", "")
-                .replaceFirst("\\.$", "")
-                .toLowerCase();
-        this.add(modId + ".configuration.section." + sanitizedFileName, "%s " + configTypeName + " Settings");
-        this.add(modId + ".configuration.section." + sanitizedFileName + ".title",
-                "%s " + configTypeName + " Configuration");
+        String translationKeyPrefix = ConfigDataHolderImpl.getTranslationKeyPrefix(modId, fileName, "section");
+        this.add(translationKeyPrefix, "%s " + configTypeName + " Settings");
+        this.add(translationKeyPrefix + ".title", "%s " + configTypeName + " Configuration");
     }
 
     private void addConfigValues(String modId, ModConfigSpec configSpec, UnmodifiableConfig config, List<String> path) {

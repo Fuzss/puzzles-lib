@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -105,19 +106,20 @@ public class ConfigDataHolderImpl<T extends ConfigCore> implements ConfigDataHol
 
     protected final ModConfigSpec initialize(String modId) {
         Objects.requireNonNull(this.config, () -> "config for " + modId + " is null");
+        String fileName = this.fileNameFactory.apply(modId);
         if (this.fileName != null || this.status != ModConfigStatus.CONFIG_MISSING) {
-            throw new IllegalStateException(
-                    "Config has already been registered at " + this.fileNameFactory.apply(modId));
+            throw new IllegalStateException("Config has already been registered at " + fileName);
         }
 
-        this.fileName = this.fileNameFactory.apply(modId);
+        this.fileName = fileName;
         this.status = ModConfigStatus.DATA_MISSING;
-        return this.buildConfigSpec();
+        return this.buildConfigSpec(modId, fileName);
     }
 
-    private ModConfigSpec buildConfigSpec() {
+    private ModConfigSpec buildConfigSpec(String modId, String fileName) {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        ConfigBuilder.build(builder, this, this.config);
+        String translationKeyPrefix = getTranslationKeyPrefix(modId, fileName, "option");
+        ConfigBuilder.build(builder, this, this.config, translationKeyPrefix);
         this.configValueCallbacks = ImmutableList.copyOf(this.configValueCallbacks);
         return builder.build();
     }
@@ -130,6 +132,14 @@ public class ConfigDataHolderImpl<T extends ConfigCore> implements ConfigDataHol
     public final void setFileNameFactory(UnaryOperator<String> fileNameFactory) {
         Objects.requireNonNull(fileNameFactory, "file name factory is null");
         this.fileNameFactory = fileNameFactory;
+    }
+
+    public static String getTranslationKeyPrefix(String modId, String fileName, String elementKind) {
+        String sanitizedFileName = fileName.replaceAll("[^a-zA-Z0-9]+", ".")
+                .replaceFirst("^\\.", "")
+                .replaceFirst("\\.$", "")
+                .toLowerCase(Locale.ENGLISH);
+        return modId + ".configuration." + elementKind + "." + sanitizedFileName;
     }
 
     public enum ModConfigEventType {
