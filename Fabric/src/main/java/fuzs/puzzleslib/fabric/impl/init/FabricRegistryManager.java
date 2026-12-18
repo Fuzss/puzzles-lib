@@ -13,12 +13,14 @@ import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -122,5 +124,14 @@ public class FabricRegistryManager extends RegistryManagerImpl {
                 entityDataSerializerSupplier.get());
         FabricEntityDataRegistry.register(holder.key().identifier(), holder.value());
         return holder;
+    }
+
+    @Override
+    public <T> void bootstrap(TagKey<T> key) {
+        this.isWritableOrThrow();
+        Objects.requireNonNull(key, "key is null");
+        LookupHelper.getRegistry(key.registry()).ifPresent((Registry<T> registry) -> {
+            ((WritableRegistry<T>) registry).createRegistrationLookup().getOrThrow(key);
+        });
     }
 }
