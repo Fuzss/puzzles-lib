@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.4",
+    "minecraft": "26.4.1",
     "mod": {
         "id": "puzzleslib",
         "group": "fuzs.puzzleslib",
         "name": "Puzzles Lib",
-        "version": "26.4.4",
+        "version": "26.4.5",
         "authors": [
             "Fuzs"
         ],
