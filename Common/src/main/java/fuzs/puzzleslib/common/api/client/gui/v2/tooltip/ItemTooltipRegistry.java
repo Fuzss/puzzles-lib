@@ -16,7 +16,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -191,7 +190,10 @@ public abstract class ItemTooltipRegistry<T> {
         this.registerItemTooltip(clazz,
                 (ItemStack itemStack, Item.TooltipContext context, TooltipFlag tooltipFlag, @Nullable Player player, Consumer<@Nullable Component> tooltipLineConsumer) -> {
                     T value = this.getFromItemStack(itemStack);
-                    Objects.requireNonNull(value, "value from item stack " + itemStack + " is null");
+                    if (value == null) {
+                        throw new NullPointerException("value from item stack " + itemStack + " is null");
+                    }
+
                     componentExtractor.apply((V) value).forEach(tooltipLineConsumer);
                 });
     }
@@ -206,7 +208,10 @@ public abstract class ItemTooltipRegistry<T> {
         this.registerItemTooltip(tagKey,
                 (ItemStack itemStack, Item.TooltipContext context, TooltipFlag tooltipFlag, @Nullable Player player, Consumer<@Nullable Component> tooltipLineConsumer) -> {
                     T value = this.getFromItemStack(itemStack);
-                    Objects.requireNonNull(value, "value from item stack " + itemStack + " is null");
+                    if (value == null) {
+                        throw new NullPointerException("value from item stack " + itemStack + " is null");
+                    }
+
                     componentExtractor.apply(value).forEach(tooltipLineConsumer);
                 });
     }

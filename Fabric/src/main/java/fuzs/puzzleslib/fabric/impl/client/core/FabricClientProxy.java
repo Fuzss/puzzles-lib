@@ -169,7 +169,7 @@ public class FabricClientProxy extends FabricCommonProxy implements ClientProxyI
     public ClientTooltipComponent createImageComponent(TooltipComponent imageComponent) {
         ClientTooltipComponent component = ClientTooltipComponentCallback.EVENT.invoker()
                 .getClientComponent(imageComponent);
-        return Objects.requireNonNullElseGet(component, () -> ClientTooltipComponent.create(imageComponent));
+        return component != null ? component : ClientTooltipComponent.create(imageComponent);
     }
 
     @Override

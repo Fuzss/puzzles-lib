@@ -44,8 +44,11 @@ public final class DataAttachmentTypeImpl<T, V> implements DataAttachmentType<T,
 
         if (this.attachmentType.hasData(holder)) {
             V value = this.attachmentType.getData(holder);
-            // do not support setting null values (Fabric does not), the attachment type can still be removed though
-            Objects.requireNonNull(value, () -> "value for " + this.attachmentType.id() + " is null");
+            // Do not support setting null values (Fabric does not), the attachment type can still be removed though.
+            if (value == null) {
+                throw new NullPointerException("value for " + this.attachmentType.id() + " is null");
+            }
+
             return value;
         } else {
             return null;

@@ -48,18 +48,24 @@ public final class LazyHolder<T> extends Holder.Reference<T> {
         }
     }
 
+    private Holder<T> getHolderOrThrow() {
+        this.bindHolder();
+        Holder<T> holder = this.holder;
+        if (holder == null) {
+            throw new NullPointerException("holder for " + this.key() + " is null");
+        }
+
+        return holder;
+    }
+
     @Override
     public T value() {
-        this.bindHolder();
-        Objects.requireNonNull(this.holder, () -> "holder for " + this.key() + " is null");
-        return this.holder.value();
+        return this.getHolderOrThrow().value();
     }
 
     @Override
     public boolean is(TagKey<T> tagKey) {
-        this.bindHolder();
-        Objects.requireNonNull(this.holder, () -> "holder for " + this.key() + " is null");
-        return this.holder.is(tagKey);
+        return this.getHolderOrThrow().is(tagKey);
     }
 
     @Override
@@ -97,16 +103,12 @@ public final class LazyHolder<T> extends Holder.Reference<T> {
 
     @Override
     public Stream<TagKey<T>> tags() {
-        this.bindHolder();
-        Objects.requireNonNull(this.holder, () -> "holder for " + this.key() + " is null");
-        return this.holder.tags();
+        return this.getHolderOrThrow().tags();
     }
 
     @Override
     public DataComponentMap components() {
-        this.bindHolder();
-        Objects.requireNonNull(this.holder, () -> "holder for " + this.key() + " is null");
-        return this.holder.components();
+        return this.getHolderOrThrow().components();
     }
 
     @Override

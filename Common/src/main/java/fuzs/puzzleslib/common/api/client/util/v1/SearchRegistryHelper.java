@@ -97,7 +97,10 @@ public final class SearchRegistryHelper {
 
     private static <T> Entry<T> lookupEntry(ContextKey<T> type) {
         Entry<?> entry = SEARCH_TREES.get(type);
-        Objects.requireNonNull(entry, () -> "Search tree type " + type.name() + " is not registered");
+        if (entry == null) {
+            throw new NullPointerException("Search tree type " + type.name() + " is not registered");
+        }
+
         return (Entry<T>) entry;
     }
 

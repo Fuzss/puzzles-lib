@@ -12,7 +12,6 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
@@ -41,18 +40,22 @@ public abstract class ConfigHolderImpl implements ConfigHolder.Builder, Freezabl
     @Override
     public <T extends ConfigCore> ConfigDataHolder<T> getHolder(Class<T> clazz) {
         ConfigDataHolderImpl<?> holder = this.configsByClass.get(clazz);
-        Objects.requireNonNull(holder, "No config holder available for type " + clazz);
+        if (holder == null) {
+            throw new NullPointerException("No config holder available for type " + clazz);
+        }
+
         return (ConfigDataHolder<T>) holder;
     }
 
     @Override
     public <T extends ConfigCore> Builder client(Class<T> clazz) {
         this.isWritableOrThrow();
-        // this is necessary to allow safely using client-only classes in the client configs (e.g. certain enums for vanilla game options)
+        // This is necessary to allow safely using client-only classes in the client configs (e.g. certain enums for vanilla game options).
         Supplier<T> supplier = ModLoaderEnvironment.INSTANCE.isClient() ? construct(clazz) : () -> null;
         if (this.configsByClass.put(clazz, this.client(supplier)) != null) {
             throw new IllegalStateException("Duplicate registration for client config of type " + clazz);
         }
+
         return this;
     }
 
@@ -62,6 +65,7 @@ public abstract class ConfigHolderImpl implements ConfigHolder.Builder, Freezabl
         if (this.configsByClass.put(clazz, this.common(construct(clazz))) != null) {
             throw new IllegalStateException("Duplicate registration for common config of type " + clazz);
         }
+
         return this;
     }
 
@@ -71,6 +75,7 @@ public abstract class ConfigHolderImpl implements ConfigHolder.Builder, Freezabl
         if (this.configsByClass.put(clazz, this.server(construct(clazz))) != null) {
             throw new IllegalStateException("Duplicate registration for server config of type " + clazz);
         }
+
         return this;
     }
 
@@ -90,9 +95,9 @@ public abstract class ConfigHolderImpl implements ConfigHolder.Builder, Freezabl
     public final void freeze() {
         this.isWritableOrThrow();
         this.configsByClass = ImmutableMap.copyOf(this.configsByClass);
-        // register events before registering configs
+        // Register events before registering configs.
         for (ConfigDataHolderImpl<?> holder : this.configsByClass.values()) {
-            // this is the wrong physical side for this config, it hasn't been loaded and doesn't need any processing
+            // This is the wrong physical side for this config, it hasn't been loaded and doesn't need any processing.
             if (holder.config != null) {
                 this.bake(holder, this.modId);
             }
