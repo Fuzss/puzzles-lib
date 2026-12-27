@@ -15,7 +15,7 @@ import java.util.function.ToIntFunction;
  */
 public final class SpawnerDataBuilder {
     private final MobSpawnsContext context;
-    private final EntityType<?> originalEntityType;
+    private final EntityType<?> baseEntityType;
     private IntUnaryOperator weightMapper = IntUnaryOperator.identity();
     private ToIntFunction<MobSpawnSettings.SpawnerData> minCountMapper = (MobSpawnSettings.SpawnerData spawnerData) -> {
         return spawnerData.count().minInclusive();
@@ -24,11 +24,11 @@ public final class SpawnerDataBuilder {
         return spawnerData.count().maxInclusive();
     };
 
-    private SpawnerDataBuilder(MobSpawnsContext context, EntityType<?> originalEntityType) {
+    private SpawnerDataBuilder(MobSpawnsContext context, EntityType<?> baseEntityType) {
         Objects.requireNonNull(context, "context is null");
-        Objects.requireNonNull(originalEntityType, "entity type is null");
+        Objects.requireNonNull(baseEntityType, "entity type is null");
         this.context = context;
-        this.originalEntityType = originalEntityType;
+        this.baseEntityType = baseEntityType;
     }
 
     /**
@@ -147,7 +147,7 @@ public final class SpawnerDataBuilder {
      * @param entityType the entity type to apply spawner data to
      */
     public void apply(EntityType<?> entityType) {
-        Weighted<MobSpawnSettings.SpawnerData> spawn = this.context.getSpawn(this.originalEntityType);
+        Weighted<MobSpawnSettings.SpawnerData> spawn = this.context.getSpawn(this.baseEntityType);
         if (spawn != null) {
             int weight = this.weightMapper.applyAsInt(spawn.weight());
             int minCount = this.minCountMapper.applyAsInt(spawn.value());
@@ -155,7 +155,7 @@ public final class SpawnerDataBuilder {
             this.context.addSpawn(entityType, weight, Math.min(minCount, maxCount), maxCount);
         }
 
-        MobSpawnSettings.MobSpawnCost cost = this.context.getSpawnCost(this.originalEntityType);
+        MobSpawnSettings.MobSpawnCost cost = this.context.getSpawnCost(this.baseEntityType);
         if (cost != null) {
             // Just add this with the same values as the vanilla mob.
             // The spawn data weight is what matters most.
